@@ -9,6 +9,8 @@ from langchain_core.messages import AIMessage
 from agents.state.agent_state import AgentState
 from agents.tools.scheme_tool import search_schemes
 from generation.llm.llm import invoke_llm
+from agents.tools.scheme_tool import search_schemes, get_detail_db
+from retrieval.details_ret.metadata_filter import retrieve_scheme_details
 
 
 logger = logging.getLogger(__name__)
@@ -90,6 +92,7 @@ def check_scheme_selection(state: AgentState) -> dict:
             "selected_scheme_name": name,
             "answer": answer,
             "messages": [AIMessage(content=answer)],
+            "tool_result": "",
         }
 
     except ValueError:
@@ -175,17 +178,42 @@ def route_intent(state: AgentState) -> str:
 def scheme_search_node(state: AgentState) -> dict:
     try:
         query = state.get("rewritten_query", state["query"])
-        result = search_schemes.invoke({"query": query})
 
-        answer = (
-            f"{result}\n\n"
-            "To select a scheme, reply with its number only."
+        result = json.loads(
+            search_schemes.invoke({"query": query})
         )
 
-        logger.info("Scheme discovery completed.")
+        schemes = result["results"][:5]
+
+        answer = "## Top 5 Government Schemes\n\n"
+
+        for scheme in schemes:
+            profile = scheme["profile"].strip()
+
+            answer += (
+                f"**{scheme['rank']}. "
+                f"{profile.splitlines()[0].replace('Scheme: ', '')}**\n"
+            )
+
+            # Show a concise profile preview.
+            description = "\n".join(profile.splitlines()[1:]).strip()
+
+            if description:
+                answer += f"- {description[:250].strip()}\n"
+
+            answer += "\n"
+
+        answer += (
+            "Reply with a scheme number (1–5) to select it."
+        )
+
+        logger.info("Top 5 schemes prepared for display.")
 
         return {
-            "tool_result": result,
+            "tool_result": json.dumps(
+                result,
+                ensure_ascii=False,
+            ),
             "answer": answer,
             "messages": [AIMessage(content=answer)],
         }
@@ -196,20 +224,70 @@ def scheme_search_node(state: AgentState) -> dict:
 
 
 def selected_scheme_help_node(state: AgentState) -> dict:
-    """Preserve selected scheme context for the next retrieval step."""
+    """Retrieve selected scheme details and answer the user's question."""
 
     try:
-        answer = (
-            f"Your selected scheme is: "
-            f"{state['selected_scheme_name']}\n"
-            f"Scheme ID: {state['selected_scheme_id']}\n\n"
-            f"Your question: {state['query']}\n\n"
-            "Selected-scheme detail retrieval will be connected here."
-        )
+        scheme_id = state["selected_scheme_id"]
+        scheme_name = state["selected_scheme_name"]
+        query = state.get("rewritten_query", state["query"])
 
         logger.info(
-            "Follow-up query for selected scheme: %s",
-            state["selected_scheme_id"],
+            "Detail retrieval started | scheme_id=%s | query=%s",
+            scheme_id,
+            query,
+        )
+
+        detail_db = get_detail_db()
+
+        result = retrieve_scheme_details(
+            scheme_id=scheme_id,
+            detail_db=detail_db,
+        )
+
+        documents = result["documents"]
+
+        if not documents:
+            answer = "I couldn't find detailed information for this scheme."
+        else:
+            context = "\n\n".join(
+                (
+                    f"Section: {doc['metadata'].get('source_field') or doc['metadata'].get('child_type') or doc['metadata'].get('section') or 'General'}\n"
+                    f"{doc['page_content']}"
+                )
+                for doc in documents
+            )
+
+            prompt = f"""
+                You are SEVA Ai, an Indian government scheme assistant.
+
+                Answer the user's question using only the provided scheme information.
+
+                Rules:
+                - Answer in simple, clear language.
+                - Do not invent information.
+                - If the requested information is not available in the context,
+                clearly say that it is not available in the retrieved information.
+                - Keep the answer focused on the user's question.
+
+                Selected scheme: {scheme_name}
+                Scheme ID: {scheme_id}
+
+                User question:
+                {query}
+
+                Scheme information:
+                {context}
+
+                Answer:
+                """
+
+            response = invoke_llm(prompt)
+            answer = response.content
+
+        logger.info(
+            "Scheme details processed | scheme_id=%s | chunks=%d",
+            scheme_id,
+            len(documents),
         )
 
         return {
@@ -218,9 +296,8 @@ def selected_scheme_help_node(state: AgentState) -> dict:
         }
 
     except Exception:
-        logger.exception("Selected scheme handling failed.")
+        logger.exception("Selected scheme detail retrieval failed.")
         raise
-
 
 def general_help_node(state: AgentState) -> dict:
     try:

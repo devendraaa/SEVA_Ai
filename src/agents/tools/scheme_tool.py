@@ -25,23 +25,30 @@ def get_retrieval_resources():
             if not api_key:
                 raise ValueError("COHERE_API_KEY is missing.")
 
-            discovery_db, _ = load_vectorstores()
+            discovery_db, detail_db = load_vectorstores()
+
             bm25_retriever = build_bm25_retriever(discovery_db)
             cohere_client = cohere.ClientV2(api_key=api_key)
 
             _resources = (
                 discovery_db,
+                detail_db,
                 bm25_retriever,
                 cohere_client,
             )
 
-            logger.info("Hybrid retrieval resources initialized.")
+            logger.info("Retrieval resources initialized.")
 
         return _resources
 
     except Exception:
         logger.exception("Retrieval resource initialization failed.")
         raise
+
+
+def get_detail_db():
+    """Return the cached detail vector store."""
+    return get_retrieval_resources()[1]
 
 
 @tool
@@ -51,7 +58,7 @@ def search_schemes(query: str) -> str:
     try:
         logger.info("Scheme search started | query=%s", query)
 
-        discovery_db, bm25_retriever, cohere_client = (
+        discovery_db, _, bm25_retriever, cohere_client = (
             get_retrieval_resources()
         )
 
