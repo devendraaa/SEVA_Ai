@@ -1,4 +1,5 @@
-from typing import TypedDict
+from typing import TypedDict, Annotated, Any
+from langgraph.graph.message import AnyMessage, add_messages
 
 
 class AgentState(TypedDict, total=False):
@@ -7,5 +8,13 @@ class AgentState(TypedDict, total=False):
     rewritten_query: str
     entities: dict
     missing_information: list[str]
+
     tool_result: str
     answer: str
+
+    messages: Annotated[list[AnyMessage], add_messages]
+
+    # Selected scheme memory
+    scheme_selected: bool
+    selected_scheme_id: str
+    selected_scheme_name: str

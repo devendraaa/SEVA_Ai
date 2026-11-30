@@ -19,7 +19,6 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-
 def generate_iam_token():
     """Generate a temporary AWS IAM authentication token."""
     try:
@@ -41,7 +40,6 @@ def generate_iam_token():
     except subprocess.CalledProcessError as exc:
         logger.exception("Failed to generate IAM authentication token")
         raise RuntimeError("AWS IAM token generation failed") from exc
-
 
 def test_database_connection():
     """Connect to Aurora PostgreSQL and execute a test query."""
