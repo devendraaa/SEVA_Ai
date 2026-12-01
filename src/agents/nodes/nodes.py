@@ -176,8 +176,10 @@ def route_intent(state: AgentState) -> str:
 
 
 
+
 def scheme_search_node(state: AgentState) -> dict:
-    """Retrieve top 5 schemes and generate concise summaries."""
+    """Retrieve, deduplicate and summarize the top 5 schemes."""
+
     try:
         query = state.get("rewritten_query", state["query"])
 
@@ -185,9 +187,33 @@ def scheme_search_node(state: AgentState) -> dict:
             search_schemes.invoke({"query": query})
         )
 
-        # Keep only the top 5 schemes.
-        result["results"] = result["results"][:5]
-        schemes = result["results"]
+        # 1. Remove duplicate scheme IDs from retrieved candidates.
+        unique_schemes = []
+        seen_ids = set()
+
+        for scheme in result["results"]:
+            scheme_id = scheme["scheme_id"]
+
+            if scheme_id not in seen_ids:
+                seen_ids.add(scheme_id)
+                unique_schemes.append(scheme)
+
+        # 2. Keep top 5 unique schemes and update ranks.
+        schemes = unique_schemes[:5]
+
+        for rank, scheme in enumerate(schemes, start=1):
+            scheme["rank"] = rank
+
+        result["results"] = schemes
+
+        retrieved_count = len(result["results"])
+
+        logger.info(
+            "Scheme deduplication | retrieved=%d | unique=%d | displayed=%d",
+            retrieved_count,
+            len(unique_schemes),
+            len(schemes),
+        )
 
         if not schemes:
             answer = "I couldn't find any relevant government schemes."
@@ -202,37 +228,11 @@ def scheme_search_node(state: AgentState) -> dict:
                 for scheme in schemes
             )
 
-            prompt = f"""
-You are SEVA, an Indian government schemes assistant.
+            # Load versioned prompt
+            prompt = load_prompt(r"G:\SEVA_Ai\SEVA_Ai\src\agents\prompts\scheme_summarization_v1.txt")
 
-Create a concise summary for each retrieved scheme.
-
-Rules:
-- Keep each scheme summary to 2-3 bullet points.
-- Use simple language.
-- Highlight the main benefit, eligible beneficiaries, or purpose.
-- Use only the provided scheme information.
-- Do not invent or assume missing information.
-- Preserve the original scheme rank and name.
-- Do not merge information from different schemes.
-
-User query:
-{query}
-
-Retrieved schemes:
-{scheme_context}
-
-Format:
-## Top 5 Government Schemes
-
-**1. Scheme Name**
-- Main benefit or purpose
-- Important eligibility detail, if available
-
-**2. Scheme Name**
-- Main benefit or purpose
-- Important eligibility detail, if available
-"""
+            prompt = prompt.replace("{query}", query)
+            prompt = prompt.replace("{scheme_context}", scheme_context)
 
             response = invoke_llm(prompt)
             answer = response.content
@@ -253,6 +253,7 @@ Format:
     except Exception:
         logger.exception("Scheme search failed.")
         raise
+
 
 
 
