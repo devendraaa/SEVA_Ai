@@ -18,3 +18,4 @@ class AgentState(TypedDict, total=False):
     scheme_selected: bool
     selected_scheme_id: str
     selected_scheme_name: str
+    selection_confirmed: bool
