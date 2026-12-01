@@ -175,7 +175,9 @@ def route_intent(state: AgentState) -> str:
         raise
 
 
+
 def scheme_search_node(state: AgentState) -> dict:
+    """Retrieve top 5 schemes and generate concise summaries."""
     try:
         query = state.get("rewritten_query", state["query"])
 
@@ -183,37 +185,67 @@ def scheme_search_node(state: AgentState) -> dict:
             search_schemes.invoke({"query": query})
         )
 
-        schemes = result["results"][:5]
+        # Keep only the top 5 schemes.
+        result["results"] = result["results"][:5]
+        schemes = result["results"]
 
-        answer = "## Top 5 Government Schemes\n\n"
+        if not schemes:
+            answer = "I couldn't find any relevant government schemes."
 
-        for scheme in schemes:
-            profile = scheme["profile"].strip()
-
-            answer += (
-                f"**{scheme['rank']}. "
-                f"{profile.splitlines()[0].replace('Scheme: ', '')}**\n"
+        else:
+            scheme_context = "\n\n".join(
+                (
+                    f"Rank: {scheme['rank']}\n"
+                    f"Scheme ID: {scheme['scheme_id']}\n"
+                    f"Profile:\n{scheme['profile']}"
+                )
+                for scheme in schemes
             )
 
-            # Show a concise profile preview.
-            description = "\n".join(profile.splitlines()[1:]).strip()
+            prompt = f"""
+You are SEVA, an Indian government schemes assistant.
 
-            if description:
-                answer += f"- {description[:250].strip()}\n"
+Create a concise summary for each retrieved scheme.
 
-            answer += "\n"
+Rules:
+- Keep each scheme summary to 2-3 bullet points.
+- Use simple language.
+- Highlight the main benefit, eligible beneficiaries, or purpose.
+- Use only the provided scheme information.
+- Do not invent or assume missing information.
+- Preserve the original scheme rank and name.
+- Do not merge information from different schemes.
 
-        answer += (
-            "Reply with a scheme number (1–5) to select it."
+User query:
+{query}
+
+Retrieved schemes:
+{scheme_context}
+
+Format:
+## Top 5 Government Schemes
+
+**1. Scheme Name**
+- Main benefit or purpose
+- Important eligibility detail, if available
+
+**2. Scheme Name**
+- Main benefit or purpose
+- Important eligibility detail, if available
+"""
+
+            response = invoke_llm(prompt)
+            answer = response.content
+
+            answer += "\n\nReply with a scheme number (1–5) to select it."
+
+        logger.info(
+            "Top 5 scheme summaries generated | count=%d",
+            len(schemes),
         )
 
-        logger.info("Top 5 schemes prepared for display.")
-
         return {
-            "tool_result": json.dumps(
-                result,
-                ensure_ascii=False,
-            ),
+            "tool_result": json.dumps(result, ensure_ascii=False),
             "answer": answer,
             "messages": [AIMessage(content=answer)],
         }
@@ -221,6 +253,7 @@ def scheme_search_node(state: AgentState) -> dict:
     except Exception:
         logger.exception("Scheme search failed.")
         raise
+
 
 
 def selected_scheme_help_node(state: AgentState) -> dict:
