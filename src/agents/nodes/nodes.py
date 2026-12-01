@@ -11,6 +11,8 @@ from agents.tools.scheme_tool import search_schemes
 from generation.llm.llm import invoke_llm
 from agents.tools.scheme_tool import search_schemes, get_detail_db
 from retrieval.details_ret.metadata_filter import retrieve_scheme_details
+from observability.tracing import trace_span
+import os
 
 
 logger = logging.getLogger(__name__)
@@ -273,10 +275,29 @@ def selected_scheme_help_node(state: AgentState) -> dict:
 
         detail_db = get_detail_db()
 
-        result = retrieve_scheme_details(
-            scheme_id=scheme_id,
-            detail_db=detail_db,
-        )
+        with trace_span(
+            name="scheme-detail-retrieval",
+            input_data={"scheme_id": scheme_id},
+            metadata={
+                "experiment_version": os.getenv(
+                    "SEVA_EXPERIMENT_VERSION", "baseline"
+                ),
+                "retrieval_method": "chroma_get",
+            },
+        ) as span:
+
+            result = retrieve_scheme_details(
+                scheme_id=scheme_id,
+                detail_db=detail_db,
+            )
+
+            if span:
+                span.update(
+                    output={
+                        "chunk_count": result["retrieved_chunks"],
+                        "retrieval_latency_seconds": result["latency"],
+                    }
+                )
 
         documents = result["documents"]
 

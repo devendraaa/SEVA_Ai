@@ -1,3 +1,4 @@
+
 import logging
 import os
 
@@ -12,14 +13,6 @@ from observability.tracing import trace_span
 load_dotenv()
 
 logger = logging.getLogger(__name__)
-
-
-def _update_span(span, output):
-    if span:
-        try:
-            span.update(output=output)
-        except Exception:
-            logger.exception("Failed to update Langfuse span.")
 
 
 def invoke_llm(prompt: str) -> AIMessage:
@@ -59,9 +52,13 @@ def invoke_llm(prompt: str) -> AIMessage:
             input_data={"prompt_logged": False},
             metadata={
                 "provider": name,
-                "model": model_name,
-                "operation": "llm_generation",
+                "experiment_version": os.getenv(
+                    "SEVA_EXPERIMENT_VERSION", "baseline"
+                ),
             },
+            as_type="generation",
+            model=model_name,
+            model_parameters={"temperature": 0},
         ) as span:
 
             try:
@@ -78,20 +75,23 @@ def invoke_llm(prompt: str) -> AIMessage:
                 )
 
                 response = llm.invoke(prompt)
-
                 usage = response.usage_metadata or {}
 
-                _update_span(span, {
-                    "status": "success",
-                    "provider": name,
-                    "model": model_name,
-                    "token_usage": usage,
-                })
+                if span:
+                    span.update(
+                        output={"status": "success"},
+                        usage_details={
+                            "prompt_tokens": usage.get("input_tokens", 0),
+                            "completion_tokens": usage.get("output_tokens", 0),
+                            "total_tokens": usage.get("total_tokens", 0),
+                        },
+                    )
 
                 logger.info(
-                    "LLM generation successful: provider=%s model=%s",
+                    "LLM generation successful | provider=%s | model=%s | tokens=%s",
                     name,
                     model_name,
+                    usage,
                 )
 
                 return response
@@ -100,12 +100,10 @@ def invoke_llm(prompt: str) -> AIMessage:
                 error = f"{name}: {type(exc).__name__}: {exc}"
                 errors.append(error)
 
-                _update_span(span, {
-                    "status": "failed",
-                    "provider": name,
-                    "model": model_name,
-                    "error": f"{type(exc).__name__}: {exc}",
-                })
+                if span:
+                    span.update(
+                        output={"status": "failed", "error": str(exc)}
+                    )
 
                 logger.warning("LLM provider failed: %s", error)
 

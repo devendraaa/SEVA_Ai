@@ -28,6 +28,7 @@ dependencies = [
     "litellm>=1.110.0",
     "openinference-instrumentation-langchain>=0.1.86",
     "pandas>=3.1.1",
+    "psutil>=7.2.2",
     "psycopg[binary,pool]>=3.3.9",
     "python-dotenv>=1.2.4",
     "ragas>=0.4.4",

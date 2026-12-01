@@ -14,7 +14,11 @@ from agents.nodes.nodes import (
     selected_scheme_help_node,
     general_help_node,
 )
+import os
+import psutil
+import time
 
+from observability.tracing import trace_span
 from cloud.aws.aws_db_connection import get_checkpointer
 
 
@@ -79,6 +83,7 @@ def build_agent():
         raise
 
 
+
 def run_agent(query: str, thread_id: str) -> dict:
     global _agent
 
@@ -88,17 +93,74 @@ def run_agent(query: str, thread_id: str) -> dict:
         if _agent is None:
             _agent = build_agent()
 
-        return _agent.invoke(
-            {
-                "query": validated.query,
-                "messages": [HumanMessage(content=validated.query)],
-            },
-            config={
-                "configurable": {
-                    "thread_id": thread_id,
-                }
-            },
+        process = psutil.Process()
+
+        cpu_before = process.cpu_times()
+        memory_before = process.memory_info().rss
+        start_time = time.perf_counter()
+
+        experiment_version = os.getenv(
+            "SEVA_EXPERIMENT_VERSION", "baseline"
         )
+
+        with trace_span(
+            name="seva-agent-request",
+            input_data={"query": validated.query},
+            metadata={
+                "experiment_version": experiment_version,
+                "thread_id": thread_id,
+            },
+        ) as span:
+
+            try:
+                result = _agent.invoke(
+                    {
+                        "query": validated.query,
+                        "messages": [
+                            HumanMessage(content=validated.query)
+                        ],
+                    },
+                    config={
+                        "configurable": {
+                            "thread_id": thread_id,
+                        }
+                    },
+                )
+
+                return result
+
+            finally:
+                elapsed = time.perf_counter() - start_time
+
+                cpu_after = process.cpu_times()
+                memory_after = process.memory_info().rss
+
+                cpu_seconds = (
+                    cpu_after.user + cpu_after.system
+                    - cpu_before.user - cpu_before.system
+                )
+
+                metrics = {
+                    "request_latency_seconds": round(elapsed, 4),
+                    "process_cpu_seconds": round(cpu_seconds, 4),
+                    "process_cpu_percent": round(
+                        (cpu_seconds / elapsed) * 100, 2
+                    ) if elapsed else 0,
+                    "memory_before_mb": round(
+                        memory_before / (1024 ** 2), 2
+                    ),
+                    "memory_after_mb": round(
+                        memory_after / (1024 ** 2), 2
+                    ),
+                    "memory_delta_mb": round(
+                        (memory_after - memory_before) / (1024 ** 2), 2
+                    ),
+                }
+
+                logger.info("Performance metrics: %s", metrics)
+
+                if span:
+                    span.update(metadata=metrics)
 
     except Exception:
         logger.exception("Agent execution failed.")
