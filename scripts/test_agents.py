@@ -1,3 +1,4 @@
+
 import logging
 import uuid
 
@@ -11,35 +12,46 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
+
 def main():
+    thread_id = str(uuid.uuid4())
+
+    print("\nSEVA AI Assistant")
+    print("Type '/new' for a new conversation or 'exit' to quit.\n")
+
     try:
-        # Same thread_id throughout this conversation
-        thread_id = str(uuid.uuid4())
-
-        print("\nSEVA AI Assistant")
-        print("Type 'exit' to end the conversation.\n")
-
         while True:
             query = input("You: ").strip()
+
+            if not query:
+                continue
 
             if query.lower() in ["exit", "quit"]:
                 print("SEVA: Goodbye!")
                 break
 
-            if not query:
+            if query.lower() == "/new":
+                thread_id = str(uuid.uuid4())
+                print("\nStarted a new conversation.\n")
                 continue
 
-            result = run_agent(
-                query=query,
-                thread_id=thread_id,
-            )
+            try:
+                result = run_agent(
+                    query=query,
+                    thread_id=thread_id,
+                )
 
-            print("\nSEVA:")
-            print(result.get("answer", "No response generated."))
-            print()
+                print("\nSEVA:")
+                print(result.get("answer", "No response generated."))
+                print()
 
-    except Exception:
-        logger.exception("Agent test failed.")
+            except Exception:
+                logger.exception("Failed to process user query.")
+                print("\nSEVA: Something went wrong. Please try again.\n")
+
+    except KeyboardInterrupt:
+        print("\nSEVA: Goodbye!")
+
 
 if __name__ == "__main__":
     main()

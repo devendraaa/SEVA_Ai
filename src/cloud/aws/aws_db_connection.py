@@ -75,15 +75,18 @@ def get_checkpointer():
 
     try:
         if _connection is not None and not _connection.closed:
-            return _checkpointer
+            try:
+                _connection.execute("SELECT 1")
+                return _checkpointer
+            except psycopg.Error:
+                logger.warning("PostgreSQL connection is stale. Reconnecting...")
+                _connection.close()
 
         _connection = get_db_connection()
-
         _checkpointer = PostgresSaver(_connection)
         _checkpointer.setup()
 
         logger.info("LangGraph PostgreSQL checkpointer initialized.")
-
         return _checkpointer
 
     except Exception:

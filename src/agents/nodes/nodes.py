@@ -51,6 +51,53 @@ class QueryUnderstanding(BaseModel):
     entities: QueryEntities
     missing_information: list[str] = Field(default_factory=list)
 
+def classify_intent(state: AgentState) -> dict:
+    try:
+        prompt = load_prompt("intent_classification_v1.txt")
+        prompt = prompt.replace("{query}", state["query"])
+
+        response = invoke_llm(prompt)
+        result = IntentResult.model_validate_json(response.content)
+
+        logger.info("Intent classified: %s", result.intent)
+
+        return {"intent": result.intent}
+
+    except Exception:
+        logger.exception("Intent classification failed.")
+        raise
+
+
+def understand_query(state: AgentState) -> dict:
+    try:
+        prompt = load_prompt("query_understanding_v1.txt")
+        prompt = prompt.replace("{intent}", state["intent"])
+        prompt = prompt.replace("{query}", state["query"])
+
+        # Add selected scheme context when available.
+        if state.get("scheme_selected"):
+            prompt = prompt.replace(
+                "User query:",
+                (
+                    f"Selected scheme: {state['selected_scheme_name']}\n"
+                    f"Selected scheme ID: {state['selected_scheme_id']}\n"
+                    "User query:"
+                ),
+            )
+
+        response = invoke_llm(prompt)
+        result = QueryUnderstanding.model_validate_json(response.content)
+
+        return {
+            "rewritten_query": result.rewritten_query,
+            "entities": result.entities.model_dump(),
+            "missing_information": result.missing_information,
+        }
+
+    except Exception:
+        logger.exception("Query understanding failed.")
+        raise
+
 
 def check_scheme_selection(state: AgentState) -> dict:
     """Check whether the user selected a scheme by its result number."""
@@ -104,55 +151,6 @@ def check_scheme_selection(state: AgentState) -> dict:
         logger.exception("Scheme selection failed.")
         raise
 
-
-def classify_intent(state: AgentState) -> dict:
-    try:
-        prompt = load_prompt("intent_classification_v1.txt")
-        prompt = prompt.replace("{query}", state["query"])
-
-        response = invoke_llm(prompt)
-        result = IntentResult.model_validate_json(response.content)
-
-        logger.info("Intent classified: %s", result.intent)
-
-        return {"intent": result.intent}
-
-    except Exception:
-        logger.exception("Intent classification failed.")
-        raise
-
-
-def understand_query(state: AgentState) -> dict:
-    try:
-        prompt = load_prompt("query_understanding_v1.txt")
-        prompt = prompt.replace("{intent}", state["intent"])
-        prompt = prompt.replace("{query}", state["query"])
-
-        # Add selected scheme context when available.
-        if state.get("scheme_selected"):
-            prompt = prompt.replace(
-                "User query:",
-                (
-                    f"Selected scheme: {state['selected_scheme_name']}\n"
-                    f"Selected scheme ID: {state['selected_scheme_id']}\n"
-                    "User query:"
-                ),
-            )
-
-        response = invoke_llm(prompt)
-        result = QueryUnderstanding.model_validate_json(response.content)
-
-        return {
-            "rewritten_query": result.rewritten_query,
-            "entities": result.entities.model_dump(),
-            "missing_information": result.missing_information,
-        }
-
-    except Exception:
-        logger.exception("Query understanding failed.")
-        raise
-
-
 def route_intent(state: AgentState) -> str:
     try:
         # Do not run discovery again after a scheme has been selected.
@@ -177,13 +175,11 @@ def route_intent(state: AgentState) -> str:
         raise
 
 
-
-
 def scheme_search_node(state: AgentState) -> dict:
     """Retrieve, deduplicate and summarize the top 5 schemes."""
 
     try:
-        query = state.get("rewritten_query", state["query"])
+        query = state['query']
 
         result = json.loads(
             search_schemes.invoke({"query": query})
@@ -231,7 +227,7 @@ def scheme_search_node(state: AgentState) -> dict:
             )
 
             # Load versioned prompt
-            prompt = load_prompt(r"G:\SEVA_Ai\SEVA_Ai\src\agents\prompts\scheme_summarization_v1.txt")
+            prompt = load_prompt("scheme_summarization_v1.txt")
 
             prompt = prompt.replace("{query}", query)
             prompt = prompt.replace("{scheme_context}", scheme_context)
@@ -257,15 +253,14 @@ def scheme_search_node(state: AgentState) -> dict:
         raise
 
 
-
-
 def selected_scheme_help_node(state: AgentState) -> dict:
     """Retrieve selected scheme details and answer the user's question."""
 
     try:
         scheme_id = state["selected_scheme_id"]
         scheme_name = state["selected_scheme_name"]
-        query = state.get("rewritten_query", state["query"])
+        # query = state.get("rewritten_query", state["query"])
+        query = state["query"]
 
         logger.info(
             "Detail retrieval started | scheme_id=%s | query=%s",
@@ -312,29 +307,12 @@ def selected_scheme_help_node(state: AgentState) -> dict:
                 for doc in documents
             )
 
-            prompt = f"""
-                You are SEVA Ai, an Indian government scheme assistant.
+            prompt = load_prompt("select_scheme_node_v1.txt")
+            prompt = prompt.replace("{scheme_name}", scheme_name)
+            prompt = prompt.replace("{scheme_id}", scheme_id)
+            prompt = prompt.replace("{query}", query)
+            prompt = prompt.replace("{context}", context)
 
-                Answer the user's question using only the provided scheme information.
-
-                Rules:
-                - Answer in simple, clear language.
-                - Do not invent information.
-                - If the requested information is not available in the context,
-                clearly say that it is not available in the retrieved information.
-                - Keep the answer focused on the user's question.
-
-                Selected scheme: {scheme_name}
-                Scheme ID: {scheme_id}
-
-                User question:
-                {query}
-
-                Scheme information:
-                {context}
-
-                Answer:
-                """
 
             response = invoke_llm(prompt)
             answer = response.content

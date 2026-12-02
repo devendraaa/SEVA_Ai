@@ -2,6 +2,7 @@ import logging
 
 from pydantic import BaseModel, Field
 from langchain_core.messages import HumanMessage
+import psycopg
 from langgraph.graph import StateGraph, START, END
 
 from agents.state.agent_state import AgentState
@@ -35,6 +36,9 @@ def route_selection(state: AgentState) -> str:
     if state.get("selection_confirmed"):
         return "selection_complete"
 
+    if state.get("scheme_selected"):
+        return "selected_scheme_help"
+
     return "classify_intent"
 
 
@@ -56,6 +60,7 @@ def build_agent():
             route_selection,
             {
                 "selection_complete": END,
+                "selected_scheme_help": "selected_scheme_help",
                 "classify_intent": "classify_intent",
             },
         )
@@ -116,18 +121,26 @@ def run_agent(query: str, thread_id: str) -> dict:
                 result = _agent.invoke(
                     {
                         "query": validated.query,
-                        "messages": [
-                            HumanMessage(content=validated.query)
-                        ],
+                        "messages": [HumanMessage(content=validated.query)],
                     },
-                    config={
-                        "configurable": {
-                            "thread_id": thread_id,
-                        }
-                    },
+                    config={"configurable": {"thread_id": thread_id}},
                 )
 
-                return result
+            except psycopg.OperationalError:
+                logger.warning("Database connection lost. Rebuilding agent...")
+
+                _agent = None
+                _agent = build_agent()
+
+                result = _agent.invoke(
+                    {
+                        "query": validated.query,
+                        "messages": [HumanMessage(content=validated.query)],
+                    },
+                    config={"configurable": {"thread_id": thread_id}},
+                )
+
+            
 
             finally:
                 elapsed = time.perf_counter() - start_time
@@ -161,6 +174,8 @@ def run_agent(query: str, thread_id: str) -> dict:
 
                 if span:
                     span.update(metadata=metrics)
+                    
+            return result
 
     except Exception:
         logger.exception("Agent execution failed.")
