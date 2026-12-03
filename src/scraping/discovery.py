@@ -32,7 +32,10 @@ def search_schemes(client, keyword="", category=None, max_results=None):
         data = get_json(client, SEARCH_URL, params)
 
         if not data:
-            break
+            raise RuntimeError(
+                f"Scheme discovery failed at offset={offset}. "
+                "Stopping to avoid treating an incomplete scrape as complete."
+            )
 
         payload = data.get("data", data)
         hits = payload.get("hits", {})

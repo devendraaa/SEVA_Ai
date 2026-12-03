@@ -1,103 +1,136 @@
 
 import argparse
 import json
+from datetime import datetime
 from pathlib import Path
 
+from src.scraping.config import CANDIDATE_DIR, CHANGE_REPORT_DIR, EXPORT_DIR
 
-OLD_FILE = Path(r"G:\SEVA_Ai\SEVA_Ai\notebooks\data\analysis\all_schemes.json")
-NEW_FILE = Path(r"G:\SEVA_Ai\SEVA_Ai\src\scraping\artifacts\exports\schemes.json")
-REPORT_DIR = Path(r"G:\SEVA_Ai\SEVA_Ai\src\scraping\artifacts\change_reports")
+# Default comparison baseline. We can change this once the production
+# dataset used by your ingestion pipeline is confirmed.
+OLD_FILE = EXPORT_DIR / "schemes.json"
+NEW_FILE = CANDIDATE_DIR / "latest.json"
 
 IGNORE_FIELDS = {"fetched_on"}
 
 
 def load_schemes(path):
-    with open(path, "r", encoding="utf-8") as file:
-        records = json.load(file)
+    if not path.exists():
+        raise FileNotFoundError(f"Dataset not found: {path}")
 
-    return {
-        record["scheme_id"]: record
-        for record in records
-        if record.get("scheme_id")
-    }
+    records = json.loads(path.read_text(encoding="utf-8"))
+
+    if not isinstance(records, list):
+        raise ValueError(f"Expected a JSON list in {path}")
+
+    result = {}
+
+    for record in records:
+        scheme_id = record.get("scheme_id")
+        if scheme_id:
+            result[scheme_id] = record
+
+    return result
 
 
-def compare_schemes(old, new, mode="partial"):
+def compare_schemes(old, new):
     old_ids = set(old)
     new_ids = set(new)
 
-    added_ids = new_ids - old_ids
-    common_ids = old_ids & new_ids
+    changes = []
 
-    modified = []
-    unchanged = []
+    for scheme_id in sorted(new_ids):
+        new_record = new[scheme_id]
+        old_record = old.get(scheme_id)
 
-    for scheme_id in common_ids:
-        old_record = {
-            k: v for k, v in old[scheme_id].items()
-            if k not in IGNORE_FIELDS
-        }
-        new_record = {
-            k: v for k, v in new[scheme_id].items()
-            if k not in IGNORE_FIELDS
-        }
+        if old_record is None:
+            changes.append({
+                "scheme_id": scheme_id,
+                "scheme_name": new_record.get("name"),
+                "change_type": "added",
+                "proceed": "no",
+                "field_changes": {
+                    "record": {
+                        "old_value": None,
+                        "new_value": new_record,
+                    }
+                },
+            })
+            continue
 
-        if old_record != new_record:
-            modified.append(scheme_id)
-        else:
-            unchanged.append(scheme_id)
+        field_changes = {}
 
-    missing_ids = sorted(old_ids - new_ids) if mode == "full" else None
+        fields = (
+            set(old_record.keys()) | set(new_record.keys())
+        ) - IGNORE_FIELDS
 
-    return {
-        "mode": mode,
-        "previous_total": len(old),
-        "current_total": len(new),
-        "added": len(added_ids),
-        "modified": len(modified),
-        "unchanged": len(unchanged),
-        "missing_from_current": len(missing_ids) if missing_ids is not None else None,
-        "added_scheme_ids": sorted(added_ids),
-        "modified_scheme_ids": sorted(modified),
-        "unchanged_scheme_ids": sorted(unchanged),
-        "missing_scheme_ids": missing_ids,
-    }
+        for field in sorted(fields):
+            old_value = old_record.get(field)
+            new_value = new_record.get(field)
+
+            if old_value != new_value:
+                field_changes[field] = {
+                    "old_value": old_value,
+                    "new_value": new_value,
+                }
+
+        if field_changes:
+            changes.append({
+                "scheme_id": scheme_id,
+                "scheme_name": new_record.get("name"),
+                "change_type": "modified",
+                "proceed": "no",
+                "field_changes": field_changes,
+            })
+
+    return changes, sorted(old_ids - new_ids)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Compare previous and current scheme datasets")
-    parser.add_argument(
-        "--mode",
-        choices=["partial", "full"],
-        default="partial",
-        help="partial: ignore missing schemes; full: check missing schemes",
+    parser = argparse.ArgumentParser(
+        description="Compare scheme baseline with monitoring candidates."
     )
+    parser.add_argument("--old", type=Path, default=OLD_FILE)
+    parser.add_argument("--new", type=Path, default=NEW_FILE)
     args = parser.parse_args()
 
-    old = load_schemes(OLD_FILE)
-    new = load_schemes(NEW_FILE)
+    old = load_schemes(args.old)
+    new = load_schemes(args.new)
 
-    report = compare_schemes(old, new, args.mode)
+    changes, missing_ids = compare_schemes(old, new)
 
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    report_path = REPORT_DIR / "scheme_comparison.json"
+    added = sum(c["change_type"] == "added" for c in changes)
+    modified = sum(c["change_type"] == "modified" for c in changes)
 
-    with open(report_path, "w", encoding="utf-8") as file:
-        json.dump(report, file, indent=4, ensure_ascii=False)
+    report = {
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "baseline_file": str(args.old),
+        "candidate_file": str(args.new),
+        "summary": {
+            "baseline_total": len(old),
+            "candidate_total": len(new),
+            "added": added,
+            "modified": modified,
+            "unchanged": len(old) - len(set(c["scheme_id"] for c in changes) & set(old)),
+            "missing_from_candidate": len(missing_ids),
+        },
+        "missing_scheme_ids": missing_ids,
+        "changes": changes,
+    }
+
+    CHANGE_REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    report_path = CHANGE_REPORT_DIR / "scheme_change_report.json"
+
+    report_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
 
     print("\nScheme comparison completed")
-    for key in (
-        "mode",
-        "previous_total",
-        "current_total",
-        "added",
-        "modified",
-        "unchanged",
-        "missing_from_current",
-    ):
-        print(f"{key}: {report[key]}")
-
-    print(f"\nReport: {report_path}")
+    print(f"Added: {added}")
+    print(f"Modified: {modified}")
+    print(f"Missing from candidate: {len(missing_ids)}")
+    print(f"Report: {report_path}")
 
 
 if __name__ == "__main__":

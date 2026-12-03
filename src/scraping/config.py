@@ -28,11 +28,17 @@ EXPORT_DIR = ARTIFACTS_DIR / "exports"
 SNAPSHOT_DIR = ARTIFACTS_DIR / "snapshots"
 CHANGE_REPORT_DIR = ARTIFACTS_DIR / "change_reports"
 
-# Create directories automatically
+CANDIDATE_DIR = ARTIFACTS_DIR / "candidates"
+LOG_DIR = ARTIFACTS_DIR / "logs"
+
+BATCH_SIZE = 50
+
 for directory in (
     RAW_DIR,
     EXPORT_DIR,
     SNAPSHOT_DIR,
     CHANGE_REPORT_DIR,
+    CANDIDATE_DIR,
+    LOG_DIR,
 ):
     directory.mkdir(parents=True, exist_ok=True)

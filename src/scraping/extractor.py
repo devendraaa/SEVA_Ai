@@ -325,6 +325,9 @@ def fetch_scheme(
     faqs = parse_faqs(raw.get("faq_raw"))
     docs = parse_documents(raw.get("docs_raw"))
 
+    if not raw.get("detail"):
+        raise RuntimeError(f"Failed to fetch scheme detail: {slug}")
+
     return build_record(
         hit,
         raw["detail"],

@@ -1,0 +1,1050 @@
+{
+  "detail": {
+    "status": "Success",
+    "statusCode": 200,
+    "errorDescription": "",
+    "error": "{}",
+    "data": {
+      "_id": "6296022d72acc0e5ffb2ee78",
+      "en": {
+        "basicDetails": {
+          "schemeOpenDate": null,
+          "schemeCloseDate": null,
+          "nodalMinistryName": {
+            "value": 1567,
+            "label": "Ministry Of Culture"
+          },
+          "nodalDepartmentName": null,
+          "otherMinistryName": null,
+          "otherDepartmentNames": null,
+          "targetBeneficiaries": [
+            {
+              "value": "individual",
+              "label": "Individual"
+            }
+          ],
+          "schemeSubCategory": [
+            {
+              "value": "Culture",
+              "label": "Culture"
+            },
+            {
+              "value": "Pension",
+              "label": "Pension"
+            },
+            {
+              "value": "Financial assistance",
+              "label": "Financial assistance"
+            },
+            {
+              "value": "Citizen empowerment",
+              "label": "Citizen empowerment"
+            }
+          ],
+          "dbtScheme": false,
+          "implementingAgency": null,
+          "tags": [
+            "Artists",
+            "Pension",
+            "Veteran",
+            "Culture",
+            "Senior Citizen",
+            "Financial Assistance"
+          ],
+          "schemeName": "Scheme For Financial Assistance For Veteran Artists",
+          "schemeShortTitle": "Sfava",
+          "level": {
+            "value": "central",
+            "label": "Central"
+          },
+          "schemeType": {
+            "value": "centrally-sponsored-scheme",
+            "label": "Centrally Sponsored Scheme"
+          },
+          "schemeCategory": [
+            {
+              "value": "628ce8aad6d1a3bde4685320",
+              "label": "Sports & Culture"
+            },
+            {
+              "value": "628ce87cd6d1a3bde4685312",
+              "label": "Social welfare & Empowerment"
+            }
+          ],
+          "schemeFor": "Individual"
+        },
+        "schemeContent": {
+          "references": [
+            {
+              "title": "Official Website",
+              "url": "https://indiaculture.gov.in/scheme-financial-assistance-veteran-artists"
+            },
+            {
+              "title": "Notice",
+              "url": "https://indiaculture.gov.in/sites/default/files/Schemes/NOTICE-inviting_requisite_document_from_the_beneficiary_for_release_of_their_financial_assistance_under_the_scheme_11_07_2023.pdf"
+            },
+            {
+              "title": "Application Form",
+              "url": "https://indiaculture.gov.in/sites/default/files/Schemes/Application_for_Scheme_for_Financial_Assistance_for_Veteran_Artists_09112022.pdf"
+            }
+          ],
+          "schemeImageUrl": "",
+          "detailedDescription_md": "The “Scheme for Financial Assistance for Veteran Artists”, earlier known as “Scheme for Pension and Medical Aid to Artists” was launched by the Ministry of Culture. The Scheme is meant for improving the financial and socio-economic status of the old artists and scholars who have contributed significantly in their specialized fields of arts, letters, etc. in their active age or are still contributing in the field of arts, letters, etc. but due to old age, they have to lead a miserable life or are in penury condition.\nUnder the scheme, financial assistance from the Government may be given in the form of a monthly allowance. Such allowance given to the artists recommended under the center-state Quota will be shared by the Centre and State Government/UT Administration concerned.\n**The following two types of cases/requests will be covered under the Scheme:**\n\n   1. Existing beneficiaries getting monthly artistes pension under the 1961 Scheme of ‘Financial Assistance to Persons Distinguished in Letters, Arts and such other walks of life who may be in indigent circumstances’ as amended from time to time; and\n   1. Fresh cases of artists, writers, etc. who are eligible for a grant/monthly financial assistance under the extant guidelines of the Scheme.\n\n**Administration of the Scheme:**\nThe Scheme will be implemented by the Ministry with the support of all Zonal Cultural Centres and SCZCC, Nagpur will be the main coordinator. The Ministry reserves the right to modify the provisions of the Scheme at any time. In order to implement the Scheme in a better perspective, the Scheme Guidelines will be circulated widely through State Governments/UT Administrations along with sharing the data of beneficiaries of the Central Government with them.\n",
+          "benefits_md": "\n   1. Under the scheme, a total allowance of ₹6000/- per month will be given to an eligible beneficiary.\n   1. In case of the death of a beneficiary getting an artist pension, the financial assistance may be transferred, at the discretion of the Central Government, in the name of the spouse of the beneficiary till life.\n\n**Note 01:** The monthly allowance contributed by the State Government/UT Administration concerned shall be at least ₹500/- per month per beneficiary.\n**Note 02:** The monthly allowance contributed by the Central Government shall not exceed ₹5500/- per month per beneficiary.\n**Note 03:** Out of ₹6000/-, the monthly contribution of allowance of the Central Government will be less than the extent of the monthly contribution of allowance being provided to the applicant by the State Government/UT Administration.\n**Note 04:** If State Government is already providing ₹1000/- per month pension to an artiste recommended to get financial assistance from the Central Government under this Scheme, in that case, the contribution of the Central Government would be only ₹5000/- per month.\n**Note 05:** In respect of State Govt./UT Administration where there is no provision for an Artist&amp;#39;s Pension, ₹6000/- per month will be paid as an Artist Pension by the Central Government.\n**Note 06:** In case of the death of a beneficiary, a request application should be received in the Ministry of Culture from the spouse along with the relevant documents within the period of one year from the date of death of the beneficiary artist. After the period of one year, the claim for the transfer of pension in the name of the spouse will stand forfeited and no request in this regard shall be entertained.\n",
+          "exclusions_md": "",
+          "briefDescription": "A pension scheme by MoC improves the financial and socio-economic status of the old artists and scholars who have contributed significantly in their specialized fields. Still, due to old age, they have to lead a miserable life or are in penury condition.",
+          "detailedDescription": [
+            {
+              "type": "align_justify",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "The “Scheme for Financial Assistance for Veteran Artists”, earlier known as “Scheme for Pension and Medical Aid to Artists” was launched by the Ministry of Culture. The Scheme is meant for improving the financial and socio-economic status of the old artists and scholars who have contributed significantly in their specialized fields of arts, letters, etc. in their active age or are still contributing in the field of arts, letters, etc. but due to old age, they have to lead a miserable life or are in penury condition."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "Under the scheme, financial assistance from the Government may be given in the form of a monthly allowance. Such allowance given to the artists recommended under the center-state Quota will be shared by the Centre and State Government/UT Administration concerned."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "The following two types of cases/requests will be covered under the Scheme:",
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "type": "ol_list",
+                  "children": [
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "text": "Existing beneficiaries getting monthly artistes pension under the 1961 Scheme of ‘Financial Assistance to Persons Distinguished in Letters, Arts and such other walks of life who may be in indigent circumstances’ as amended from time to time; and"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "text": "Fresh cases of artists, writers, etc. who are eligible for a grant/monthly financial assistance under the extant guidelines of the Scheme."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "Administration of the Scheme:",
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "The Scheme will be implemented by the Ministry with the support of all Zonal Cultural Centres and SCZCC, Nagpur will be the main coordinator. The Ministry reserves the right to modify the provisions of the Scheme at any time. In order to implement the Scheme in a better perspective, the Scheme Guidelines will be circulated widely through State Governments/UT Administrations along with sharing the data of beneficiaries of the Central Government with them."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "benefitTypes": {
+            "value": "Cash",
+            "label": "Cash"
+          },
+          "benefits": [
+            {
+              "type": "align_justify",
+              "children": [
+                {
+                  "type": "ol_list",
+                  "children": [
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "text": "Under the scheme, a total allowance of ₹6000/- per month will be given to an eligible beneficiary."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "text": "In case of the death of a beneficiary getting an artist pension, the financial assistance may be transferred, at the discretion of the Central Government, in the name of the spouse of the beneficiary till life."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "Note 01:",
+                      "bold": true
+                    },
+                    {
+                      "text": " The monthly allowance contributed by the State Government/UT Administration concerned shall be at least ₹500/- per month per beneficiary."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "Note 02:",
+                      "bold": true
+                    },
+                    {
+                      "text": " The monthly allowance contributed by the Central Government shall not exceed ₹5500/- per month per beneficiary."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "Note 03:",
+                      "bold": true
+                    },
+                    {
+                      "text": " Out of ₹6000/-, the monthly contribution of allowance of the Central Government will be less than the extent of the monthly contribution of allowance being provided to the applicant by the State Government/UT Administration."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "Note 04:",
+                      "bold": true
+                    },
+                    {
+                      "text": " If State Government is already providing ₹1000/- per month pension to an artiste recommended to get financial assistance from the Central Government under this Scheme, in that case, the contribution of the Central Government would be only ₹5000/- per month."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "Note 05:",
+                      "bold": true
+                    },
+                    {
+                      "text": " In respect of State Govt./UT Administration where there is no provision for an Artist's Pension, ₹6000/- per month will be paid as an Artist Pension by the Central Government."
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": "Note 06: ",
+                      "bold": true
+                    },
+                    {
+                      "text": "In case of the death of a beneficiary, a request application should be received in the Ministry of Culture from the spouse along with the relevant documents within the period of one year from the date of death of the beneficiary artist. After the period of one year, the claim for the transfer of pension in the name of the spouse will stand forfeited and no request in this regard shall be entertained."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "exclusions": [
+            {
+              "type": "align_justify",
+              "children": [
+                {
+                  "type": "ol_list",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "text": ""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "applicationProcess": [
+          {
+            "mode": "Online",
+            "url": "http://csms.nic.in/login/index.php",
+            "process": [
+              {
+                "type": "align_justify",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "Application Procedure:",
+                        "bold": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "align_justify",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "The application may be made online through using the Registration/login Page of \""
+                      },
+                      {
+                        "type": "link",
+                        "link": "http://csms.nic.in/login/index.php",
+                        "children": [
+                          {
+                            "text": "Culture Scheme Monitoring System (CSMS)"
+                          }
+                        ]
+                      },
+                      {
+                        "text": "\" on the "
+                      },
+                      {
+                        "type": "link",
+                        "link": "https://indiaculture.gov.in",
+                        "children": [
+                          {
+                            "text": "website of the Ministry of Culture"
+                          }
+                        ]
+                      },
+                      {
+                        "text": " under the heading of \"MOC Schemes Application\"."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "Selection of Applicants for Award of Artists Pension:",
+                        "bold": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "Step 01:",
+                        "bold": true
+                      },
+                      {
+                        "text": " The applications of eligible artists found to be complete in all respects will be placed before Expert Committee constituted by the Ministry of Culture under the Scheme after getting physical inspection/verification of the applicants done by officer(s) of the Ministry of Culture or one of the organizations of Ministry of Culture."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "Step 02:",
+                        "bold": true
+                      },
+                      {
+                        "text": " The Expert Committee will consider the applications in terms of extant guidelines of the Scheme and recommend the names of deserving candidates for the award of Artists' Pension solely on merit considering the financial position and eminence etc. of the applicant artist."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "Step 03:",
+                        "bold": true
+                      },
+                      {
+                        "text": " The recommendations of the Expert Committee are to be examined by the Administration Division with reference to the Scheme guidelines and the rules of the Govt. as also the availability of funds under the Scheme to facilitate an appropriate decision by the Competent Authority."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "Step 04:",
+                        "bold": true
+                      },
+                      {
+                        "text": " The cases of all the recommended candidates will be submitted finally for getting approval of the Competent Authority which will be one level above the Chairperson of the Expert Committee. Before the release of financial assistance to the approved candidates, the concurrence of the Internal Finance Division shall be obtained."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "Disbursement of artist's pension:",
+                        "bold": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "Monthly Artist Pension to the approved existing beneficiaries (i.e. pensioner) and new artists to be included in the beneficiaries list subsequent to the recommendation of the Expert Committee and thereafter approval of the Competent Authority, will be disbursed by the Ministry of Culture through Public Financial Management System (PFMS)/Direct Benefit Transfer(DBT) or through Service Provider (appointed by Ministry of Culture for disbursement of Artists Pension) directly into their bank account subject to receiving the following documents mandatorily online on the email of Artistes Pension Section of the Ministry i.e. documents.moc@gmail.com or artistspension.moc@gmail.com and after examination/scrutiny, the same are found to be in order:"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ol_list",
+                    "children": [
+                      {
+                        "type": "list_item",
+                        "children": [
+                          {
+                            "text": "Every Year in November, the Digital Life Certificate (DLC) of the beneficiary is processed through the Jeevan Pramaan Portal (https://jeevanpramaan.gov.in) by using necessary information like Aadhaar number, Mobile number, and Pension Payment Order (PPO) displayed by the Ministry on its website [Till the time the Aadhaar Card is made mandatory by the Government for an individual residing in the State of Assam, Meghalaya, and Jammu & Kashmir, they may submit a colored scanned copy of their original Life Certificate]; and"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "list_item",
+                        "children": [
+                          {
+                            "text": "Every Five (05) Years, a Coloured scanned copy of the original Income Certificate in the prescribed format is issued by the concerned Competent Authority of the States/UTs. The beneficiaries will have to furnish any other requisite information/document(s) as sought by the Ministry from time to time. In case the requisite documents sought by the Ministry are not received from a beneficiary, the pension will not be released to him/her. Further, if any discrepancy is found in the documents furnished by the beneficiary, the pension may not be released or stopped forthwith till such time the discrepancy is rectified."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "Renewal of financial assistance to existing beneficiaries:",
+                        "bold": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "Subject to the above provisions the recurring monthly allowance sanctioned under the Scheme to the existing beneficiaries shall be for such period as may be determined by the Central Government and/or may be continued on a year-to-year basis on receipt of Digital Life Certificate (DLC) and Income Certificate from them."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "Discontinuance of allowance:",
+                        "bold": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "If the financial means of a recipient improve beyond ₹4000/- (Rupees four thousand only) per month or annual income of ₹48,000/- (Rupees forty-eight thousand only) [This excludes artiste pension assistance amount already getting by a beneficiary from the Government (i.e. concerned State Govt./UT Administration and/or Ministry of Culture)], allowance under the Scheme will be discontinued forthwith without any notice to the recipient. The government may also at its discretion terminate the allowance after giving three months' notice to the recipient."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "       Any recipient may also relinquish his/her right to receive allowance by giving written notice to the Government. In such cases, the allowance will be discontinued with effect from the date of his/ her letter of relinquish."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "text": "Contact Details:",
+                        "bold": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ol_list",
+                    "children": [
+                      {
+                        "type": "list_item",
+                        "children": [
+                          {
+                            "text": "Section Officer, 210, IInd, ‘D’Block, Puratatva Bhawan, G.P.O. Complex, I.N.A. New Delhi-110023. : (011)-24642165."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "list_item",
+                        "children": [
+                          {
+                            "text": "Manager (P & GS), Life Insurance Corporation of India (LIC), 6th & 7th Floor, Jeevan Parkash, 25, Kasturba Gandhi Marg, New Delhi- 110001."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "list_item",
+                        "children": [
+                          {
+                            "text": "Contact Nos. for Enquiries: 23708275, 23705953, Fax No. 23350832, Email: bo_g103[at]licindia[dot]com"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "process_md": "**Application Procedure:**\nThe application may be made online through using the Registration/login Page of &amp;quot;[Culture Scheme Monitoring System (CSMS)](http://csms.nic.in/login/index.php)&amp;quot; on the [website of the Ministry of Culture](https://indiaculture.gov.in) under the heading of &amp;quot;MOC Schemes Application&amp;quot;.\n**Selection of Applicants for Award of Artists Pension:**\n**Step 01:** The applications of eligible artists found to be complete in all respects will be placed before Expert Committee constituted by the Ministry of Culture under the Scheme after getting physical inspection/verification of the applicants done by officer(s) of the Ministry of Culture or one of the organizations of Ministry of Culture.\n**Step 02:** The Expert Committee will consider the applications in terms of extant guidelines of the Scheme and recommend the names of deserving candidates for the award of Artists&amp;#39; Pension solely on merit considering the financial position and eminence etc. of the applicant artist.\n**Step 03:** The recommendations of the Expert Committee are to be examined by the Administration Division with reference to the Scheme guidelines and the rules of the Govt. as also the availability of funds under the Scheme to facilitate an appropriate decision by the Competent Authority.\n**Step 04:** The cases of all the recommended candidates will be submitted finally for getting approval of the Competent Authority which will be one level above the Chairperson of the Expert Committee. Before the release of financial assistance to the approved candidates, the concurrence of the Internal Finance Division shall be obtained.\n**Disbursement of artist&amp;#39;s pension:**\nMonthly Artist Pension to the approved existing beneficiaries (i.e. pensioner) and new artists to be included in the beneficiaries list subsequent to the recommendation of the Expert Committee and thereafter approval of the Competent Authority, will be disbursed by the Ministry of Culture through Public Financial Management System (PFMS)/Direct Benefit Transfer(DBT) or through Service Provider (appointed by Ministry of Culture for disbursement of Artists Pension) directly into their bank account subject to receiving the following documents mandatorily online on the email of Artistes Pension Section of the Ministry i.e. documents.moc@gmail.com or artistspension.moc@gmail.com and after examination/scrutiny, the same are found to be in order:\n\n   1. Every Year in November, the Digital Life Certificate (DLC) of the beneficiary is processed through the Jeevan Pramaan Portal (https://jeevanpramaan.gov.in) by using necessary information like Aadhaar number, Mobile number, and Pension Payment Order (PPO) displayed by the Ministry on its website [Till the time the Aadhaar Card is made mandatory by the Government for an individual residing in the State of Assam, Meghalaya, and Jammu &amp;amp; Kashmir, they may submit a colored scanned copy of their original Life Certificate]; and\n   1. Every Five (05) Years, a Coloured scanned copy of the original Income Certificate in the prescribed format is issued by the concerned Competent Authority of the States/UTs. The beneficiaries will have to furnish any other requisite information/document(s) as sought by the Ministry from time to time. In case the requisite documents sought by the Ministry are not received from a beneficiary, the pension will not be released to him/her. Further, if any discrepancy is found in the documents furnished by the beneficiary, the pension may not be released or stopped forthwith till such time the discrepancy is rectified.\n\n**Renewal of financial assistance to existing beneficiaries:**\nSubject to the above provisions the recurring monthly allowance sanctioned under the Scheme to the existing beneficiaries shall be for such period as may be determined by the Central Government and/or may be continued on a year-to-year basis on receipt of Digital Life Certificate (DLC) and Income Certificate from them.\n**Discontinuance of allowance:**\nIf the financial means of a recipient improve beyond ₹4000/- (Rupees four thousand only) per month or annual income of ₹48,000/- (Rupees forty-eight thousand only) [This excludes artiste pension assistance amount already getting by a beneficiary from the Government (i.e. concerned State Govt./UT Administration and/or Ministry of Culture)], allowance under the Scheme will be discontinued forthwith without any notice to the recipient. The government may also at its discretion terminate the allowance after giving three months&amp;#39; notice to the recipient.\n       Any recipient may also relinquish his/her right to receive allowance by giving written notice to the Government. In such cases, the allowance will be discontinued with effect from the date of his/ her letter of relinquish.\n**Contact Details:**\n\n   1. Section Officer, 210, IInd, ‘D’Block, Puratatva Bhawan, G.P.O. Complex, I.N.A. New Delhi-110023. : (011)-24642165.\n   1. Manager (P &amp;amp; GS), Life Insurance Corporation of India (LIC), 6th &amp;amp; 7th Floor, Jeevan Parkash, 25, Kasturba Gandhi Marg, New Delhi- 110001.\n   1. Contact Nos. for Enquiries: 23708275, 23705953, Fax No. 23350832, Email: bo_g103[at]licindia[dot]com\n\n"
+          },
+          {
+            "mode": "Offline",
+            "url": "https://www.indiaculture.nic.in/sites/default/files/Schemes/New_application_form_for_Artistes_Pension_1_23_07_2019.pdf",
+            "process": [
+              {
+                "type": "align_justify",
+                "children": [
+                  {
+                    "type": "ol_list",
+                    "children": [
+                      {
+                        "type": "list_item",
+                        "children": [
+                          {
+                            "text": "The hard copy of the duly filled-in application form for the award of Artists' Pension along with all the necessary enclosures as mentioned in the application form may be sent to the following address through respective State Government/UT Administrations with their recommendations in the prescribed format- \"The Director, South Central Zonal Cultural Centre, 56/1, Civil Lines, Opposite MLA’s Hostel, Nagpur, Maharashtra - 440001\""
+                          }
+                        ]
+                      },
+                      {
+                        "type": "list_item",
+                        "children": [
+                          {
+                            "text": "All entries in the application form should be legible and filled in clearly. Each page of the application and enclosures should be serially numbered and signed by the applicant. Further, the page number of the relevant document should clearly be indicated on the checklist."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "process_md": "\n   1. The hard copy of the duly filled-in application form for the award of Artists&amp;#39; Pension along with all the necessary enclosures as mentioned in the application form may be sent to the following address through respective State Government/UT Administrations with their recommendations in the prescribed format- &amp;quot;The Director, South Central Zonal Cultural Centre, 56/1, Civil Lines, Opposite MLA’s Hostel, Nagpur, Maharashtra - 440001&amp;quot;\n   1. All entries in the application form should be legible and filled in clearly. Each page of the application and enclosures should be serially numbered and signed by the applicant. Further, the page number of the relevant document should clearly be indicated on the checklist.\n\n"
+          }
+        ],
+        "schemeDefinitions": [
+          {
+            "name": "Artist",
+            "definition": [
+              {
+                "type": "ol_list",
+                "children": [
+                  {
+                    "type": "list_item",
+                    "children": [
+                      {
+                        "text": "Existing beneficiaries getting monthly artistes pension under the 1961 Scheme of 'Financial Assistance to Persons Distinguished in Letters,Arts and Such other Walks of life who may be in indigent circumstances' as amended from time to time."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "children": [
+                      {
+                        "text": "Fresh cases of artistes, writers, etc. who are eligible for a grant/monthly financial assistance under the extant guidelines of the Scheme."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "children": [
+                      {
+                        "text": "Traditional scholars who have made significant contribution in their fields would also be eligible notwithstanding the absence of any published works."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "children": [
+                      {
+                        "text": "artists who are awardees (State Awardees or National Awardees) or categorized/recognized artistes of Akashwani/Doordarshan and who can substantially prove their source of earning from the art activity during their active age"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "source": "https://www.indiaculture.nic.in/scheme-pension-and-medical-aid-artistes",
+            "definitions_md": "\n1. Existing beneficiaries getting monthly artistes pension under the 1961 Scheme of &#39;Financial Assistance to Persons Distinguished in Letters,Arts and Such other Walks of life who may be in indigent circumstances&#39; as amended from time to time.\n1. Fresh cases of artistes, writers, etc. who are eligible for a grant/monthly financial assistance under the extant guidelines of the Scheme.\n1. Traditional scholars who have made significant contribution in their fields would also be eligible notwithstanding the absence of any published works.\n1. artists who are awardees (State Awardees or National Awardees) or categorized/recognized artistes of Akashwani/Doordarshan and who can substantially prove their source of earning from the art activity during their active age\n\n"
+          },
+          {
+            "name": "Competent Authority",
+            "definition": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "text": "For the purpose of issuance of Income certificate, the Statewise / UT wise is as given in Annexure - 2 (B)."
+                  }
+                ]
+              }
+            ],
+            "source": "https://www.indiaculture.nic.in/scheme-pension-and-medical-aid-artistes",
+            "definitions_md": "For the purpose of issuance of Income certificate, the Statewise / UT wise is as given in Annexure - 2 (B).\n"
+          }
+        ],
+        "eligibilityCriteria": {
+          "eligibilityDescription_md": "\n   1. To be eligible for assistance under the Scheme, a person&amp;#39;s contribution to art and letters, etc. must be of significance.\n   1. Traditional scholars who have made significant contributions in their fields would also be eligible notwithstanding the absence of any published works.\n   1. The personal income of the applicant (including the income of the spouse) must not exceed ₹4,000/- per month or an annual income of ₹48,000/-. [This excludes artiste pension assistance amount already getting by a beneficiary from the Government (i.e. concerned State Govt./UT Administration and/or Ministry of Culture)]\n   1. The applicant should not be less than 60 (sixty) years of age (This does not apply in the case of a spouse).\n   1. The applicant artiste is getting a pension of at least ₹500/- per month from the concerned State Government/UT Administration or is recommended by the Zonal Cultural Centres, Ministry of Culture, for the artists of their Members State where State Pension is not there.\n   1. The applicant artists should not be getting financial assistance under other Schemes of the Ministry viz. Repertory Grant etc.\n\n",
+          "eligibilityDescription": [
+            {
+              "type": "align_justify",
+              "children": [
+                {
+                  "type": "ol_list",
+                  "children": [
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "text": "To be eligible for assistance under the Scheme, a person's contribution to art and letters, etc. must be of significance."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "text": "Traditional scholars who have made significant contributions in their fields would also be eligible notwithstanding the absence of any published works."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "text": "The personal income of the applicant (including the income of the spouse) must not exceed ₹4,000/- per month or an annual income of ₹48,000/-. [This excludes artiste pension assistance amount already getting by a beneficiary from the Government (i.e. concerned State Govt./UT Administration and/or Ministry of Culture)]"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "text": "The applicant should not be less than 60 (sixty) years of age (This does not apply in the case of a spouse)."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "text": "The applicant artiste is getting a pension of at least ₹500/- per month from the concerned State Government/UT Administration or is recommended by the Zonal Cultural Centres, Ministry of Culture, for the artists of their Members State where State Pension is not there."
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "text": "The applicant artists should not be getting financial assistance under other Schemes of the Ministry viz. Repertory Grant etc."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "slug": "sfava"
+    }
+  },
+  "internal_id": "6296022d72acc0e5ffb2ee78",
+  "faq_raw": {
+    "data": {
+      "_id": "629607b672acc0e5ffb2f28b",
+      "en": {
+        "faqs": [
+          {
+            "answer": [
+              {
+                "children": [
+                  {
+                    "text": "The Scheme is meant for improving the financial and socio-economic status of the old artists and scholars who have contributed significantly in their specialized fields of arts, letters, etc. in their active age or are still contributing in the field of arts, letters, etc. but due to old age, they have to lead a miserable life or are in penury condition."
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "answer_md": "The Scheme is meant for improving the financial and socio-economic status of the old artists and scholars who have contributed significantly in their specialized fields of arts, letters, etc. in their active age or are still contributing in the field of arts, letters, etc. but due to old age, they have to lead a miserable life or are in penury condition.\n",
+            "question": "What is the “Scheme for Financial Assistance for Veteran Artists”?"
+          },
+          {
+            "answer": [
+              {
+                "children": [
+                  {
+                    "text": "Yes, it is a Centrally Sponsored Scheme."
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "answer_md": "Yes, it is a Centrally Sponsored Scheme.\n",
+            "question": "Is it a Centrally Sponsored Scheme?"
+          },
+          {
+            "answer": [
+              {
+                "children": [
+                  {
+                    "text": "Ministry of Culture, Government of India"
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "answer_md": "Ministry of Culture, Government of India\n",
+            "question": "Which ministry has launched this scheme?"
+          },
+          {
+            "answer": [
+              {
+                "children": [
+                  {
+                    "text": "A person or traditional scholars who have made significant contributions in the field of arts, letters, etc. are eligible to apply under the scheme."
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "answer_md": "A person or traditional scholars who have made significant contributions in the field of arts, letters, etc. are eligible to apply under the scheme.\n",
+            "question": "Who is eligible to get the benefits under the scheme?"
+          },
+          {
+            "answer": [
+              {
+                "children": [
+                  {
+                    "text": "The personal income of the applicant (including the income of the spouse) must not exceed ₹48,000/- per annum."
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "answer_md": "The personal income of the applicant (including the income of the spouse) must not exceed [?]48,000/- per annum.\n",
+            "question": "What is the income criterion to apply under the scheme?"
+          },
+          {
+            "answer": [
+              {
+                "children": [
+                  {
+                    "text": "No, artist’s pension assistance will be excluded which is getting from the Government."
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "answer_md": "No, artist's pension assistance will be excluded which is getting from the Government.\n",
+            "question": "Will the artist's pension assistance be included in his/her annual income? "
+          },
+          {
+            "answer": [
+              {
+                "children": [
+                  {
+                    "text": "The applicant should not be less than 60 (sixty) years of age (This does not apply in the case of a spouse). "
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "answer_md": "The applicant should not be less than 60 (sixty) years of age (This does not apply in the case of a spouse). \n",
+            "question": "What should be the age criterion to apply under the scheme?"
+          },
+          {
+            "answer": [
+              {
+                "children": [
+                  {
+                    "text": "No, the applicant artist should not be getting financial assistance under other Schemes of the Ministry viz. Repertory Grant etc."
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "answer_md": "No, the applicant artist should not be getting financial assistance under other Schemes of the Ministry viz. Repertory Grant etc.\n",
+            "question": "Will an applicant be eligible to apply if he/she is getting financial assistance under other Schemes of the Ministry?"
+          },
+          {
+            "answer": [
+              {
+                "children": [
+                  {
+                    "text": "Under the scheme, a total allowance of ₹6000/- per month will be given to an eligible beneficiary."
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "answer_md": "Under the scheme, a total allowance of [?]6000/- per month will be given to an eligible beneficiary.\n",
+            "question": "What is the benefit of the scheme?"
+          },
+          {
+            "answer": [
+              {
+                "children": [
+                  {
+                    "text": "In case of the death of a beneficiary getting an artist pension, the financial assistance may be transferred, at the discretion of the Central Government, in the name of the spouse of the beneficiary till life."
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "answer_md": "In case of the death of a beneficiary getting an artist pension, the financial assistance may be transferred, at the discretion of the Central Government, in the name of the spouse of the beneficiary till life.\n",
+            "question": "Who will get the pension in case of the death of a beneficiary?"
+          },
+          {
+            "answer": [
+              {
+                "children": [
+                  {
+                    "text": "The monthly allowance contributed by the State Government/UT Administration concerned shall be at least ₹500/- per month per beneficiary. In respect of State Govt./UT Administration where there is no provision for an Artist's Pension, ₹6000/- per month will be paid as an Artist Pension by the Central Government."
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "answer_md": "The monthly allowance contributed by the State Government/UT Administration concerned shall be at least [?]500/- per month per beneficiary. In respect of State Govt./UT Administration where there is no provision for an Artist's Pension, [?]6000/- per month will be paid as an Artist Pension by the Central Government.\n",
+            "question": "How much minimum monthly allowance will be contributed by the State Government/UT Administration concerned?"
+          },
+          {
+            "answer": [
+              {
+                "children": [
+                  {
+                    "text": "The application may be made online by using the Registration/login Page of \"Culture Scheme Monitoring System (CSMS)\" on the website of the Ministry of Culture under the heading of \"MOC Schemes Application\"."
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "answer_md": "The application may be made online by using the Registration/login Page of \"Culture Scheme Monitoring System (CSMS)\" on the website of the Ministry of Culture under the heading of \"MOC Schemes Application\".\n",
+            "question": "How can I apply under the scheme?"
+          }
+        ]
+      },
+      "schemeId": "6296022d72acc0e5ffb2ee78"
+    },
+    "error": "{}",
+    "errorDescription": "",
+    "status": "Success",
+    "statusCode": 200
+  },
+  "docs_raw": {
+    "data": {
+      "_id": "629602fe72acc0e5ffb2ef21",
+      "en": {
+        "documentsRequired_md": "\n   1. A recent (not older than six months) clear &amp;amp; colored passport-size photograph of the applicant to be affixed on the specified place in the application form;\n   1. Self-attested copy of any one document from the following listed documents for address proof:- Aadhaar Card issued by Unique Identification Authority of India(UIDAI); Elector’s photo identity card; Passport; Driving License; Electricity Bill; Landline telephone or broadband connection bill; Water Bill; Consumer gas connection card or book or piped gas bill; Bank account statement, Domicile certificate issued by the Government; Passport of the spouse; Post office passbook having an address of the applicant; Property registration document\n   1. Self-attested copy of any one document from the following listed documents for proof of Date of Birth:- Aadhaar Card issued by UIDAI; PAN Card, Elector’s photo identity card; Passport; Driving License; Birth Certificate issued by the Municipal Authority or any office authorized to issue Birth and Death Certificate by the Registrar of Birth and Deaths; Marriage certificate issued by Registrar of Marriages; Matriculation/10th class certificate or mark sheet of recognized Board; Domicile certificate issued by the Government.\n   1. Self-attested copy of Aadhaar Card issued by UIDAI.\n   1. Original copy of Income Certificate in the prescribed format [Annexure-II(A)] issued by the Competent Authority of the State/UTs concerned.\n   1. Copies of relevant documents which support the applicant’s contributions made in the field of Art, Culture, etc., or awards, recognition, or distinction received by the applicant from Central/State Government/Union Territory or any prominent Literary or Arts Society.\n   1. Duly filled-in and signed prescribed Bank Authorization letter (Annexure-IV) which is verified &amp;amp; signed by the Manager of the concerned Bank (in original).\n   1. Recommendation letter obtained from the Culture Department of the concerned Stated Government/UT Administrations in the prescribed format [Part-II of the Application Form (Appendix)].\n\n**In case of pension to the spouse in case of death of beneficiary:**\n\n   1. Copy of death certificate of the late beneficiary in original or self-attested;\n   1. Documentary proof to support that the late beneficiary was getting artistes pension;\n   1. Legal heir certificate in the prescribed proforma issued by the Competent Authority and an affidavit from SDM or 1st Class Magistrate in proforma;\n   1. Self-attested copy of the Digital Life Certificate (DLC) of the spouse processed through Jeevan Pramaan Portal https://jeevanpramaan.gov.in\n   1. Self-attested copy of the latest Income Certificate of the spouse in the prescribed format [Annexure-II(A)] issued by the concerned Competent Authority of the States/UTs[Annexure-II(B)];\n   1. Self-attested copy of Aadhaar Card of spouse issued by UIDAI;\n   1. Self-attested copy of any document in support of address proof of the spouse.\n   1. An undertaking that he/she is not getting financial assistance under other Schemes of the Ministry of Culture or other Ministry/Department of Central Government for the same purpose.\n   1. Bank Authorization Letter in the prescribed format (Annexure-IV)\n\n",
+        "documents_required": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "text": "A recent (not older than six months) clear & colored passport-size photograph of the applicant to be affixed on the specified place in the application form;"
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Self-attested copy of any one document from the following listed documents for address proof:- Aadhaar Card issued by Unique Identification Authority of India(UIDAI); Elector’s photo identity card; Passport; Driving License; Electricity Bill; Landline telephone or broadband connection bill; Water Bill; Consumer gas connection card or book or piped gas bill; Bank account statement, Domicile certificate issued by the Government; Passport of the spouse; Post office passbook having an address of the applicant; Property registration document"
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Self-attested copy of any one document from the following listed documents for proof of Date of Birth:- Aadhaar Card issued by UIDAI; PAN Card, Elector’s photo identity card; Passport; Driving License; Birth Certificate issued by the Municipal Authority or any office authorized to issue Birth and Death Certificate by the Registrar of Birth and Deaths; Marriage certificate issued by Registrar of Marriages; Matriculation/10th class certificate or mark sheet of recognized Board; Domicile certificate issued by the Government."
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Self-attested copy of Aadhaar Card issued by UIDAI."
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Original copy of Income Certificate in the prescribed format [Annexure-II(A)] issued by the Competent Authority of the State/UTs concerned."
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Copies of relevant documents which support the applicant’s contributions made in the field of Art, Culture, etc., or awards, recognition, or distinction received by the applicant from Central/State Government/Union Territory or any prominent Literary or Arts Society."
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Duly filled-in and signed prescribed Bank Authorization letter (Annexure-IV) which is verified & signed by the Manager of the concerned Bank (in original)."
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Recommendation letter obtained from the Culture Department of the concerned Stated Government/UT Administrations in the prescribed format [Part-II of the Application Form (Appendix)]."
+                      }
+                    ],
+                    "type": "list_item"
+                  }
+                ],
+                "type": "ol_list"
+              }
+            ],
+            "type": "align_justify"
+          },
+          {
+            "children": [
+              {
+                "bold": true,
+                "text": "In case of pension to the spouse in case of death of beneficiary:"
+              }
+            ],
+            "type": "paragraph"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "text": "Copy of death certificate of the late beneficiary in original or self-attested;"
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Documentary proof to support that the late beneficiary was getting artistes pension;"
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Legal heir certificate in the prescribed proforma issued by the Competent Authority and an affidavit from SDM or 1st Class Magistrate in proforma;"
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Self-attested copy of the Digital Life Certificate (DLC) of the spouse processed through Jeevan Pramaan Portal https://jeevanpramaan.gov.in"
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Self-attested copy of the latest Income Certificate of the spouse in the prescribed format [Annexure-II(A)] issued by the concerned Competent Authority of the States/UTs[Annexure-II(B)];"
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Self-attested copy of Aadhaar Card of spouse issued by UIDAI;"
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Self-attested copy of any document in support of address proof of the spouse."
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "An undertaking that he/she is not getting financial assistance under other Schemes of the Ministry of Culture or other Ministry/Department of Central Government for the same purpose."
+                      }
+                    ],
+                    "type": "list_item"
+                  },
+                  {
+                    "children": [
+                      {
+                        "text": "Bank Authorization Letter in the prescribed format (Annexure-IV)"
+                      }
+                    ],
+                    "type": "list_item"
+                  }
+                ],
+                "type": "ol_list"
+              }
+            ],
+            "type": "align_justify"
+          }
+        ]
+      },
+      "schemeId": "6296022d72acc0e5ffb2ee78"
+    },
+    "error": "{}",
+    "errorDescription": "",
+    "status": "Success",
+    "statusCode": 200
+  }
+}
