@@ -13,6 +13,8 @@ data/raw
 **/chroma/
 **/chroma.sqlite3
 
+src/scraping/artifacts/
+
 # Generated embedding and index files
 *.bin
 *.pickle

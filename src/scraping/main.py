@@ -1,53 +1,345 @@
-
+# 2026-12-03 22:13:20,181 | INFO | __main__ | SUCCESS | mts | Motorized Tricycle Yojana | completed=2315
 import argparse
 import json
 import logging
 import os
+import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 from src.scraping.client import make_client
-from src.scraping.config import CANDIDATE_DIR, EXPORT_DIR, RAW_DIR
+from src.scraping.config import (
+    BATCH_SIZE,
+    CANDIDATE_DIR,
+    LOG_DIR,
+    RAW_DIR,
+)
 from src.scraping.discovery import search_schemes
 from src.scraping.extractor import fetch_scheme
-from src.scraping.exporter import save_all
 
 load_dotenv()
+
 logger = logging.getLogger(__name__)
 
+CHECKPOINT_FILE = CANDIDATE_DIR / "monitor_checkpoint.json"
 
-def save_candidates(records):
-    if not records:
-        raise RuntimeError("No schemes scraped. Candidate file was not created.")
 
-    CANDIDATE_DIR.mkdir(parents=True, exist_ok=True)
+def setup_logging(run_id):
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
 
+    log_file = LOG_DIR / f"monitor_{run_id}.log"
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+        handlers=[
+            logging.FileHandler(log_file, encoding="utf-8"),
+            logging.StreamHandler(sys.stdout),
+        ],
+        force=True,
+    )
+
+    logger.info("Log file: %s", log_file)
+
+
+def save_json(path: Path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    temp_path = path.with_suffix(path.suffix + ".tmp")
+
+    temp_path.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    temp_path.replace(path)
+
+
+def load_checkpoint():
+    if not CHECKPOINT_FILE.exists():
+        return None
+
+    try:
+        state = json.loads(
+            CHECKPOINT_FILE.read_text(encoding="utf-8")
+        )
+    except (json.JSONDecodeError, OSError):
+        logger.exception("Could not read monitoring checkpoint.")
+        raise
+
+    if not isinstance(state, dict):
+        raise ValueError("Invalid monitoring checkpoint format.")
+
+    return state
+
+
+def save_checkpoint(state):
+    save_json(CHECKPOINT_FILE, state)
+
+
+def new_run():
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+    return {
+        "run_id": run_id,
+        "status": "running",
+        "started_at": datetime.now().isoformat(timespec="seconds"),
+        "completed_at": None,
+        "records": [],
+        "completed_slugs": [],
+        "failed": {},
+        "candidate_file": None,
+    }
+
+
+def publish_candidates(state):
+    records = state["records"]
+
+    if not records:
+        raise RuntimeError("No scheme records collected.")
+
+    run_id = state["run_id"]
+
     candidate_path = CANDIDATE_DIR / f"schemes_{run_id}.json"
     latest_path = CANDIDATE_DIR / "latest.json"
 
-    content = json.dumps(records, ensure_ascii=False, indent=2)
+    save_json(candidate_path, records)
+    save_json(latest_path, records)
 
-    candidate_path.write_text(content, encoding="utf-8")
-    latest_path.write_text(content, encoding="utf-8")
+    state["candidate_file"] = str(candidate_path.resolve())
+    state["status"] = "completed"
+    state["completed_at"] = datetime.now().isoformat(timespec="seconds")
 
-    print(f"\nCandidate snapshot: {candidate_path}")
-    print(f"Latest candidate: {latest_path}")
+    save_checkpoint(state)
+
+    logger.info("Candidate snapshot published: %s", candidate_path)
+    logger.info("Latest candidate updated: %s", latest_path)
+
+
+def run_monitoring(api_key, batch_size, fresh=False):
+    if fresh:
+        if CHECKPOINT_FILE.exists():
+            CHECKPOINT_FILE.unlink()
+        state = new_run()
+    else:
+        state = load_checkpoint()
+
+        if state is None:
+            state = new_run()
+
+        elif state.get("status") == "completed":
+            raise RuntimeError(
+                "The previous monitoring run is already completed. "
+                "Use --fresh to start the next run."
+            )
+
+    run_id = state["run_id"]
+    setup_logging(run_id)
+
+    records = state.get("records", [])
+    completed = set(state.get("completed_slugs", []))
+    failed = state.get("failed", {})
+
+    # Prevent duplicate scheme records if a checkpoint was edited manually.
+    record_slugs = {
+        record.get("slug")
+        for record in records
+        if record.get("slug")
+    }
+    completed.update(record_slugs)
+
+    state["records"] = records
+    state["completed_slugs"] = sorted(completed)
+    state["failed"] = failed
+    state["status"] = "running"
+
+    save_checkpoint(state)
+
+    raw_dir = RAW_DIR / "monitoring" / run_id
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    started = time.monotonic()
+    processed_since_checkpoint = 0
+    batch_number = 0
+    run_failed = False
+
+    logger.info("=" * 65)
+    logger.info("Monitoring run: %s", run_id)
+    logger.info("Completed schemes already saved: %s", len(completed))
+    logger.info("Previously failed schemes to retry: %s", len(failed))
+    logger.info("Batch size: %s", batch_size)
+    logger.info("=" * 65)
+
+    try:
+        with make_client(api_key) as client:
+            for hit in search_schemes(client):
+                slug = hit.get("slug")
+
+                if not slug:
+                    logger.warning(
+                        "Discovery returned a scheme without a slug: %s",
+                        hit.get("name"),
+                    )
+                    raise RuntimeError(
+                        "Discovery returned a scheme without a slug."
+                    )
+
+                if slug in completed:
+                    continue
+
+                try:
+                    record = fetch_scheme(
+                        client,
+                        hit,
+                        raw_dir=raw_dir,
+                        refetch_faqs=False,
+                    )
+
+                    if not record:
+                        raise RuntimeError("Extractor returned no record.")
+
+                    records.append(record)
+                    completed.add(slug)
+                    failed.pop(slug, None)
+
+                    logger.info(
+                        "SUCCESS | %s | %s | completed=%s",
+                        slug,
+                        record.get("name"),
+                        len(completed),
+                    )
+
+                except Exception as exc:
+                    failed[slug] = {
+                        "slug": slug,
+                        "scheme_name": hit.get("name"),
+                        "error": str(exc),
+                        "failed_at": datetime.now().isoformat(
+                            timespec="seconds"
+                        ),
+                    }
+
+                    logger.exception(
+                        "FAILED | %s | %s",
+                        slug,
+                        hit.get("name"),
+                    )
+
+                processed_since_checkpoint += 1
+
+                if processed_since_checkpoint >= batch_size:
+                    batch_number += 1
+
+                    state["records"] = records
+                    state["completed_slugs"] = sorted(completed)
+                    state["failed"] = failed
+                    state["last_batch"] = batch_number
+                    state["updated_at"] = datetime.now().isoformat(
+                        timespec="seconds"
+                    )
+
+                    save_checkpoint(state)
+
+                    elapsed = (time.monotonic() - started) / 60
+
+                    logger.info(
+                        "BATCH %s SAVED | completed=%s | failed=%s | "
+                        "records=%s | elapsed=%.2f minutes",
+                        batch_number,
+                        len(completed),
+                        len(failed),
+                        len(records),
+                        elapsed,
+                    )
+
+                    processed_since_checkpoint = 0
+
+        # Save remaining records after the final partial batch.
+        state["records"] = records
+        state["completed_slugs"] = sorted(completed)
+        state["failed"] = failed
+        state["updated_at"] = datetime.now().isoformat(
+            timespec="seconds"
+        )
+
+        if processed_since_checkpoint:
+            save_checkpoint(state)
+
+        elapsed = (time.monotonic() - started) / 60
+
+        logger.info("=" * 65)
+        logger.info("Scraping discovery finished.")
+        logger.info("Successfully completed: %s", len(completed))
+        logger.info("Failed schemes: %s", len(failed))
+        logger.info("Elapsed time: %.2f minutes", elapsed)
+
+        if failed:
+            state["status"] = "incomplete"
+            state["elapsed_minutes"] = round(elapsed, 2)
+            save_checkpoint(state)
+
+            logger.error(
+                "Monitoring incomplete. Candidate was NOT published. "
+                "Run the same command again to retry failed schemes."
+            )
+            return 1
+
+        state["elapsed_minutes"] = round(elapsed, 2)
+        publish_candidates(state)
+
+        logger.info("Monitoring completed successfully.")
+        logger.info("Production exports were not modified.")
+        logger.info("Ingestion and indexing were not started.")
+
+        return 0
+
+    except KeyboardInterrupt:
+        state["records"] = records
+        state["completed_slugs"] = sorted(completed)
+        state["failed"] = failed
+        state["status"] = "interrupted"
+        state["updated_at"] = datetime.now().isoformat(
+            timespec="seconds"
+        )
+        save_checkpoint(state)
+
+        logger.warning(
+            "Monitoring interrupted by user. Checkpoint saved. "
+            "Run again to resume."
+        )
+        return 130
+
+    except Exception:
+        state["records"] = records
+        state["completed_slugs"] = sorted(completed)
+        state["failed"] = failed
+        state["status"] = "incomplete"
+        state["updated_at"] = datetime.now().isoformat(
+            timespec="seconds"
+        )
+        save_checkpoint(state)
+
+        logger.exception(
+            "Monitoring stopped unexpectedly. Checkpoint preserved."
+        )
+        raise
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Fetch scheme data from myscheme.gov.in"
+        description="Monitor myScheme scheme updates."
     )
 
-    parser.add_argument("--keyword", default="")
-    parser.add_argument("--category")
-    parser.add_argument("--all", action="store_true")
     parser.add_argument("--monitor", action="store_true")
-    parser.add_argument("--max", type=int)
-    parser.add_argument("--refetch-faqs", action="store_true")
+    parser.add_argument("--fresh", action="store_true")
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=BATCH_SIZE,
+    )
     parser.add_argument(
         "--api-key",
         default=os.getenv("MYSCHEME_API_KEY"),
@@ -55,73 +347,26 @@ def main():
 
     args = parser.parse_args()
 
+    if not args.monitor:
+        parser.error("Use --monitor to start the monitoring workflow.")
+
     if not args.api_key:
-        parser.error("Set MYSCHEME_API_KEY in .env or pass --api-key.")
+        parser.error("Set MYSCHEME_API_KEY in your .env file.")
 
-    if args.monitor and (args.keyword or args.category or args.max):
-        parser.error("--monitor runs a complete scrape; don't combine it with filters.")
-
-    if not args.monitor and not (args.keyword or args.category or args.all):
-        parser.error("Give --keyword, --category, --all, or --monitor.")
-
-    records = []
-    seen = set()
-
-    # A separate cache for every monitoring run forces fresh API requests.
-    if args.monitor:
-        run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
-        raw_dir = RAW_DIR / "monitoring" / run_id
-    else:
-        raw_dir = RAW_DIR
-
-    raw_dir.mkdir(parents=True, exist_ok=True)
-    EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    if args.batch_size < 1:
+        parser.error("--batch-size must be greater than zero.")
 
     try:
-        with make_client(args.api_key) as client:
-            for hit in search_schemes(
-                client,
-                keyword=args.keyword,
-                category=args.category,
-                max_results=None if args.monitor else args.max,
-            ):
-                slug = hit.get("slug")
-
-                if not slug or slug in seen:
-                    continue
-
-                seen.add(slug)
-
-                record = fetch_scheme(
-                    client,
-                    hit,
-                    raw_dir=raw_dir,
-                    refetch_faqs=args.monitor or args.refetch_faqs,
-                )
-
-                if record:
-                    records.append(record)
-                    print(
-                        f"[{len(records)}] {record['name'][:70]} "
-                        f"FAQs={len(record.get('faqs') or [])}"
-                    )
-
-        if args.monitor:
-            save_candidates(records)
-            print(f"\nMonitoring scrape completed: {len(records)} schemes.")
-            print("Existing exports were not modified.")
-        else:
-            save_all(records, out_dir=EXPORT_DIR, name="schemes")
-            print(f"\nScraping completed: {len(records)} schemes.")
-
+        return run_monitoring(
+            api_key=args.api_key,
+            batch_size=args.batch_size,
+            fresh=args.fresh,
+        )
     except Exception:
-        logger.exception("Scraping process failed")
-        raise
+        logging.basicConfig(level=logging.ERROR)
+        logger.exception("Could not start monitoring.")
+        return 1
 
 
 if __name__ == "__main__":
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s | %(levelname)s | %(message)s",
-    )
-    main()
+    raise SystemExit(main())

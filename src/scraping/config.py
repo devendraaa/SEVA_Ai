@@ -18,6 +18,7 @@ PAGE_SIZE = 10
 DELAY = 1.0
 TIMEOUT = 30
 RETRIES = 3
+BATCH_SIZE = 50
 
 # Artifact directories
 SCRAPING_DIR = Path(__file__).resolve().parent
@@ -27,11 +28,8 @@ RAW_DIR = ARTIFACTS_DIR / "raw"
 EXPORT_DIR = ARTIFACTS_DIR / "exports"
 SNAPSHOT_DIR = ARTIFACTS_DIR / "snapshots"
 CHANGE_REPORT_DIR = ARTIFACTS_DIR / "change_reports"
-
 CANDIDATE_DIR = ARTIFACTS_DIR / "candidates"
 LOG_DIR = ARTIFACTS_DIR / "logs"
-
-BATCH_SIZE = 50
 
 for directory in (
     RAW_DIR,

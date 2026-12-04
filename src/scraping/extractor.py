@@ -1,6 +1,6 @@
 
 import json
-import re
+import logging
 import time
 from datetime import date
 from pathlib import Path
@@ -17,11 +17,12 @@ from src.scraping.config import (
 )
 from src.scraping.parser import (
     clean,
-    find_key,
     label_of,
     parse_faqs,
     parse_documents,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def internal_id_from(detail):
@@ -66,7 +67,6 @@ def extract_links(value):
     return list(unique.values())
 
 
-
 def build_record(hit, detail, faqs, docs, internal_id):
     data = detail.get("data", detail)
     en = data.get("en", {})
@@ -78,7 +78,6 @@ def build_record(hit, detail, faqs, docs, internal_id):
     application = en.get("applicationProcess", [])
     references = content.get("references", []) or []
 
-    # Official reference links
     official_links = [
         {
             "title": clean(ref.get("title")),
@@ -88,7 +87,6 @@ def build_record(hit, detail, faqs, docs, internal_id):
         if isinstance(ref, dict) and ref.get("url")
     ]
 
-    # Application links from application process
     application_links = []
 
     for item in application:
@@ -105,7 +103,6 @@ def build_record(hit, detail, faqs, docs, internal_id):
             extract_links(item.get("process", []))
         )
 
-    # Include official references specifically identified as application portals.
     for link in official_links:
         title = link["title"].lower()
 
@@ -119,7 +116,6 @@ def build_record(hit, detail, faqs, docs, internal_id):
                 "url": link["url"],
             })
 
-    # Remove duplicate URLs
     unique_links = {}
 
     for link in application_links:
@@ -127,7 +123,6 @@ def build_record(hit, detail, faqs, docs, internal_id):
 
     application_links = list(unique_links.values())
 
-    # Select the best primary application URL.
     apply_url = None
 
     for link in official_links:
@@ -152,7 +147,6 @@ def build_record(hit, detail, faqs, docs, internal_id):
     if not apply_url and application_links:
         apply_url = application_links[0]["url"]
 
-    # Application process
     application_steps = []
 
     for item in application:
@@ -231,7 +225,6 @@ def build_record(hit, detail, faqs, docs, internal_id):
     }
 
 
-
 def fetch_scheme(
     client,
     hit,
@@ -241,33 +234,37 @@ def fetch_scheme(
     slug = hit.get("slug")
 
     if not slug:
-        return None
+        raise ValueError("Discovery result has no scheme slug.")
 
     raw_dir.mkdir(parents=True, exist_ok=True)
     cache = raw_dir / f"{slug}.json"
 
-    raw = (
-        json.loads(cache.read_text(encoding="utf-8"))
-        if cache.exists()
-        else {}
+    # A cached file is written only after all required fetches succeed.
+    if cache.exists() and not refetch_faqs:
+        raw = json.loads(cache.read_text(encoding="utf-8"))
+
+        if raw.get("complete") is True:
+            return build_record(
+                hit,
+                raw["detail"],
+                parse_faqs(raw.get("faq_raw")),
+                parse_documents(raw.get("docs_raw")),
+                raw.get("internal_id"),
+            )
+
+    raw = {}
+
+    detail = get_json(
+        client,
+        DETAIL_URL,
+        {"slug": slug, "lang": "en"},
     )
+    time.sleep(DELAY)
 
-    dirty = False
+    internal_id = internal_id_from(detail)
 
-    if not raw.get("detail"):
-        raw["detail"] = get_json(
-            client,
-            DETAIL_URL,
-            {"slug": slug, "lang": "en"},
-        )
-        time.sleep(DELAY)
-        dirty = True
-
-    scheme_id = raw.get("internal_id") or internal_id_from(
-        raw.get("detail")
-    )
-
-    if not scheme_id:
+    # Fallback to the website detail endpoint.
+    if not detail or not internal_id:
         ok, site_detail = get_site_json(
             client,
             SITE_DETAIL_URL,
@@ -276,62 +273,63 @@ def fetch_scheme(
         )
         time.sleep(DELAY)
 
-        scheme_id = internal_id_from(site_detail)
+        if ok and site_detail:
+            detail = site_detail
+            internal_id = internal_id_from(site_detail)
 
-        if site_detail and not raw.get("detail"):
-            raw["detail"] = site_detail
+    if not detail:
+        raise RuntimeError(f"Scheme detail fetch failed: {slug}")
 
-        dirty = True
+    if not internal_id:
+        raise RuntimeError(f"Could not resolve internal ID: {slug}")
 
-    raw["internal_id"] = scheme_id
-
-    if not raw.get("detail"):
-        print(f"    [skip] no detail for {slug}")
-        return None
-
-    if scheme_id:
-        if refetch_faqs or "faq_raw" not in raw:
-            ok, data = get_site_json(
-                client,
-                SITE_FAQ_URL.format(id=scheme_id),
-                {"lang": "en"},
-                slug,
-            )
-            time.sleep(DELAY)
-
-            if ok:
-                raw["faq_raw"] = data
-                dirty = True
-
-        if refetch_faqs or "docs_raw" not in raw:
-            ok, data = get_site_json(
-                client,
-                SITE_DOCS_URL.format(id=scheme_id),
-                {"lang": "en"},
-                slug,
-            )
-            time.sleep(DELAY)
-
-            if ok:
-                raw["docs_raw"] = data
-                dirty = True
-
-    if dirty:
-        cache.write_text(
-            json.dumps(raw, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-
-    faqs = parse_faqs(raw.get("faq_raw"))
-    docs = parse_documents(raw.get("docs_raw"))
-
-    if not raw.get("detail"):
-        raise RuntimeError(f"Failed to fetch scheme detail: {slug}")
-
-    return build_record(
-        hit,
-        raw["detail"],
-        faqs,
-        docs,
-        scheme_id,
+    ok, faq_raw = get_site_json(
+        client,
+        SITE_FAQ_URL.format(id=internal_id),
+        {"lang": "en"},
+        slug,
     )
+    time.sleep(DELAY)
+
+    if not ok:
+        raise RuntimeError(f"FAQ request failed after retries: {slug}")
+
+    ok, docs_raw = get_site_json(
+        client,
+        SITE_DOCS_URL.format(id=internal_id),
+        {"lang": "en"},
+        slug,
+    )
+    time.sleep(DELAY)
+
+    if not ok:
+        raise RuntimeError(f"Documents request failed after retries: {slug}")
+
+    raw = {
+        "detail": detail,
+        "internal_id": internal_id,
+        "faq_raw": faq_raw,
+        "docs_raw": docs_raw,
+        "complete": True,
+    }
+
+    record = build_record(
+        hit,
+        detail,
+        parse_faqs(faq_raw),
+        parse_documents(docs_raw),
+        internal_id,
+    )
+
+    if not record.get("scheme_id"):
+        raise RuntimeError(f"Scheme ID missing from discovery result: {slug}")
+
+    # Cache only after the entire scheme has been fetched successfully.
+    temp_cache = cache.with_suffix(".json.tmp")
+    temp_cache.write_text(
+        json.dumps(raw, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    temp_cache.replace(cache)
+
+    return record

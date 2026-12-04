@@ -31,6 +31,12 @@ def make_client(api_key: str) -> httpx.Client:
     )
 
 
+def _wait(attempt):
+    delay = DELAY * attempt * 2
+    logger.info("Retrying request in %.1f seconds", delay)
+    time.sleep(delay)
+
+
 def get_json(client, url, params=None):
     for attempt in range(1, RETRIES + 1):
         try:
@@ -45,21 +51,33 @@ def get_json(client, url, params=None):
                 )
 
             if response.status_code in (400, 404):
+                logger.warning(
+                    "HTTP %s for %s",
+                    response.status_code,
+                    url,
+                )
                 return None
 
             logger.warning(
-                "HTTP %s for %s (attempt %s)",
+                "HTTP %s for %s (attempt %s/%s)",
                 response.status_code,
                 url,
                 attempt,
+                RETRIES,
             )
 
         except (httpx.HTTPError, ValueError):
-            logger.exception("API request failed (attempt %s)", attempt)
+            logger.exception(
+                "API request failed (attempt %s/%s): %s",
+                attempt,
+                RETRIES,
+                url,
+            )
 
         if attempt < RETRIES:
-            time.sleep(DELAY * attempt * 2)
+            _wait(attempt)
 
+    logger.error("API request exhausted retries: %s", url)
     return None
 
 
@@ -80,20 +98,33 @@ def get_site_json(client, url, params=None, slug=None):
             if response.status_code == 200:
                 return True, response.json()
 
+            # These endpoints may legitimately have no FAQ/documents.
             if response.status_code in (400, 404):
+                logger.info(
+                    "No optional site data available: HTTP %s | %s",
+                    response.status_code,
+                    url,
+                )
                 return True, None
 
             logger.warning(
-                "HTTP %s for %s (attempt %s)",
+                "Site API HTTP %s (attempt %s/%s): %s",
                 response.status_code,
-                url,
                 attempt,
+                RETRIES,
+                url,
             )
 
         except (httpx.HTTPError, ValueError):
-            logger.exception("Site API request failed (attempt %s)", attempt)
+            logger.exception(
+                "Site API request failed (attempt %s/%s): %s",
+                attempt,
+                RETRIES,
+                url,
+            )
 
         if attempt < RETRIES:
-            time.sleep(DELAY * attempt * 2)
+            _wait(attempt)
 
+    logger.error("Site API request exhausted retries: %s", url)
     return False, None
