@@ -1,239 +1,571 @@
-
-import argparse
 import json
 import logging
-from datetime import datetime
+import re
 from pathlib import Path
-
-from src.scraping.config import (
-    CANDIDATE_DIR,
-    CHANGE_REPORT_DIR,
-    EXPORT_DIR,
-)
+from urllib.parse import urlsplit, urlunsplit
 
 logger = logging.getLogger(__name__)
 
-OLD_FILE = "G:\\SEVA_Ai\\Seva_ai_data\\vs_data\\Raw\\all_schemes\\all_schemes.json"
-NEW_FILE = CANDIDATE_DIR / "monitor_checkpoint.json"
+# --------------------------------------------------
+# PATHS
+# --------------------------------------------------
 
+PROJECT_DIR = Path(__file__).resolve().parents[2]
+
+OLD_FILE = Path(
+    r"G:\SEVA_Ai\Seva_ai_data\vs_data\Raw\all_schemes\all_schemes.json"
+)
+
+CANDIDATE_DIR = PROJECT_DIR / "src" / "scraping" / "artifacts" / "candidates"
+NEW_FILE = CANDIDATE_DIR / "latest.json"
+
+CHANGE_REPORT_DIR = (
+    PROJECT_DIR / "src" / "scraping" / "artifacts" / "change_reports"
+)
 REPORT_FILE = CHANGE_REPORT_DIR / "scheme_change_report.json"
 
-# These schemes were discovered but their detail APIs returned data=null.
-# Do not classify them as removed from myScheme.
-UNAVAILABLE_SLUGS = {"visvasi", "vpby"}
+# --------------------------------------------------
+# CONFIGURATION
+# --------------------------------------------------
 
-# Ignore fields that change on every scraping run.
-IGNORE_FIELDS = {"fetched_on"}
+IGNORE_FIELDS = {
+    "fetched_on",
+    "apply_url_status",
+}
+
+NOT_EXTRACTED_FIELDS = {
+    "ministry",
+    "department",
+    "status",
+    "close_date",
+}
+
+# Level is excluded from this comparison run because the candidate
+# currently changes "State" to "State/ UT" across many schemes.
+# Re-enable after the scraper's level extraction is corrected.
+NOT_COMPARABLE_FIELDS = {
+    "level",
+}
+
+UNAVAILABLE_SLUGS = {
+    "visvasi",
+    "vpby",
+}
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+)
 
 
-def load_schemes(path):
-    """Load scheme records and index them by scheme_id."""
+# --------------------------------------------------
+# FILE LOADING
+# --------------------------------------------------
+
+def load_json(path):
+    logger.info("Loading dataset: %s", path)
 
     if not path.exists():
-        raise FileNotFoundError(f"Dataset not found: {path}")
+        raise FileNotFoundError(f"File not found: {path}")
 
-    records = json.loads(path.read_text(encoding="utf-8"))
+    with path.open("r", encoding="utf-8-sig") as file:
+        return json.load(file)
 
-    if not isinstance(records, list):
-        raise ValueError(f"Expected a JSON list in {path}")
 
-    schemes = {}
+def get_scheme_key(record):
+    return str(record.get("scheme_id") or "").strip()
 
-    for index, record in enumerate(records):
-        if not isinstance(record, dict):
-            raise ValueError(
-                f"Invalid record at index {index} in {path}"
+
+def get_slug(record):
+    return str(record.get("slug") or "").strip().lower()
+
+
+# --------------------------------------------------
+# NORMALIZATION
+# --------------------------------------------------
+
+def normalize_text(value):
+    if value is None:
+        return None
+
+    if isinstance(value, (dict, list)):
+        return value
+
+    value = str(value)
+    value = re.sub(r"\*\*(.*?)\*\*", r"\1", value)
+    value = re.sub(r"\*(.*?)\*", r"\1", value)
+    value = re.sub(r"__(.*?)__", r"\1", value)
+    value = re.sub(r"_(.*?)_", r"\1", value)
+    value = value.replace("`", "")
+    value = re.sub(r"^\s*#+\s*", "", value, flags=re.MULTILINE)
+    value = re.sub(r"\s+", " ", value)
+
+    return value.strip()
+
+
+def normalize_url(value):
+    """Normalize scheme-less URLs and insignificant URL formatting."""
+
+    if not value:
+        return None
+
+    value = str(value).strip().rstrip("*").strip()
+
+    if not value:
+        return None
+
+    # Treat protocol-relative and scheme-less URLs consistently.
+    if value.startswith("//"):
+        value = "https:" + value
+    elif not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*://", value):
+        value = "https://" + value
+
+    try:
+        parsed = urlsplit(value)
+
+        return urlunsplit((
+            parsed.scheme.lower(),
+            parsed.netloc.lower(),
+            parsed.path.rstrip("/"),
+            parsed.query,
+            parsed.fragment,
+        ))
+    except ValueError:
+        return value
+
+
+def normalize_categories(value):
+    if not value:
+        return []
+
+    if not isinstance(value, list):
+        value = [value]
+
+    result = []
+
+    for item in value:
+        if isinstance(item, dict):
+            item = item.get("label") or item.get("name") or item.get("value")
+
+        if item is not None:
+            result.append(normalize_text(item).lower())
+
+    return sorted(set(result))
+
+
+def normalize_links(value):
+    if not value:
+        return []
+
+    if not isinstance(value, list):
+        value = [value]
+
+    result = []
+
+    for item in value:
+        if isinstance(item, dict):
+            url = item.get("url") or item.get("link")
+        else:
+            url = item
+
+        normalized = normalize_url(url)
+
+        if normalized:
+            result.append(normalized)
+
+    return sorted(set(result))
+
+
+def is_document_heading(text):
+    """Ignore obvious section labels, not actual document requirements."""
+
+    value = text.strip().lower()
+
+    if not value.endswith(":"):
+        return False
+
+    # These words indicate that the line may name an actual requirement.
+    document_terms = (
+        "document", "certificate", "proof", "form", "passbook",
+        "identity", "photo", "photograph", "record", "receipt",
+        "statement", "card",
+    )
+
+    if any(term in value for term in document_terms):
+        return False
+
+    if value.startswith((
+        "for ",
+        "in case",
+        "where ",
+        "if ",
+        "applicable ",
+    )):
+        return True
+
+    return value in {
+        "following:",
+        "documents required:",
+        "required documents:",
+        "supporting documents:",
+    }
+
+
+def normalize_documents(value):
+    if not value:
+        return []
+
+    if isinstance(value, str):
+        value = [value]
+
+    if not isinstance(value, list):
+        value = [value]
+
+    result = []
+
+    for item in value:
+        if isinstance(item, dict):
+            item = (
+                item.get("name")
+                or item.get("document")
+                or item.get("title")
+                or str(item)
             )
 
-        scheme_id = record.get("scheme_id")
+        text = normalize_text(item)
 
-        if not scheme_id:
-            raise ValueError(
-                f"Missing scheme_id at index {index} in {path}"
+        if not text:
+            continue
+
+        text = re.sub(r"^[\s>*#\-]+", "", text).strip()
+
+        # Filter only recognizable section headings ending in a colon.
+        if is_document_heading(text):
+            continue
+
+        text = re.sub(r"\s+", " ", text)
+        text = text.strip(" .:-")
+
+        if text:
+            result.append(text.lower())
+
+    return sorted(set(result))
+
+
+def normalize_list(value):
+    if value is None:
+        return []
+
+    if not isinstance(value, list):
+        value = [value]
+
+    result = []
+
+    for item in value:
+        if isinstance(item, dict):
+            item = (
+                item.get("label")
+                or item.get("name")
+                or item.get("value")
+                or str(item)
             )
 
-        if scheme_id in schemes:
-            raise ValueError(
-                f"Duplicate scheme_id '{scheme_id}' in {path}"
-            )
+        if item is not None:
+            result.append(normalize_text(item).lower())
 
-        schemes[scheme_id] = record
-
-    return schemes
+    return sorted(set(result))
 
 
-def compare_schemes(old, new):
-    """Compare old and new records using scheme_id."""
+def normalize_value(field, value):
+    if field == "categories":
+        return normalize_categories(value)
 
-    old_ids = set(old)
-    new_ids = set(new)
+    if field in {"apply_links", "official_links"}:
+        return normalize_links(value)
 
-    changes = []
-    missing_ids = []
-    unavailable_schemes = []
+    if field == "apply_url":
+        return normalize_url(value)
 
-    for scheme_id in sorted(new_ids):
-        new_record = new[scheme_id]
-        old_record = old.get(scheme_id)
+    if field == "documents_required":
+        return normalize_documents(value)
 
-        # New scheme
-        if old_record is None:
-            changes.append({
+    if isinstance(value, str):
+        return normalize_text(value)
+
+    if isinstance(value, list):
+        return normalize_list(value)
+
+    return value
+
+
+# --------------------------------------------------
+# FIELD COMPARISON
+# --------------------------------------------------
+
+def compare_records(old_record, new_record):
+    field_changes = {}
+    normalized_equivalent = []
+    not_comparable = []
+
+    fields = set(old_record) | set(new_record)
+
+    for field in sorted(fields):
+        if field in IGNORE_FIELDS:
+            continue
+
+        if field in NOT_COMPARABLE_FIELDS:
+            not_comparable.append(field)
+            continue
+
+        old_value = old_record.get(field)
+        new_value = new_record.get(field)
+
+        if field in NOT_EXTRACTED_FIELDS and new_value is None:
+            not_comparable.append(field)
+            continue
+
+        # A failed apply_url extraction must not look like a deletion.
+        if (
+            field == "apply_url"
+            and new_record.get("apply_url_status") != "extracted"
+        ):
+            not_comparable.append(field)
+            continue
+
+        normalized_old = normalize_value(field, old_value)
+        normalized_new = normalize_value(field, new_value)
+
+        if normalized_old == normalized_new:
+            if old_value != new_value:
+                normalized_equivalent.append(field)
+            continue
+
+        change = {
+            "old_value": old_value,
+            "new_value": new_value,
+            "proceed": "no",
+        }
+
+        if field in {"apply_links", "official_links"}:
+            old_links = set(normalized_old or [])
+            new_links = set(normalized_new or [])
+            change["added"] = sorted(new_links - old_links)
+            change["removed"] = sorted(old_links - new_links)
+
+        elif field == "documents_required":
+            old_docs = set(normalized_old or [])
+            new_docs = set(normalized_new or [])
+            change["added"] = sorted(new_docs - old_docs)
+            change["removed"] = sorted(old_docs - new_docs)
+
+        field_changes[field] = change
+
+    return field_changes, normalized_equivalent, not_comparable
+
+
+# --------------------------------------------------
+# MAIN COMPARISON
+# --------------------------------------------------
+
+def compare_schemes(old_data, new_data):
+    old_map = {}
+    new_map = {}
+
+    for record in old_data:
+        key = get_scheme_key(record)
+        if key:
+            if key in old_map:
+                raise ValueError(f"Duplicate scheme_id in previous dataset: {key}")
+            old_map[key] = record
+
+    for record in new_data:
+        key = get_scheme_key(record)
+        if key:
+            if key in new_map:
+                raise ValueError(f"Duplicate scheme_id in candidate dataset: {key}")
+            new_map[key] = record
+
+    logger.info("Comparing scheme records...")
+
+    added = []
+    modified = []
+    unchanged = []
+    missing = []
+    unavailable = []
+
+    field_change_counts = {}
+    normalized_equivalent_counts = {}
+    not_comparable_counts = {}
+
+    for scheme_id, new_record in new_map.items():
+        if scheme_id not in old_map:
+            added.append({
                 "scheme_id": scheme_id,
                 "scheme_name": new_record.get("name"),
-                "change_type": "added",
+                "slug": new_record.get("slug"),
+                "new_record": new_record,
                 "proceed": "no",
-                "field_changes": {
-                    "record": {
-                        "old_value": None,
-                        "new_value": new_record,
-                    }
-                },
             })
             continue
 
-        # Existing scheme: compare all fields except ignored fields.
-        field_changes = {}
+        old_record = old_map[scheme_id]
 
-        fields = (
-            set(old_record.keys()) | set(new_record.keys())
-        ) - IGNORE_FIELDS
+        field_changes, equivalent, not_comparable = compare_records(
+            old_record, new_record
+        )
 
-        for field in sorted(fields):
-            old_value = old_record.get(field)
-            new_value = new_record.get(field)
+        for field in field_changes:
+            field_change_counts[field] = field_change_counts.get(field, 0) + 1
 
-            if old_value != new_value:
-                field_changes[field] = {
-                    "old_value": old_value,
-                    "new_value": new_value,
-                }
+        for field in equivalent:
+            normalized_equivalent_counts[field] = (
+                normalized_equivalent_counts.get(field, 0) + 1
+            )
+
+        for field in not_comparable:
+            not_comparable_counts[field] = (
+                not_comparable_counts.get(field, 0) + 1
+            )
 
         if field_changes:
-            changes.append({
+            modified.append({
                 "scheme_id": scheme_id,
                 "scheme_name": new_record.get("name"),
-                "change_type": "modified",
-                "proceed": "no",
+                "slug": new_record.get("slug"),
                 "field_changes": field_changes,
-            })
-
-    # Schemes in the old dataset but absent from the new dataset.
-    for scheme_id in sorted(old_ids - new_ids):
-        old_record = old[scheme_id]
-        slug = (old_record.get("slug") or "").lower()
-
-        if slug in UNAVAILABLE_SLUGS:
-            unavailable_schemes.append({
-                "scheme_id": scheme_id,
-                "scheme_name": old_record.get("name"),
-                "slug": slug,
-                "status": "detail_data_unavailable",
+                "proceed": "no",
             })
         else:
-            missing_ids.append(scheme_id)
+            unchanged.append({
+                "scheme_id": scheme_id,
+                "scheme_name": new_record.get("name"),
+            })
 
-    return changes, missing_ids, unavailable_schemes
+    for scheme_id, old_record in old_map.items():
+        if scheme_id in new_map:
+            continue
 
-
-def main():
-    parser = argparse.ArgumentParser(
-        description="Compare previous and newly scraped scheme datasets."
-    )
-
-    parser.add_argument("--old", type=Path, default=OLD_FILE)
-    parser.add_argument("--new", type=Path, default=NEW_FILE)
-
-    args = parser.parse_args()
-
-    try:
-        logger.info("Loading previous dataset: %s", args.old)
-        old = load_schemes(args.old)
-
-        logger.info("Loading new dataset: %s", args.new)
-        new = load_schemes(args.new)
-
-        logger.info("Comparing scheme records...")
-
-        changes, missing_ids, unavailable = compare_schemes(
-            old,
-            new,
-        )
-
-        added = sum(
-            item["change_type"] == "added"
-            for item in changes
-        )
-
-        modified = sum(
-            item["change_type"] == "modified"
-            for item in changes
-        )
-
-        matched_total = len(set(old) & set(new))
-        unchanged = matched_total - modified
-
-        report = {
-            "generated_at": datetime.now().isoformat(
-                timespec="seconds"
-            ),
-            "baseline_file": str(args.old),
-            "candidate_file": str(args.new),
-            "summary": {
-                "baseline_total": len(old),
-                "candidate_total": len(new),
-                "added": added,
-                "modified": modified,
-                "unchanged": unchanged,
-                "missing_from_candidate": len(missing_ids),
-                "unavailable": len(unavailable),
-            },
-            "missing_scheme_ids": missing_ids,
-            "unavailable_schemes": unavailable,
-            "changes": changes,
+        slug = get_slug(old_record)
+        item = {
+            "scheme_id": scheme_id,
+            "scheme_name": old_record.get("name"),
+            "slug": slug,
         }
 
-        CHANGE_REPORT_DIR.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
-
-        REPORT_FILE.write_text(
-            json.dumps(
-                report,
-                ensure_ascii=False,
-                indent=2,
-            ),
-            encoding="utf-8",
-        )
-
-        print("\n" + "=" * 55)
-        print("SCHEME COMPARISON COMPLETED")
-        print("=" * 55)
-        print(f"Previous schemes : {len(old)}")
-        print(f"New schemes      : {len(new)}")
-        print(f"Added            : {added}")
-        print(f"Modified         : {modified}")
-        print(f"Unchanged        : {unchanged}")
-        print(f"Missing          : {len(missing_ids)}")
-        print(f"Unavailable      : {len(unavailable)}")
-        print("-" * 55)
-        print(f"Change report: {REPORT_FILE}")
-        print("=" * 55)
-
-        if changes:
-            print("\nChanges detected. Review the report before approval.")
+        if slug in UNAVAILABLE_SLUGS:
+            unavailable.append(item)
         else:
-            print("\nNo additions or modifications detected.")
+            missing.append({**item, "proceed": "no"})
+
+    report = {
+        "summary": {
+            "previous_schemes": len(old_map),
+            "new_schemes": len(new_map),
+            "matched": len(old_map.keys() & new_map.keys()),
+            "added": len(added),
+            "modified": len(modified),
+            "unchanged": len(unchanged),
+            "missing": len(missing),
+            "unavailable": len(unavailable),
+        },
+        "diagnostics": {
+            "field_change_counts": field_change_counts,
+            "normalized_equivalent_counts": normalized_equivalent_counts,
+            "not_comparable_counts": not_comparable_counts,
+        },
+        "added": added,
+        "changes": modified,
+        "unchanged": unchanged,
+        "missing": missing,
+        "unavailable": unavailable,
+    }
+
+    return report
+
+
+# --------------------------------------------------
+# SAVE REPORT
+# --------------------------------------------------
+
+def save_report(report):
+    CHANGE_REPORT_DIR.mkdir(parents=True, exist_ok=True)
+
+    temp_file = REPORT_FILE.with_suffix(".json.tmp")
+
+    with temp_file.open("w", encoding="utf-8") as file:
+        json.dump(report, file, ensure_ascii=False, indent=2)
+
+    temp_file.replace(REPORT_FILE)
+    logger.info("Comparison report saved: %s", REPORT_FILE)
+
+
+# --------------------------------------------------
+# DISPLAY SUMMARY
+# --------------------------------------------------
+
+def display_summary(report):
+    summary = report["summary"]
+    diagnostics = report["diagnostics"]
+
+    print("\nSCHEME COMPARISON COMPLETED")
+    print("-" * 55)
+
+    for key, value in summary.items():
+        print(f"{key.replace('_', ' ').title():20}: {value}")
+
+    print("\nMOST CHANGED FIELDS:")
+    for field, count in sorted(
+        diagnostics["field_change_counts"].items(),
+        key=lambda item: item[1],
+        reverse=True,
+    )[:15]:
+        print(f"  {field}: {count}")
+
+    print("\nFIELDS NOT EXTRACTED / NOT COMPARABLE:")
+    for field, count in sorted(
+        diagnostics["not_comparable_counts"].items(),
+        key=lambda item: item[1],
+        reverse=True,
+    ):
+        print(f"  {field}: {count}")
+
+    print("\nDIFFERENCES TREATED AS FORMATTING/STRUCTURE ONLY:")
+    for field, count in sorted(
+        diagnostics["normalized_equivalent_counts"].items(),
+        key=lambda item: item[1],
+        reverse=True,
+    ):
+        print(f"  {field}: {count}")
+
+    print("\nAll proposed changes default to proceed='no'.")
+
+
+# --------------------------------------------------
+# ENTRY POINT
+# --------------------------------------------------
+
+def main():
+    try:
+        old_data = load_json(OLD_FILE)
+        new_data = load_json(NEW_FILE)
+
+        if not isinstance(old_data, list):
+            raise ValueError("Previous dataset must be a JSON list.")
+
+        if not isinstance(new_data, list):
+            raise ValueError("Candidate dataset must be a JSON list.")
+
+        report = compare_schemes(old_data, new_data)
+        save_report(report)
+        display_summary(report)
+
+        logger.info("Comparison completed successfully.")
+        logger.info("Production dataset was not modified.")
 
     except Exception:
-        logger.exception("Scheme comparison failed")
+        logger.exception("Scheme comparison failed.")
         raise
 
 
 if __name__ == "__main__":
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s | %(levelname)s | %(message)s",
-    )
     main()

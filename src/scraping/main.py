@@ -1,4 +1,4 @@
-# 2026-12-03 22:13:20,181 | INFO | __main__ | SUCCESS | mts | Motorized Tricycle Yojana | completed=2315
+
 import argparse
 import json
 import logging
@@ -11,12 +11,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from src.scraping.client import make_client
-from src.scraping.config import (
-    BATCH_SIZE,
-    CANDIDATE_DIR,
-    LOG_DIR,
-    RAW_DIR,
-)
+from src.scraping.config import BATCH_SIZE, CANDIDATE_DIR, LOG_DIR, RAW_DIR
 from src.scraping.discovery import search_schemes
 from src.scraping.extractor import fetch_scheme
 
@@ -26,10 +21,13 @@ logger = logging.getLogger(__name__)
 
 CHECKPOINT_FILE = CANDIDATE_DIR / "monitor_checkpoint.json"
 
+# These schemes were discovered, but their detail APIs returned data=null.
+# Keep them out of retries and do not treat them as missing schemes.
+SKIPPED_SLUGS = {"visvasi", "vpby"}
+
 
 def setup_logging(run_id):
     LOG_DIR.mkdir(parents=True, exist_ok=True)
-
     log_file = LOG_DIR / f"monitor_{run_id}.log"
 
     logging.basicConfig(
@@ -41,20 +39,16 @@ def setup_logging(run_id):
         ],
         force=True,
     )
-
     logger.info("Log file: %s", log_file)
 
 
 def save_json(path: Path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-
     temp_path = path.with_suffix(path.suffix + ".tmp")
-
     temp_path.write_text(
         json.dumps(data, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-
     temp_path.replace(path)
 
 
@@ -63,9 +57,7 @@ def load_checkpoint():
         return None
 
     try:
-        state = json.loads(
-            CHECKPOINT_FILE.read_text(encoding="utf-8")
-        )
+        state = json.loads(CHECKPOINT_FILE.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
         logger.exception("Could not read monitoring checkpoint.")
         raise
@@ -82,7 +74,6 @@ def save_checkpoint(state):
 
 def new_run():
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
-
     return {
         "run_id": run_id,
         "status": "running",
@@ -91,18 +82,17 @@ def new_run():
         "records": [],
         "completed_slugs": [],
         "failed": {},
+        "skipped": {},
         "candidate_file": None,
     }
 
 
 def publish_candidates(state):
     records = state["records"]
-
     if not records:
         raise RuntimeError("No scheme records collected.")
 
     run_id = state["run_id"]
-
     candidate_path = CANDIDATE_DIR / f"schemes_{run_id}.json"
     latest_path = CANDIDATE_DIR / "latest.json"
 
@@ -112,7 +102,6 @@ def publish_candidates(state):
     state["candidate_file"] = str(candidate_path.resolve())
     state["status"] = "completed"
     state["completed_at"] = datetime.now().isoformat(timespec="seconds")
-
     save_checkpoint(state)
 
     logger.info("Candidate snapshot published: %s", candidate_path)
@@ -126,10 +115,8 @@ def run_monitoring(api_key, batch_size, fresh=False):
         state = new_run()
     else:
         state = load_checkpoint()
-
         if state is None:
             state = new_run()
-
         elif state.get("status") == "completed":
             raise RuntimeError(
                 "The previous monitoring run is already completed. "
@@ -142,8 +129,22 @@ def run_monitoring(api_key, batch_size, fresh=False):
     records = state.get("records", [])
     completed = set(state.get("completed_slugs", []))
     failed = state.get("failed", {})
+    skipped = state.get("skipped", {})
 
-    # Prevent duplicate scheme records if a checkpoint was edited manually.
+    # Migrate the two known unavailable schemes from older checkpoints.
+    for slug in SKIPPED_SLUGS:
+        previous_failure = failed.pop(slug, None)
+        skipped.setdefault(
+            slug,
+            previous_failure or {
+                "slug": slug,
+                "status": "detail_data_unavailable",
+                "reason": "Skipped by configuration; detail API returned no data.",
+                "skipped_at": datetime.now().isoformat(timespec="seconds"),
+            },
+        )
+
+    # Prevent duplicate records if a checkpoint was edited manually.
     record_slugs = {
         record.get("slug")
         for record in records
@@ -154,8 +155,8 @@ def run_monitoring(api_key, batch_size, fresh=False):
     state["records"] = records
     state["completed_slugs"] = sorted(completed)
     state["failed"] = failed
+    state["skipped"] = skipped
     state["status"] = "running"
-
     save_checkpoint(state)
 
     raw_dir = RAW_DIR / "monitoring" / run_id
@@ -164,12 +165,12 @@ def run_monitoring(api_key, batch_size, fresh=False):
     started = time.monotonic()
     processed_since_checkpoint = 0
     batch_number = 0
-    run_failed = False
 
     logger.info("=" * 65)
     logger.info("Monitoring run: %s", run_id)
     logger.info("Completed schemes already saved: %s", len(completed))
     logger.info("Previously failed schemes to retry: %s", len(failed))
+    logger.info("Skipped schemes: %s", len(skipped))
     logger.info("Batch size: %s", batch_size)
     logger.info("=" * 65)
 
@@ -187,7 +188,22 @@ def run_monitoring(api_key, batch_size, fresh=False):
                         "Discovery returned a scheme without a slug."
                     )
 
-                if slug in completed:
+                if slug in completed or slug in skipped:
+                    continue
+
+                # Add known unavailable schemes to skipped if newly discovered.
+                if slug in SKIPPED_SLUGS:
+                    skipped[slug] = {
+                        "slug": slug,
+                        "scheme_name": hit.get("name"),
+                        "status": "detail_data_unavailable",
+                        "reason": "Skipped by configuration.",
+                        "skipped_at": datetime.now().isoformat(
+                            timespec="seconds"
+                        ),
+                    }
+                    failed.pop(slug, None)
+                    processed_since_checkpoint += 1
                     continue
 
                 try:
@@ -221,49 +237,41 @@ def run_monitoring(api_key, batch_size, fresh=False):
                             timespec="seconds"
                         ),
                     }
-
-                    logger.exception(
-                        "FAILED | %s | %s",
-                        slug,
-                        hit.get("name"),
-                    )
+                    logger.exception("FAILED | %s | %s", slug, hit.get("name"))
 
                 processed_since_checkpoint += 1
 
                 if processed_since_checkpoint >= batch_size:
                     batch_number += 1
-
                     state["records"] = records
                     state["completed_slugs"] = sorted(completed)
                     state["failed"] = failed
+                    state["skipped"] = skipped
                     state["last_batch"] = batch_number
                     state["updated_at"] = datetime.now().isoformat(
                         timespec="seconds"
                     )
-
                     save_checkpoint(state)
 
                     elapsed = (time.monotonic() - started) / 60
-
                     logger.info(
                         "BATCH %s SAVED | completed=%s | failed=%s | "
-                        "records=%s | elapsed=%.2f minutes",
+                        "skipped=%s | records=%s | elapsed=%.2f minutes",
                         batch_number,
                         len(completed),
                         len(failed),
+                        len(skipped),
                         len(records),
                         elapsed,
                     )
-
                     processed_since_checkpoint = 0
 
-        # Save remaining records after the final partial batch.
+        # Save remaining progress after the final partial batch.
         state["records"] = records
         state["completed_slugs"] = sorted(completed)
         state["failed"] = failed
-        state["updated_at"] = datetime.now().isoformat(
-            timespec="seconds"
-        )
+        state["skipped"] = skipped
+        state["updated_at"] = datetime.now().isoformat(timespec="seconds")
 
         if processed_since_checkpoint:
             save_checkpoint(state)
@@ -274,13 +282,13 @@ def run_monitoring(api_key, batch_size, fresh=False):
         logger.info("Scraping discovery finished.")
         logger.info("Successfully completed: %s", len(completed))
         logger.info("Failed schemes: %s", len(failed))
+        logger.info("Skipped schemes: %s", len(skipped))
         logger.info("Elapsed time: %.2f minutes", elapsed)
 
         if failed:
             state["status"] = "incomplete"
             state["elapsed_minutes"] = round(elapsed, 2)
             save_checkpoint(state)
-
             logger.error(
                 "Monitoring incomplete. Candidate was NOT published. "
                 "Run the same command again to retry failed schemes."
@@ -293,22 +301,19 @@ def run_monitoring(api_key, batch_size, fresh=False):
         logger.info("Monitoring completed successfully.")
         logger.info("Production exports were not modified.")
         logger.info("Ingestion and indexing were not started.")
-
         return 0
 
     except KeyboardInterrupt:
         state["records"] = records
         state["completed_slugs"] = sorted(completed)
         state["failed"] = failed
+        state["skipped"] = skipped
         state["status"] = "interrupted"
-        state["updated_at"] = datetime.now().isoformat(
-            timespec="seconds"
-        )
+        state["updated_at"] = datetime.now().isoformat(timespec="seconds")
         save_checkpoint(state)
 
         logger.warning(
-            "Monitoring interrupted by user. Checkpoint saved. "
-            "Run again to resume."
+            "Monitoring interrupted. Checkpoint saved. Run again to resume."
         )
         return 130
 
@@ -316,15 +321,12 @@ def run_monitoring(api_key, batch_size, fresh=False):
         state["records"] = records
         state["completed_slugs"] = sorted(completed)
         state["failed"] = failed
+        state["skipped"] = skipped
         state["status"] = "incomplete"
-        state["updated_at"] = datetime.now().isoformat(
-            timespec="seconds"
-        )
+        state["updated_at"] = datetime.now().isoformat(timespec="seconds")
         save_checkpoint(state)
 
-        logger.exception(
-            "Monitoring stopped unexpectedly. Checkpoint preserved."
-        )
+        logger.exception("Monitoring stopped unexpectedly. Checkpoint preserved.")
         raise
 
 
@@ -332,27 +334,17 @@ def main():
     parser = argparse.ArgumentParser(
         description="Monitor myScheme scheme updates."
     )
-
     parser.add_argument("--monitor", action="store_true")
     parser.add_argument("--fresh", action="store_true")
-    parser.add_argument(
-        "--batch-size",
-        type=int,
-        default=BATCH_SIZE,
-    )
-    parser.add_argument(
-        "--api-key",
-        default=os.getenv("MYSCHEME_API_KEY"),
-    )
+    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
+    parser.add_argument("--api-key", default=os.getenv("MYSCHEME_API_KEY"))
 
     args = parser.parse_args()
 
     if not args.monitor:
         parser.error("Use --monitor to start the monitoring workflow.")
-
     if not args.api_key:
         parser.error("Set MYSCHEME_API_KEY in your .env file.")
-
     if args.batch_size < 1:
         parser.error("--batch-size must be greater than zero.")
 

@@ -46,9 +46,10 @@ def extract_links(value):
                     for child in node.get("children", [])
                     if isinstance(child, dict)
                 )
+
                 links.append({
                     "label": clean(label),
-                    "url": url,
+                    "url": url.strip(),
                 })
 
             for child in node.values():
@@ -67,6 +68,98 @@ def extract_links(value):
     return list(unique.values())
 
 
+def get_apply_url(official_links, application_links):
+    """
+    Return only a clearly identified application URL.
+
+    Never fall back to an arbitrary link.
+    """
+
+    strong_keywords = (
+        "application portal",
+        "apply online",
+        "online application",
+        "application form",
+        "apply now",
+        "online registration",
+        "new registration",
+    )
+
+    keywords = (
+        "registration",
+        "application",
+        "apply",
+    )
+
+    excluded_keywords = (
+        "user manual",
+        "guideline",
+        "guidelines",
+        "instruction",
+        "instructions",
+        "brochure",
+        "notification",
+        "advertisement",
+        "document",
+        "download",
+        "circular",
+        "pdf",
+    )
+
+    excluded_extensions = (
+        ".pdf",
+        ".doc",
+        ".docx",
+        ".xls",
+        ".xlsx",
+        ".ppt",
+        ".pptx",
+    )
+
+    candidates = application_links + official_links
+    seen = set()
+
+    # Prefer explicit application-related labels.
+    for priority in (strong_keywords, keywords):
+        for link in candidates:
+            if not isinstance(link, dict):
+                continue
+
+            url = link.get("url")
+            label = (
+                link.get("label")
+                or link.get("title")
+                or ""
+            )
+
+            if not isinstance(url, str) or not url.strip():
+                continue
+
+            url = url.strip()
+            label = label.strip().lower()
+
+            if url in seen:
+                continue
+
+            seen.add(url)
+
+            if not url.startswith(("http://", "https://")):
+                continue
+
+            if any(word in label for word in excluded_keywords):
+                continue
+
+            url_path = url.split("?")[0].lower()
+
+            if url_path.endswith(excluded_extensions):
+                continue
+
+            if any(word in label for word in priority):
+                return url
+
+    return None
+
+
 def build_record(hit, detail, faqs, docs, internal_id):
     data = detail.get("data", detail)
     en = data.get("en", {})
@@ -74,7 +167,6 @@ def build_record(hit, detail, faqs, docs, internal_id):
     basic = en.get("basicDetails", {})
     content = en.get("schemeContent", {})
     eligibility = en.get("eligibilityCriteria", {})
-
     application = en.get("applicationProcess", [])
     references = content.get("references", []) or []
 
@@ -104,7 +196,7 @@ def build_record(hit, detail, faqs, docs, internal_id):
         )
 
     for link in official_links:
-        title = link["title"].lower()
+        title = (link.get("title") or "").lower()
 
         if any(word in title for word in (
             "application",
@@ -123,35 +215,24 @@ def build_record(hit, detail, faqs, docs, internal_id):
 
     application_links = list(unique_links.values())
 
-    apply_url = None
+    apply_url = get_apply_url(
+        official_links,
+        application_links,
+    )
 
-    for link in official_links:
-        title = link["title"].lower()
-
-        if "application portal" in title:
-            apply_url = link["url"]
-            break
-
-    if not apply_url:
-        for link in official_links:
-            title = link["title"].lower()
-
-            if any(word in title for word in (
-                "application",
-                "apply",
-                "registration",
-            )):
-                apply_url = link["url"]
-                break
-
-    if not apply_url and application_links:
-        apply_url = application_links[0]["url"]
+    apply_url_status = (
+        "extracted" if apply_url else "not_found"
+    )
 
     application_steps = []
 
     for item in application:
         if isinstance(item, dict):
-            process = item.get("process_md") or item.get("process") or ""
+            process = (
+                item.get("process_md")
+                or item.get("process")
+                or ""
+            )
 
             application_steps.append({
                 "mode": item.get("mode"),
@@ -165,7 +246,10 @@ def build_record(hit, detail, faqs, docs, internal_id):
         "internal_id": internal_id,
         "slug": slug,
         "name": basic.get("schemeName") or hit.get("name"),
-        "short_title": basic.get("schemeShortTitle") or hit.get("short_title"),
+        "short_title": (
+            basic.get("schemeShortTitle")
+            or hit.get("short_title")
+        ),
 
         "level": label_of(basic.get("level")),
         "ministry": None,
@@ -173,7 +257,6 @@ def build_record(hit, detail, faqs, docs, internal_id):
             basic.get("nodalDepartmentName")
         ),
         "department": None,
-
         "states": (
             [label_of(basic["state"])]
             if basic.get("state")
@@ -181,27 +264,34 @@ def build_record(hit, detail, faqs, docs, internal_id):
         ),
 
         "categories": (
-            basic.get("schemeCategory") or hit.get("categories") or []
+            basic.get("schemeCategory")
+            or hit.get("categories")
+            or []
         ),
         "tags": basic.get("tags") or hit.get("tags") or [],
-        "target_beneficiaries": basic.get("targetBeneficiaries") or [],
+        "target_beneficiaries": (
+            basic.get("targetBeneficiaries") or []
+        ),
 
         "status": None,
         "open_date": basic.get("schemeOpenDate"),
         "close_date": None,
 
         "brief_description": clean(
-            content.get("briefDescription") or hit.get("brief")
+            content.get("briefDescription")
+            or hit.get("brief")
         ),
         "details": clean(
             content.get("detailedDescription_md")
             or content.get("detailedDescription")
         ),
         "benefits": clean(
-            content.get("benefits_md") or content.get("benefits")
+            content.get("benefits_md")
+            or content.get("benefits")
         ),
         "exclusions": clean(
-            content.get("exclusions_md") or content.get("exclusions")
+            content.get("exclusions_md")
+            or content.get("exclusions")
         ),
         "eligibility": clean(
             eligibility.get("eligibilityDescription_md")
@@ -213,11 +303,13 @@ def build_record(hit, detail, faqs, docs, internal_id):
         "faqs": faqs,
 
         "apply_url": apply_url,
+        "apply_url_status": apply_url_status,
         "apply_links": application_links,
         "official_links": official_links,
 
         "myscheme_url": (
-            SITE_SCHEME_URL.format(slug=slug) if slug else None
+            SITE_SCHEME_URL.format(slug=slug)
+            if slug else None
         ),
 
         "source": "myscheme.gov.in",
@@ -239,20 +331,27 @@ def fetch_scheme(
     raw_dir.mkdir(parents=True, exist_ok=True)
     cache = raw_dir / f"{slug}.json"
 
-    # A cached file is written only after all required fetches succeed.
+    # Rebuild the record from cache when available.
     if cache.exists() and not refetch_faqs:
-        raw = json.loads(cache.read_text(encoding="utf-8"))
-
-        if raw.get("complete") is True:
-            return build_record(
-                hit,
-                raw["detail"],
-                parse_faqs(raw.get("faq_raw")),
-                parse_documents(raw.get("docs_raw")),
-                raw.get("internal_id"),
+        try:
+            raw = json.loads(
+                cache.read_text(encoding="utf-8")
             )
 
-    raw = {}
+            if raw.get("complete") is True:
+                return build_record(
+                    hit,
+                    raw["detail"],
+                    parse_faqs(raw.get("faq_raw")),
+                    parse_documents(raw.get("docs_raw")),
+                    raw.get("internal_id"),
+                )
+
+        except (json.JSONDecodeError, KeyError, TypeError):
+            logger.exception(
+                "Invalid cache for scheme: %s. Refetching.",
+                slug,
+            )
 
     detail = get_json(
         client,
@@ -263,7 +362,7 @@ def fetch_scheme(
 
     internal_id = internal_id_from(detail)
 
-    # Fallback to the website detail endpoint.
+    # Fallback to website detail endpoint.
     if not detail or not internal_id:
         ok, site_detail = get_site_json(
             client,
@@ -278,10 +377,14 @@ def fetch_scheme(
             internal_id = internal_id_from(site_detail)
 
     if not detail:
-        raise RuntimeError(f"Scheme detail fetch failed: {slug}")
+        raise RuntimeError(
+            f"Scheme detail fetch failed: {slug}"
+        )
 
     if not internal_id:
-        raise RuntimeError(f"Could not resolve internal ID: {slug}")
+        raise RuntimeError(
+            f"Could not resolve internal ID: {slug}"
+        )
 
     ok, faq_raw = get_site_json(
         client,
@@ -292,7 +395,9 @@ def fetch_scheme(
     time.sleep(DELAY)
 
     if not ok:
-        raise RuntimeError(f"FAQ request failed after retries: {slug}")
+        raise RuntimeError(
+            f"FAQ request failed after retries: {slug}"
+        )
 
     ok, docs_raw = get_site_json(
         client,
@@ -303,7 +408,9 @@ def fetch_scheme(
     time.sleep(DELAY)
 
     if not ok:
-        raise RuntimeError(f"Documents request failed after retries: {slug}")
+        raise RuntimeError(
+            f"Documents request failed after retries: {slug}"
+        )
 
     raw = {
         "detail": detail,
@@ -322,14 +429,18 @@ def fetch_scheme(
     )
 
     if not record.get("scheme_id"):
-        raise RuntimeError(f"Scheme ID missing from discovery result: {slug}")
+        raise RuntimeError(
+            f"Scheme ID missing from discovery result: {slug}"
+        )
 
-    # Cache only after the entire scheme has been fetched successfully.
+    # Cache only after all requests succeed.
     temp_cache = cache.with_suffix(".json.tmp")
+
     temp_cache.write_text(
         json.dumps(raw, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+
     temp_cache.replace(cache)
 
     return record
