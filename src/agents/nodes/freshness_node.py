@@ -148,14 +148,23 @@ async def scheme_freshness_node(state: AgentState) -> dict:
                     raise ValueError("Verification response must be a JSON object.")
 
                 scheme_match = verification.get("scheme_match") is True
+                verifier_status = str(verification.get("verification_status", "")).lower()
                 facts = validate_facts(verification.get("verified_facts", []), official) if scheme_match else []
                 updates = validate_updates(verification, official) if scheme_match else []
+
+                # A genuine unresolved conflict must take precedence over the
+                # presence of extracted facts. Never pass those facts to the
+                # answer node as verified when the verifier says sources conflict.
                 if not scheme_match:
                     status = "scheme_match_not_confirmed"
+                    facts = []
+                    updates = []
+                elif verifier_status == "conflict":
+                    status = "conflicting_official_evidence"
+                    facts = []
+                    updates = []
                 elif facts:
                     status = "verified_discrepancy" if updates else "verified_current_facts"
-                elif verification.get("verification_status") == "conflict":
-                    status = "conflicting_official_evidence"
                 else:
                     status = "insufficient_verified_evidence"
 
