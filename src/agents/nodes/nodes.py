@@ -328,55 +328,39 @@ def selected_scheme_retrieval_node(state: AgentState) -> dict:
         raise
 
 def selected_scheme_answer_node(state: AgentState) -> dict:
-    """Generate an answer using retrieved and verified scheme information."""
-
+    """Answer from Chroma plus independently validated current official facts."""
     try:
         scheme_name = state["selected_scheme_name"]
         scheme_id = state["selected_scheme_id"]
         query = state["query"]
-
         context = state.get("detail_context", "")
-        web_evidence = state.get("web_evidence", [])
+        verified_facts = state.get("verified_facts", [])
         verified_updates = state.get("verified_updates", [])
+        verification_result = state.get("verification_result", {})
+        freshness_status = state.get("freshness_status", "not_checked")
 
-        # Include web evidence and verified changes in the final context.
-        if web_evidence:
-            context += "\n\nWEB EVIDENCE:\n"
-            context += json.dumps(web_evidence, ensure_ascii=False)
+        prompt = load_prompt("select_scheme_node_v1.txt")
+        prompt = prompt.replace("{scheme_name}", scheme_name)
+        prompt = prompt.replace("{scheme_id}", scheme_id)
+        prompt = prompt.replace("{query}", query)
+        prompt = prompt.replace("{context}", context)
+        prompt = prompt.replace("{freshness_status}", freshness_status)
+        prompt = prompt.replace("{verified_facts}", json.dumps(verified_facts, ensure_ascii=False))
+        prompt = prompt.replace("{verified_updates}", json.dumps(verified_updates, ensure_ascii=False))
+        prompt = prompt.replace("{verification_result}", json.dumps(verification_result, ensure_ascii=False))
 
-        if verified_updates:
-            context += "\n\nVERIFIED UPDATES:\n"
-            context += json.dumps(verified_updates, ensure_ascii=False)
-
-        if not context.strip():
-            answer = (
-                "I couldn't find sufficient information "
-                "to answer your question about this scheme."
-            )
+        if not context.strip() and not verified_facts:
+            answer = "I couldn't find sufficient information to answer your question about this scheme."
         else:
-            prompt = load_prompt("select_scheme_node_v1.txt")
-            prompt = prompt.replace("{scheme_name}", scheme_name)
-            prompt = prompt.replace("{scheme_id}", scheme_id)
-            prompt = prompt.replace("{query}", query)
-            prompt = prompt.replace("{context}", context)
+            answer = invoke_llm(prompt).content
 
-            response = invoke_llm(prompt)
-            answer = response.content
-
-        logger.info(
-            "Scheme answer generated | scheme_id=%s | freshness=%s",
-            scheme_id,
-            state.get("freshness_status", "not_checked"),
-        )
-
-        return {
-            "answer": answer,
-            "messages": [AIMessage(content=answer)],
-        }
-
+        logger.info("Scheme answer generated | scheme_id=%s | freshness=%s | verified_facts=%d",
+                    scheme_id, freshness_status, len(verified_facts))
+        return {"answer": answer, "messages": [AIMessage(content=answer)]}
     except Exception:
         logger.exception("Scheme answer generation failed.")
         raise
+
 
 def general_help_node(state: AgentState) -> dict:
     try:
