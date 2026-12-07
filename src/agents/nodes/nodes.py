@@ -253,19 +253,15 @@ def scheme_search_node(state: AgentState) -> dict:
         raise
 
 
-def selected_scheme_help_node(state: AgentState) -> dict:
-    """Retrieve selected scheme details and answer the user's question."""
+def selected_scheme_retrieval_node(state: AgentState) -> dict:
+    """Retrieve selected scheme details from the existing Chroma collection."""
+
+    scheme_id = state["selected_scheme_id"]
 
     try:
-        scheme_id = state["selected_scheme_id"]
-        scheme_name = state["selected_scheme_name"]
-        # query = state.get("rewritten_query", state["query"])
-        query = state["query"]
-
         logger.info(
-            "Detail retrieval started | scheme_id=%s | query=%s",
+            "Scheme detail retrieval started | scheme_id=%s",
             scheme_id,
-            query,
         )
 
         detail_db = get_detail_db()
@@ -274,10 +270,10 @@ def selected_scheme_help_node(state: AgentState) -> dict:
             name="scheme-detail-retrieval",
             input_data={"scheme_id": scheme_id},
             metadata={
+                "retrieval_method": "chroma_get",
                 "experiment_version": os.getenv(
                     "SEVA_EXPERIMENT_VERSION", "baseline"
                 ),
-                "retrieval_method": "chroma_get",
             },
         ) as span:
 
@@ -286,41 +282,91 @@ def selected_scheme_help_node(state: AgentState) -> dict:
                 detail_db=detail_db,
             )
 
+            documents = result["documents"]
+
+            detail_documents = [
+                {
+                    "page_content": doc["page_content"],
+                    "metadata": doc["metadata"],
+                }
+                for doc in documents
+            ]
+
+            context = "\n\n".join(
+                (
+                    f"Section: "
+                    f"{doc['metadata'].get('source_field') or doc['metadata'].get('child_type') or doc['metadata'].get('section') or 'General'}\n"
+                    f"{doc['page_content']}"
+                )
+                for doc in detail_documents
+            )
+
             if span:
                 span.update(
                     output={
-                        "chunk_count": result["retrieved_chunks"],
+                        "chunk_count": len(detail_documents),
                         "retrieval_latency_seconds": result["latency"],
                     }
                 )
 
-        documents = result["documents"]
+        logger.info(
+            "Scheme detail retrieval completed | scheme_id=%s | chunks=%d",
+            scheme_id,
+            len(detail_documents),
+        )
 
-        if not documents:
-            answer = "I couldn't find detailed information for this scheme."
-        else:
-            context = "\n\n".join(
-                (
-                    f"Section: {doc['metadata'].get('source_field') or doc['metadata'].get('child_type') or doc['metadata'].get('section') or 'General'}\n"
-                    f"{doc['page_content']}"
-                )
-                for doc in documents
+        return {
+            "detail_context": context,
+            "detail_documents": detail_documents,
+        }
+
+    except Exception:
+        logger.exception(
+            "Scheme detail retrieval failed | scheme_id=%s",
+            scheme_id,
+        )
+        raise
+
+def selected_scheme_answer_node(state: AgentState) -> dict:
+    """Generate an answer using retrieved and verified scheme information."""
+
+    try:
+        scheme_name = state["selected_scheme_name"]
+        scheme_id = state["selected_scheme_id"]
+        query = state["query"]
+
+        context = state.get("detail_context", "")
+        web_evidence = state.get("web_evidence", [])
+        verified_updates = state.get("verified_updates", [])
+
+        # Include web evidence and verified changes in the final context.
+        if web_evidence:
+            context += "\n\nWEB EVIDENCE:\n"
+            context += json.dumps(web_evidence, ensure_ascii=False)
+
+        if verified_updates:
+            context += "\n\nVERIFIED UPDATES:\n"
+            context += json.dumps(verified_updates, ensure_ascii=False)
+
+        if not context.strip():
+            answer = (
+                "I couldn't find sufficient information "
+                "to answer your question about this scheme."
             )
-
+        else:
             prompt = load_prompt("select_scheme_node_v1.txt")
             prompt = prompt.replace("{scheme_name}", scheme_name)
             prompt = prompt.replace("{scheme_id}", scheme_id)
             prompt = prompt.replace("{query}", query)
             prompt = prompt.replace("{context}", context)
 
-
             response = invoke_llm(prompt)
             answer = response.content
 
         logger.info(
-            "Scheme details processed | scheme_id=%s | chunks=%d",
+            "Scheme answer generated | scheme_id=%s | freshness=%s",
             scheme_id,
-            len(documents),
+            state.get("freshness_status", "not_checked"),
         )
 
         return {
@@ -329,7 +375,7 @@ def selected_scheme_help_node(state: AgentState) -> dict:
         }
 
     except Exception:
-        logger.exception("Selected scheme detail retrieval failed.")
+        logger.exception("Scheme answer generation failed.")
         raise
 
 def general_help_node(state: AgentState) -> dict:

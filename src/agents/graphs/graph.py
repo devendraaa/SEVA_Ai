@@ -1,8 +1,12 @@
-import logging
 
+import logging
+import os
+import psutil
+import time
+
+import psycopg
 from pydantic import BaseModel, Field
 from langchain_core.messages import HumanMessage
-import psycopg
 from langgraph.graph import StateGraph, START, END
 
 from agents.state.agent_state import AgentState
@@ -12,16 +16,13 @@ from agents.nodes.nodes import (
     understand_query,
     route_intent,
     scheme_search_node,
-    selected_scheme_help_node,
+    selected_scheme_retrieval_node,
+    selected_scheme_answer_node,
     general_help_node,
 )
-import os
-import psutil
-import time
-
+from agents.nodes.freshness_node import scheme_freshness_node
 from observability.tracing import trace_span
-from cloud.aws.aws_db_connection import get_checkpointer
-
+from cloud.aws.aws_db_connection import (get_checkpointer,reset_checkpointer)
 
 logger = logging.getLogger(__name__)
 
@@ -33,70 +34,118 @@ class UserInput(BaseModel):
 
 
 def route_selection(state: AgentState) -> str:
+    """Route based on the current scheme-selection state."""
+
     if state.get("selection_confirmed"):
         return "selection_complete"
 
     if state.get("scheme_selected"):
-        return "selected_scheme_help"
+        return "selected_scheme_retrieval"
 
     return "classify_intent"
 
 
-def build_agent():
+async def build_agent():
     try:
-        graph = StateGraph(AgentState)
+        workflow = StateGraph(AgentState)
 
-        graph.add_node("check_scheme_selection", check_scheme_selection)
-        graph.add_node("classify_intent", classify_intent)
-        graph.add_node("understand_query", understand_query)
-        graph.add_node("scheme_search", scheme_search_node)
-        graph.add_node("selected_scheme_help", selected_scheme_help_node)
-        graph.add_node("general_help", general_help_node)
+        # Register nodes
+        workflow.add_node("check_scheme_selection", check_scheme_selection)
+        workflow.add_node("classify_intent", classify_intent)
+        workflow.add_node("understand_query", understand_query)
+        workflow.add_node("scheme_search", scheme_search_node)
 
-        graph.add_edge(START, "check_scheme_selection")
+        workflow.add_node(
+            "selected_scheme_retrieval",
+            selected_scheme_retrieval_node,
+        )
 
-        graph.add_conditional_edges(
+        workflow.add_node(
+            "scheme_freshness",
+            scheme_freshness_node,
+        )
+
+        workflow.add_node(
+            "selected_scheme_answer",
+            selected_scheme_answer_node,
+        )
+
+        workflow.add_node("general_help", general_help_node)
+
+        # Entry point
+        workflow.add_edge(START, "check_scheme_selection")
+
+        # Existing selection routing
+        workflow.add_conditional_edges(
             "check_scheme_selection",
             route_selection,
             {
                 "selection_complete": END,
-                "selected_scheme_help": "selected_scheme_help",
+                "selected_scheme_retrieval": "selected_scheme_retrieval",
                 "classify_intent": "classify_intent",
             },
         )
 
-        graph.add_edge("classify_intent", "understand_query")
+        # Intent classification
+        workflow.add_edge("classify_intent", "understand_query")
 
-        graph.add_conditional_edges(
+        workflow.add_conditional_edges(
             "understand_query",
             route_intent,
             {
                 "scheme_search": "scheme_search",
-                "selected_scheme_help": "selected_scheme_help",
+                "selected_scheme_help": "selected_scheme_retrieval",
                 "general_help": "general_help",
             },
         )
 
-        graph.add_edge("scheme_search", END)
-        graph.add_edge("selected_scheme_help", END)
-        graph.add_edge("general_help", END)
+        # Scheme discovery
+        workflow.add_edge("scheme_search", END)
 
-        return graph.compile(checkpointer=get_checkpointer())
+        # Selected scheme: retrieve -> verify -> answer
+        workflow.add_edge(
+            "selected_scheme_retrieval",
+            "scheme_freshness",
+        )
+
+        workflow.add_edge(
+            "scheme_freshness",
+            "selected_scheme_answer",
+        )
+
+        workflow.add_edge("selected_scheme_answer", END)
+
+        # General questions
+        workflow.add_edge("general_help", END)
+
+        logger.info("SEVA agent graph compiled successfully.")
+
+        # return workflow.compile(checkpointer=get_checkpointer())
+        checkpointer = await get_checkpointer()
+
+        agent = workflow.compile(
+            checkpointer=checkpointer
+        )
+
+        logger.info("SEVA agent graph compiled successfully.")
+
+        return agent
 
     except Exception:
         logger.exception("Graph compilation failed.")
         raise
 
 
+async def run_agent(query: str, thread_id: str) -> dict:
+    """Execute the SEVA LangGraph agent."""
 
-def run_agent(query: str, thread_id: str) -> dict:
     global _agent
 
     try:
         validated = UserInput(query=query)
 
         if _agent is None:
-            _agent = build_agent()
+            _agent = await build_agent()
 
         process = psutil.Process()
 
@@ -105,7 +154,8 @@ def run_agent(query: str, thread_id: str) -> dict:
         start_time = time.perf_counter()
 
         experiment_version = os.getenv(
-            "SEVA_EXPERIMENT_VERSION", "baseline"
+            "SEVA_EXPERIMENT_VERSION",
+            "baseline",
         )
 
         with trace_span(
@@ -118,7 +168,7 @@ def run_agent(query: str, thread_id: str) -> dict:
         ) as span:
 
             try:
-                result = _agent.invoke(
+                result = await _agent.ainvoke(
                     {
                         "query": validated.query,
                         "messages": [HumanMessage(content=validated.query)],
@@ -127,20 +177,29 @@ def run_agent(query: str, thread_id: str) -> dict:
                 )
 
             except psycopg.OperationalError:
-                logger.warning("Database connection lost. Rebuilding agent...")
-
-                _agent = None
-                _agent = build_agent()
-
-                result = _agent.invoke(
-                    {
-                        "query": validated.query,
-                        "messages": [HumanMessage(content=validated.query)],
-                    },
-                    config={"configurable": {"thread_id": thread_id}},
+                logger.warning(
+                    "Database connection lost. Rebuilding agent..."
                 )
 
-            
+                _agent = None
+                await reset_checkpointer()
+
+                _agent = await build_agent()
+
+                result = await _agent.ainvoke(
+                    {
+                        "query": validated.query,
+                        "messages": [
+                            HumanMessage(content=validated.query)
+                        ],
+                    },
+                    config={
+                        "configurable": {
+                            "thread_id": thread_id
+                        }
+                    },
+                )
+
 
             finally:
                 elapsed = time.perf_counter() - start_time
@@ -149,24 +208,30 @@ def run_agent(query: str, thread_id: str) -> dict:
                 memory_after = process.memory_info().rss
 
                 cpu_seconds = (
-                    cpu_after.user + cpu_after.system
-                    - cpu_before.user - cpu_before.system
+                    cpu_after.user
+                    + cpu_after.system
+                    - cpu_before.user
+                    - cpu_before.system
                 )
 
                 metrics = {
                     "request_latency_seconds": round(elapsed, 4),
                     "process_cpu_seconds": round(cpu_seconds, 4),
                     "process_cpu_percent": round(
-                        (cpu_seconds / elapsed) * 100, 2
+                        (cpu_seconds / elapsed) * 100,
+                        2,
                     ) if elapsed else 0,
                     "memory_before_mb": round(
-                        memory_before / (1024 ** 2), 2
+                        memory_before / (1024 ** 2),
+                        2,
                     ),
                     "memory_after_mb": round(
-                        memory_after / (1024 ** 2), 2
+                        memory_after / (1024 ** 2),
+                        2,
                     ),
                     "memory_delta_mb": round(
-                        (memory_after - memory_before) / (1024 ** 2), 2
+                        (memory_after - memory_before) / (1024 ** 2),
+                        2,
                     ),
                 }
 
@@ -174,7 +239,7 @@ def run_agent(query: str, thread_id: str) -> dict:
 
                 if span:
                     span.update(metadata=metrics)
-                    
+
             return result
 
     except Exception:

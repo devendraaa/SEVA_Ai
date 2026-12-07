@@ -1,9 +1,10 @@
 
+import asyncio
 import logging
 import uuid
-
 from agents.graphs.graph import run_agent
-
+import asyncio
+import selectors
 
 logging.basicConfig(
     level=logging.INFO,
@@ -12,8 +13,7 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-
-def main():
+async def main():
     thread_id = str(uuid.uuid4())
 
     print("\nSEVA AI Assistant")
@@ -36,7 +36,7 @@ def main():
                 continue
 
             try:
-                result = run_agent(
+                result = await run_agent(
                     query=query,
                     thread_id=thread_id,
                 )
@@ -53,5 +53,16 @@ def main():
         print("\nSEVA: Goodbye!")
 
 
+def selector_loop_factory():
+    loop = asyncio.SelectorEventLoop(
+        selectors.SelectSelector()
+    )
+    asyncio.set_event_loop(loop)
+    return loop
+
+
 if __name__ == "__main__":
-    main()
+    asyncio.run(
+        main(),
+        loop_factory=selector_loop_factory,
+    )

@@ -19,3 +19,12 @@ class AgentState(TypedDict, total=False):
     selected_scheme_id: str
     selected_scheme_name: str
     selection_confirmed: bool
+
+    # Freshness verification
+    detail_context: str
+    detail_documents: list[dict]
+
+    web_evidence: list[dict]
+    verification_result: dict
+    verified_updates: list[dict]
+    freshness_status: str

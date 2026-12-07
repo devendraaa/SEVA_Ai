@@ -1,14 +1,12 @@
+
+import asyncio
 import logging
 import subprocess
 
 import psycopg
 from psycopg.rows import dict_row
-from langgraph.checkpoint.postgres import PostgresSaver
+from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s | %(levelname)s | %(message)s",
-)
 
 logger = logging.getLogger(__name__)
 
@@ -21,36 +19,47 @@ AWS_REGION = "ap-southeast-2"
 _connection = None
 _checkpointer = None
 
+_connection_lock = asyncio.Lock()
 
-def get_db_connection():
-    """Create PostgreSQL connection using AWS IAM authentication."""
+
+async def generate_iam_token():
+    """Generate AWS RDS IAM authentication token."""
+
+    result = await asyncio.to_thread(
+        subprocess.run,
+        [
+            "aws",
+            "rds",
+            "generate-db-auth-token",
+            "--hostname", DB_HOST,
+            "--port", str(DB_PORT),
+            "--username", DB_USER,
+            "--region", AWS_REGION,
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+
+    token = result.stdout.strip()
+
+    if not token.startswith(f"{DB_HOST}:{DB_PORT}/"):
+        raise ValueError("Generated IAM token has an unexpected hostname.")
+
+    return token
+
+
+async def get_db_connection():
+    """Create asynchronous PostgreSQL connection using AWS IAM."""
 
     try:
         logger.info("Generating AWS IAM authentication token...")
 
-        result = subprocess.run(
-            [
-                "aws",
-                "rds",
-                "generate-db-auth-token",
-                "--hostname", DB_HOST,
-                "--port", str(DB_PORT),
-                "--username", DB_USER,
-                "--region", AWS_REGION,
-            ],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-
-        token = result.stdout.strip()
-
-        if not token.startswith(f"{DB_HOST}:{DB_PORT}/"):
-            raise ValueError("Generated IAM token has an unexpected hostname.")
+        token = await generate_iam_token()
 
         logger.info("IAM token generated. Connecting to PostgreSQL...")
 
-        connection = psycopg.connect(
+        connection = await psycopg.AsyncConnection.connect(
             host=DB_HOST,
             port=DB_PORT,
             dbname=DB_NAME,
@@ -62,46 +71,98 @@ def get_db_connection():
             prepare_threshold=0,
         )
 
-        logger.info("PostgreSQL connection successful.")
+        logger.info("Async PostgreSQL connection successful.")
+
         return connection
 
     except Exception:
-        logger.exception("PostgreSQL connection failed.")
+        logger.exception("Async PostgreSQL connection failed.")
         raise
 
 
-def get_checkpointer():
+async def get_checkpointer():
+    """Initialize and return persistent asynchronous LangGraph checkpointer."""
+
     global _connection, _checkpointer
 
-    try:
+    async with _connection_lock:
+        try:
+            if _connection is not None and not _connection.closed:
+                try:
+                    cursor = await _connection.execute("SELECT 1")
+                    await cursor.fetchone()
+
+                    return _checkpointer
+
+                except psycopg.Error:
+                    logger.warning(
+                        "PostgreSQL connection is stale. Reconnecting..."
+                    )
+
+                    await _connection.close()
+                    _connection = None
+                    _checkpointer = None
+
+            _connection = await get_db_connection()
+
+            _checkpointer = AsyncPostgresSaver(_connection)
+
+            await _checkpointer.setup()
+
+            logger.info(
+                "Async LangGraph PostgreSQL checkpointer initialized."
+            )
+
+            return _checkpointer
+
+        except Exception:
+            logger.exception("Async checkpointer initialization failed.")
+
+            if _connection is not None and not _connection.closed:
+                await _connection.close()
+
+            _connection = None
+            _checkpointer = None
+
+            raise
+
+
+async def reset_checkpointer():
+    """Close the existing connection and reset checkpointer."""
+
+    global _connection, _checkpointer
+
+    async with _connection_lock:
         if _connection is not None and not _connection.closed:
-            try:
-                _connection.execute("SELECT 1")
-                return _checkpointer
-            except psycopg.Error:
-                logger.warning("PostgreSQL connection is stale. Reconnecting...")
-                _connection.close()
+            await _connection.close()
 
-        _connection = get_db_connection()
-        _checkpointer = PostgresSaver(_connection)
-        _checkpointer.setup()
+        _connection = None
+        _checkpointer = None
 
-        logger.info("LangGraph PostgreSQL checkpointer initialized.")
-        return _checkpointer
+        logger.info("PostgreSQL checkpointer reset.")
 
-    except Exception:
-        logger.exception("Checkpointer initialization failed.")
-        raise
+
+async def close_db_connection():
+    """Close PostgreSQL connection during application shutdown."""
+
+    await reset_checkpointer()
 
 
 if __name__ == "__main__":
-    # Test the exact connection function used by LangGraph.
-    connection = get_db_connection()
 
-    try:
-        with connection.cursor() as cursor:
-            cursor.execute("SELECT current_database(), current_user")
-            logger.info("Database details: %s", cursor.fetchone())
-    finally:
-        connection.close()
+    async def test_connection():
+        connection = await get_db_connection()
 
+        try:
+            cursor = await connection.execute(
+                "SELECT current_database(), current_user"
+            )
+
+            logger.info("Database details: %s", await cursor.fetchone())
+
+        finally:
+            await connection.close()
+
+    logging.basicConfig(level=logging.INFO)
+
+    asyncio.run(test_connection())
