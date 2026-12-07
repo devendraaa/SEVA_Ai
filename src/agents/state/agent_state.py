@@ -8,23 +8,25 @@ class AgentState(TypedDict, total=False):
     rewritten_query: str
     entities: dict
     missing_information: list[str]
-
     tool_result: str
     answer: str
-
     messages: Annotated[list[AnyMessage], add_messages]
 
     # Selected scheme memory
     scheme_selected: bool
     selected_scheme_id: str
     selected_scheme_name: str
+    selected_scheme_state: str
     selection_confirmed: bool
 
-    # Freshness verification
+    # Existing Chroma retrieval
     detail_context: str
     detail_documents: list[dict]
 
+    # Web evidence and verification
     web_evidence: list[dict]
+    web_search_query: str
     verification_result: dict
+    verified_facts: list[dict]
     verified_updates: list[dict]
     freshness_status: str
