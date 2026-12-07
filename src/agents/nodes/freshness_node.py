@@ -1,4 +1,4 @@
-
+import asyncio
 import json
 import logging
 import os
@@ -7,340 +7,173 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from agents.state.agent_state import AgentState
-from seva_mcp.clients.connection import get_mcp_client
 from generation.llm.llm import invoke_llm
 from observability.tracing import trace_span
+from seva_mcp.clients.connection import get_mcp_client
 
 logger = logging.getLogger(__name__)
-
-PROMPT_DIR = Path(r"G:\SEVA_Ai\SEVA_Ai\src\agents\prompts")
+PROMPT_DIR = Path(__file__).resolve().parents[1] / "prompts"
 
 
 def load_prompt(filename: str) -> str:
-    try:
-        return (PROMPT_DIR / filename).read_text(encoding="utf-8")
-    except Exception:
-        logger.exception("Prompt loading failed: %s", filename)
-        raise
+    return (PROMPT_DIR / filename).read_text(encoding="utf-8")
 
 
 def extract_json(text: str) -> dict:
-    """Extract JSON from an LLM or MCP text response."""
-
     text = text.strip()
     text = re.sub(r"^```(?:json)?\s*", "", text)
     text = re.sub(r"\s*```$", "", text)
-
     return json.loads(text)
 
 
 def extract_mcp_data(result) -> dict | list:
-    """Extract structured data from an MCP CallToolResult."""
-
     if getattr(result, "isError", False):
         raise RuntimeError("MCP tool returned an error.")
-
     structured = getattr(result, "structuredContent", None)
-
     if structured is not None:
         return structured
-
-    content = getattr(result, "content", [])
-
-    text_parts = [
-        item.text
-        for item in content
-        if hasattr(item, "text")
-    ]
-
-    if not text_parts:
+    parts = [item.text for item in getattr(result, "content", []) if hasattr(item, "text")]
+    if not parts:
         raise ValueError("MCP tool returned no readable content.")
-
-    return extract_json("\n".join(text_parts))
+    return extract_json("\n".join(parts))
 
 
 def extract_llm_content(response) -> str:
-    """Normalize LangChain LLM response content."""
-
     content = response.content
-
     if isinstance(content, list):
         content = "\n".join(
-            block.get("text", str(block))
-            if isinstance(block, dict)
-            else str(block)
+            block.get("text", str(block)) if isinstance(block, dict) else str(block)
             for block in content
         )
-
     return str(content).strip()
 
 
-def get_evidence_sources(web_data: dict | list) -> list[dict]:
-    """Normalize the evidence records returned by web search."""
-
-    if isinstance(web_data, list):
-        return web_data
-
-    if isinstance(web_data, dict):
-        sources = (
-            web_data.get("sources")
-            or web_data.get("results")
-            or web_data.get("evidence")
-            or []
-        )
-
-        if isinstance(sources, list):
-            return sources
-
-    return []
-
-
 def is_official_source(url: str) -> bool:
-    """Check whether a URL belongs to an allowed government domain."""
-
     try:
-        hostname = (urlparse(url).hostname or "").lower()
-
-        if not hostname:
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or not parsed.hostname:
             return False
-
-        configured_domains = os.getenv(
-            "SEVA_TRUSTED_GOV_DOMAINS",
-            "gov.in,nic.in",
-        )
-
-        trusted_domains = [
-            domain.strip().lower()
-            for domain in configured_domains.split(",")
-            if domain.strip()
-        ]
-
-        return any(
-            hostname == domain or hostname.endswith("." + domain)
-            for domain in trusted_domains
-        )
-
+        host = parsed.hostname.lower().rstrip(".")
+        if host.endswith(".gov.in") or host.endswith(".nic.in"):
+            return True
+        domains = [d.strip().lower().lstrip(".") for d in os.getenv("SEVA_TRUSTED_GOV_DOMAINS", "").split(",") if d.strip()]
+        return any(host == d or host.endswith("." + d) for d in domains)
     except Exception:
-        logger.exception("Source URL validation failed.")
         return False
 
 
-def validate_updates(
-    verification: dict,
-    evidence_sources: list[dict],
-) -> tuple[bool, list[dict]]:
-    """Validate LLM findings and supporting official source URLs."""
+def validate_facts(facts: list, sources: list[dict]) -> list[dict]:
+    by_url = {s.get("url"): s for s in sources if isinstance(s, dict) and s.get("url")}
+    valid = []
+    for fact in facts if isinstance(facts, list) else []:
+        if not isinstance(fact, dict):
+            continue
+        url = fact.get("source_url")
+        source = by_url.get(url)
+        quote = str(fact.get("evidence_quote") or "").strip()
+        if not source or not is_official_source(url) or not fact.get("field") or fact.get("value") in (None, "") or len(quote) < 12:
+            continue
+        valid.append({
+            "field": str(fact["field"]), "value": str(fact["value"]),
+            "source_title": str(source.get("title") or fact.get("source_title") or ""),
+            "source_url": url, "evidence_quote": quote,
+            "effective_date": fact.get("effective_date"),
+        })
+    return valid
 
-    if not verification.get("discrepancy_found"):
-        return False, []
 
-    if verification.get("confidence") != "high":
-        return False, []
-
-    updates = verification.get("updates", [])
-
-    if not isinstance(updates, list) or not updates:
-        return False, []
-
-    source_urls = verification.get("source_urls", [])
-
-    if not isinstance(source_urls, list) or not source_urls:
-        return False, []
-
-    evidence_urls = {
-        source.get("url")
-        for source in evidence_sources
-        if isinstance(source, dict) and source.get("url")
-    }
-
-    # Every cited URL must be present in the actual search results
-    # and belong to an allowed government domain.
-    valid_sources = [
-        url for url in source_urls
-        if (
-            isinstance(url, str)
-            and url in evidence_urls
-            and is_official_source(url)
-        )
-    ]
-
-    if len(valid_sources) != len(source_urls):
-        logger.warning(
-            "Update rejected: one or more supporting sources are not trusted."
-        )
-        return False, []
-
-    return True, updates
+def validate_updates(result: dict, sources: list[dict]) -> list[dict]:
+    if result.get("discrepancy_found") is not True or str(result.get("confidence", "")).lower() != "high":
+        return []
+    updates, urls = result.get("updates"), result.get("source_urls")
+    if not isinstance(updates, list) or not updates or not isinstance(urls, list) or not urls:
+        return []
+    returned = {s.get("url") for s in sources if isinstance(s, dict)}
+    if not all(isinstance(u, str) and u in returned and is_official_source(u) for u in urls):
+        return []
+    return [u for u in updates if isinstance(u, dict) and u.get("field") and u.get("new_value") is not None]
 
 
 async def scheme_freshness_node(state: AgentState) -> dict:
-    """Verify existing Chroma context against current government web evidence."""
-
     scheme_id = state.get("selected_scheme_id")
-    scheme_name = state.get("selected_scheme_name")
+    scheme_name = state.get("selected_scheme_name", "")
+    scheme_state = state.get("selected_scheme_state", "")
     query = state.get("query", "")
-
-    # Use the context produced by the existing retrieval node.
     rag_context = state.get("detail_context", "")
-
     fallback = {
-        "web_evidence": [],
-        "verification_result": {},
-        "verified_updates": [],
-        "freshness_status": "verification_failed",
+        "web_evidence": [], "web_search_query": "", "verification_result": {},
+        "verified_facts": [], "verified_updates": [], "freshness_status": "verification_failed",
     }
-
-    if not rag_context:
-        logger.warning(
-            "Freshness verification skipped: no retrieved detail context."
-        )
-        return {
-            **fallback,
-            "freshness_status": "skipped_no_rag_context",
-        }
+    if not rag_context.strip():
+        logger.warning("Freshness skipped: no Chroma context | scheme_id=%s", scheme_id)
+        return {**fallback, "freshness_status": "skipped_no_rag_context"}
 
     try:
         with trace_span(
             name="scheme-freshness-node",
-            input_data={
-                "query": query,
-                "scheme_id": scheme_id,
-            },
-            metadata={
-                "verification_method": "rag_vs_official_web",
-            },
+            input_data={"query": query, "scheme_id": scheme_id, "scheme_name": scheme_name},
+            metadata={"verification_method": "chroma_vs_official_web"},
         ) as span:
-
-            logger.info(
-                "Scheme freshness verification started | scheme_id=%s",
-                scheme_id,
-            )
-
             async with get_mcp_client() as client:
-
-                # 1. Search the web using MCP.
-                web_result = await client.call_tool(
-                    "search_scheme_web",
-                    {
-                        "question": query,
-                        "rag_context": rag_context,
-                    },
+                result = await client.call_tool("search_scheme_web", {
+                    "question": query, "scheme_name": scheme_name,
+                    "scheme_state": scheme_state, "rag_context": rag_context,
+                })
+                web_data = extract_mcp_data(result)
+                if not isinstance(web_data, dict):
+                    raise ValueError("MCP search response must be an object.")
+                all_sources = web_data.get("sources", [])
+                official = [s for s in all_sources if isinstance(s, dict) and is_official_source(s.get("url", ""))]
+                search_query = str(web_data.get("query", ""))
+                logger.info(
+                    "Freshness search | scheme_id=%s | query=%s | total=%d | official=%d",
+                    scheme_id, search_query, len(all_sources), len(official),
                 )
+                for source in official:
+                    logger.info("Official source | domain=%s | title=%s | url=%s",
+                                urlparse(source["url"]).hostname, source.get("title", ""), source["url"])
+                if not official:
+                    return {**fallback, "web_search_query": search_query, "freshness_status": "no_official_sources"}
 
-                web_data = extract_mcp_data(web_result)
-                evidence_sources = get_evidence_sources(web_data)
-
-                if not evidence_sources:
-                    logger.warning(
-                        "No web evidence returned | scheme_id=%s",
-                        scheme_id,
-                    )
-
-                    return {
-                        **fallback,
-                        "freshness_status": "no_web_evidence",
-                    }
-
-                # 2. Compare existing RAG context with web evidence.
                 prompt = load_prompt("freshness_node_v1.txt")
-
-                prompt = (
-                    prompt
-                    .replace("{{SCHEME_ID}}", str(scheme_id or ""))
+                prompt = (prompt.replace("{{SCHEME_ID}}", str(scheme_id or ""))
                     .replace("{{SCHEME_NAME}}", str(scheme_name or ""))
+                    .replace("{{SCHEME_STATE}}", str(scheme_state or "Not specified"))
                     .replace("{{QUERY}}", query)
                     .replace("{{RAG_DATA}}", rag_context)
-                    .replace(
-                        "{{WEB_DATA}}",
-                        json.dumps(web_data, ensure_ascii=False),
-                    )
-                )
-
-                import asyncio
-
-                response = await asyncio.to_thread(
-                    invoke_llm,
-                    prompt,
-                )
-
-                verification = extract_json(
-                    extract_llm_content(response)
-                )
-
+                    .replace("{{WEB_DATA}}", json.dumps(official, ensure_ascii=False)))
+                response = await asyncio.to_thread(invoke_llm, prompt)
+                verification = extract_json(extract_llm_content(response))
                 if not isinstance(verification, dict):
-                    raise ValueError(
-                        "LLM verification response must be a JSON object."
-                    )
+                    raise ValueError("Verification response must be a JSON object.")
 
-                # 3. Validate discrepancy and official supporting sources.
-                should_update, updates = validate_updates(
-                    verification,
-                    evidence_sources,
-                )
-
-                update_result = None
-                freshness_status = "checked"
-
-                if should_update:
-                    try:
-                        update_result = await client.call_tool(
-                            "update_scheme_chroma",
-                            {
-                                "scheme_id": scheme_id,
-                                "updates": updates,
-                                "sources": evidence_sources,
-                            },
-                        )
-
-                        if getattr(update_result, "isError", False):
-                            raise RuntimeError(
-                                "MCP Chroma update tool returned an error."
-                            )
-
-                        freshness_status = "updated"
-
-                        logger.info(
-                            "Verified scheme updates submitted | scheme_id=%s",
-                            scheme_id,
-                        )
-
-                    except Exception:
-                        logger.exception(
-                            "Verified update failed | scheme_id=%s",
-                            scheme_id,
-                        )
-                        freshness_status = "update_failed"
-
+                scheme_match = verification.get("scheme_match") is True
+                facts = validate_facts(verification.get("verified_facts", []), official) if scheme_match else []
+                updates = validate_updates(verification, official) if scheme_match else []
+                if not scheme_match:
+                    status = "scheme_match_not_confirmed"
+                elif facts:
+                    status = "verified_discrepancy" if updates else "verified_current_facts"
+                elif verification.get("verification_status") == "conflict":
+                    status = "conflicting_official_evidence"
                 else:
-                    logger.info(
-                        "No eligible Chroma update | scheme_id=%s",
-                        scheme_id,
-                    )
+                    status = "insufficient_verified_evidence"
 
-                result = {
-                    "web_evidence": evidence_sources,
-                    "verification_result": verification,
-                    "verified_updates": updates if should_update else [],
-                    "freshness_status": freshness_status,
+                logger.info("Verification outcome | scheme_id=%s | status=%s | facts=%d | update_proposals=%d | reason=%s",
+                            scheme_id, status, len(facts), len(updates), verification.get("reason", ""))
+                output = {
+                    "web_evidence": official, "web_search_query": search_query,
+                    "verification_result": verification, "verified_facts": facts,
+                    # Proposals are exposed to the answer, but never overwrite Chroma here.
+                    "verified_updates": updates, "freshness_status": status,
                 }
-
                 if span:
-                    span.update(
-                        output={
-                            "freshness_status": freshness_status,
-                            "evidence_count": len(evidence_sources),
-                            "updates_count": len(result["verified_updates"]),
-                        }
-                    )
-
-                return result
-
+                    span.update(output={
+                        "freshness_status": status, "total_source_count": len(all_sources),
+                        "official_source_count": len(official), "verified_fact_count": len(facts),
+                        "verified_update_count": len(updates),
+                    })
+                return output
     except Exception:
-        logger.exception(
-            "Scheme freshness verification failed | scheme_id=%s",
-            scheme_id,
-        )
-
-        # Preserve the original detail_context in graph state.
-        # The answer node can continue using normal RAG information.
+        logger.exception("Scheme freshness verification failed | scheme_id=%s", scheme_id)
         return fallback
