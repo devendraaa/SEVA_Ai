@@ -14,6 +14,7 @@ from agents.tools.scheme_tool import (
     get_verified_updates_db,
 )
 
+
 logger = logging.getLogger(__name__)
 PROMPT_DIR = Path(__file__).resolve().parents[1] / "prompts"
 
@@ -173,6 +174,85 @@ def validate_facts(facts: list, sources: list[dict]) -> list[dict]:
         raise
 
 
+def validate_coverage(
+    verification: dict,
+    facts: list[dict],
+) -> bool:
+    """Check whether all declared applicable fields have verified coverage."""
+    try:
+        if verification.get("coverage_complete") is not True:
+            logger.warning("Verifier reported incomplete scheme coverage.")
+            return False
+
+        coverage = verification.get("coverage")
+
+        if not isinstance(coverage, list) or not coverage:
+            logger.warning("Verification coverage list is missing or empty.")
+            return False
+
+        if not str(verification.get("coverage_summary") or "").strip():
+            logger.warning("Verification coverage summary is missing.")
+            return False
+
+        seen_fields = set()
+        verified_fields = set()
+
+        for item in coverage:
+            if not isinstance(item, dict):
+                logger.warning("Invalid coverage entry.")
+                return False
+
+            field = str(item.get("field") or "").strip()
+            status = item.get("status")
+            reason = str(item.get("reason") or "").strip()
+
+            if not field or field in seen_fields:
+                logger.warning("Missing or duplicate coverage field.")
+                return False
+
+            seen_fields.add(field)
+
+            if status not in ("verified", "not_applicable"):
+                logger.warning(
+                    "Unverified coverage field | field=%s | status=%s",
+                    field,
+                    status,
+                )
+                return False
+
+            if not reason:
+                logger.warning(
+                    "Coverage reason missing | field=%s",
+                    field,
+                )
+                return False
+
+            if status == "verified":
+                verified_fields.add(field)
+
+        fact_fields = {fact["field"] for fact in facts}
+
+        if not fact_fields.issubset(verified_fields):
+            logger.warning(
+                "Some verified facts are missing from coverage records."
+            )
+            return False
+
+        if not verified_fields:
+            logger.warning("No dynamically changing fields were verified.")
+            return False
+
+        logger.info(
+            "Scheme coverage validated | fields=%d | verified=%d",
+            len(coverage),
+            len(verified_fields),
+        )
+        return True
+
+    except Exception:
+        logger.exception("Scheme coverage validation failed.")
+        return False
+
 
 def validate_updates(result: dict, sources: list[dict]) -> list[dict]:
     if result.get("discrepancy_found") is not True or str(result.get("confidence", "")).lower() != "high":
@@ -259,9 +339,14 @@ async def scheme_freshness_node(state: AgentState) -> dict:
         )
 
         if snapshot.get("valid"):
+            active_snapshot_id = (
+                snapshot.get("metadata", {}).get("snapshot_id")
+            )
+
             cached_facts = await asyncio.to_thread(
                 load_cached_scheme_facts,
                 scheme_id,
+                active_snapshot_id,
             )
 
             if cached_facts:
@@ -344,29 +429,70 @@ async def scheme_freshness_node(state: AgentState) -> dict:
                 if not isinstance(verification, dict):
                     raise ValueError("Verification response must be a JSON object.")
 
-                scheme_match = verification.get("scheme_match") is True
-                verifier_status = str(verification.get("verification_status", "")).lower()
-                facts = validate_facts(verification.get("verified_facts", []), official) if scheme_match else []
-                updates = validate_updates(verification, official) if scheme_match else []
 
-                # A genuine unresolved conflict must take precedence over the
-                # presence of extracted facts. Never pass those facts to the
-                # answer node as verified when the verifier says sources conflict.
+                scheme_match = verification.get("scheme_match") is True
+                verifier_status = str(
+                    verification.get("verification_status", "")
+                ).lower()
+
+                raw_facts = verification.get("verified_facts", [])
+
+                facts = (
+                    validate_facts(raw_facts, official)
+                    if scheme_match and isinstance(raw_facts, list) and raw_facts
+                    else []
+                )
+
+                coverage_complete = (
+                    validate_coverage(verification, facts)
+                    if scheme_match and verifier_status == "verified"
+                    else False
+                )
+
+                updates = [
+                    {
+                        "field": fact["field"],
+                        "old_value": fact["original_value"],
+                        "new_value": fact["value"],
+                    }
+                    for fact in facts
+                    if fact["updated"] == "Yes"
+                ]
+
                 if not scheme_match:
                     status = "scheme_match_not_confirmed"
                     facts = []
                     updates = []
+
                 elif verifier_status == "conflict":
                     status = "conflicting_official_evidence"
                     facts = []
                     updates = []
+
+                elif coverage_complete and facts:
+                    status = (
+                        "verified_discrepancy"
+                        if updates
+                        else "verified_current_facts"
+                    )
+
                 elif facts:
-                    status = "verified_discrepancy" if updates else "verified_current_facts"
+                    status = "partial_verified_facts"
+
                 else:
                     status = "insufficient_verified_evidence"
 
-                logger.info("Verification outcome | scheme_id=%s | status=%s | facts=%d | update_proposals=%d | reason=%s",
-                            scheme_id, status, len(facts), len(updates), verification.get("reason", ""))
+                logger.info(
+                    "Verification outcome | scheme_id=%s | status=%s | "
+                    "coverage_complete=%s | facts=%d | updates=%d | reason=%s",
+                    scheme_id,
+                    status,
+                    coverage_complete,
+                    len(facts),
+                    len(updates),
+                    verification.get("reason", ""),
+                )
+
                 output = {
                     "web_evidence": official, "web_search_query": search_query,
                     "verification_result": verification, "verified_facts": facts,

@@ -7,7 +7,7 @@ from langchain_chroma import Chroma
 import cohere
 from dotenv import load_dotenv
 from langchain_core.tools import tool
-
+import uuid
 from indexing import load_vectorstores
 from retrieval.bm25.retrieval import build_bm25_retriever
 from retrieval.hybrid.retrieval import retrieve_hybrid_schemes
