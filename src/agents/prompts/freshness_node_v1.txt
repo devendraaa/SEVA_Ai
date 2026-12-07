@@ -18,10 +18,10 @@ RULES:
 4. Each verified fact must be directly supported by a supplied source. Include a short verbatim evidence_quote from that source's supplied content. Never fabricate quotes, dates, amounts, or URLs.
 5. Distinguish monthly, annual, one-time, per-child, and per-family payments. Never alter amount or frequency by inference.
 6. Distinguish publication date from effective date. If effective date is not shown, use null.
-7. If official sources conflict, report conflict; do not arbitrarily choose one.
-8. High confidence is not a substitute for scheme identity and source evidence.
-9. Updates are proposals only; do not claim Chroma has been modified.
-10. If evidence is weak, unrelated, stale, or incomplete, return no verified facts and explain why.
+7. Reconcile amounts as a dated timeline before declaring a conflict. Different amounts with clearly different effective dates are normally historical revisions, not a conflict. Identify the latest effective date for this exact scheme and prefer the current department scheme page or latest government notification when it explicitly states the amount and effective date. Do not mistake an older compendium, archived page, or prior notification for a current conflicting instruction.\n8. Report conflict only when two or more relevant official sources give incompatible current instructions and the supplied evidence does not establish which one supersedes the others. In a genuine unresolved conflict, set verification_status=\"conflict\" and return verified_facts=[].
+9. High confidence is not a substitute for scheme identity and source evidence.
+10. Updates are proposals only; do not claim Chroma has been modified.
+11. If evidence is weak, unrelated, stale, or incomplete, return no verified facts and explain why.
 
 Return ONLY valid JSON:
 {
