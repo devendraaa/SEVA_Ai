@@ -12,6 +12,7 @@ from seva_mcp.clients.connection import get_mcp_client
 from agents.tools.scheme_tool import (
     get_scheme_verification,
     get_verified_updates_db,
+    upsert_verified_scheme_facts,
 )
 
 
@@ -492,6 +493,56 @@ async def scheme_freshness_node(state: AgentState) -> dict:
                     len(updates),
                     verification.get("reason", ""),
                 )
+
+
+                snapshot_persisted = False
+
+                if (
+                    scheme_id
+                    and scheme_match
+                    and verifier_status == "verified"
+                    and coverage_complete is True
+                    and facts
+                    and status in (
+                        "verified_discrepancy",
+                        "verified_current_facts",
+                    )
+                ):
+                    try:
+                        await asyncio.to_thread(
+                            upsert_verified_scheme_facts,
+                            scheme_id,
+                            facts,
+                        )
+
+                        snapshot_persisted = True
+
+                        logger.info(
+                            "Complete verification snapshot persisted | "
+                            "scheme_id=%s | facts=%d",
+                            scheme_id,
+                            len(facts),
+                        )
+
+                    except Exception:
+                        # Current verified evidence can still answer this request,
+                        # but a failed write must not be treated as a cached snapshot.
+                        logger.exception(
+                            "Failed to persist verification snapshot | scheme_id=%s",
+                            scheme_id,
+                        )
+                else:
+                    logger.info(
+                        "Snapshot persistence skipped | scheme_id=%s | "
+                        "status=%s | coverage_complete=%s | facts=%d",
+                        scheme_id,
+                        status,
+                        coverage_complete,
+                        len(facts),
+                    )
+
+                verification["snapshot_persisted"] = snapshot_persisted
+
 
                 output = {
                     "web_evidence": official, "web_search_query": search_query,
