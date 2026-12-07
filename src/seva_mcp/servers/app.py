@@ -26,43 +26,121 @@ def is_official_source(url: str) -> bool:
         return False
 
 
+
 @mcp.tool()
-async def search_scheme_web(question: str, scheme_name: str, scheme_state: str = "", rag_context: str = "") -> dict:
-    """Search current official web information for the exact selected scheme."""
-    api_key = os.getenv("TAVILY_API_KEY")
-    if not api_key:
-        raise RuntimeError("TAVILY_API_KEY is missing. Check the project .env file.")
-    if not scheme_name.strip():
-        raise ValueError("scheme_name is required for scheme-specific search.")
+async def search_scheme_web(
+    question: str,
+    scheme_name: str,
+    scheme_state: str = "",
+    rag_context: str = "",
+) -> dict:
+    """Search official sources for comprehensive scheme-level updates."""
 
-    search_query = (
-        f'"{scheme_name.strip()}" {scheme_state.strip()} {question.strip()} '
-        "official government scheme guidelines notification benefits eligibility application latest India"
-    ).strip()
-    logger.info("MCP web search started | scheme=%s | state=%s | query=%s", scheme_name, scheme_state or "not specified", search_query)
+    try:
+        api_key = os.getenv("TAVILY_API_KEY")
 
-    tavily = TavilyClient(api_key=api_key)
-    # Do not restrict domains at search time: some state portals use state-specific
-    # domains. The verifier filters results to HTTPS government/trusted domains.
-    response = await asyncio.to_thread(
-        tavily.search, query=search_query, search_depth="advanced",
-        max_results=10, include_answer=False,
-    )
-    results = []
-    for item in response.get("results", []):
-        url = item.get("url", "")
-        results.append({
-            "title": item.get("title", ""), "url": url,
-            "content": item.get("content", ""),
-            "published_date": item.get("published_date"),
-            "score": item.get("score"),
-            "is_official_domain": is_official_source(url),
-        })
-    official_count = sum(1 for item in results if item["is_official_domain"])
-    logger.info("MCP web search completed | total_results=%d | official_results=%d", len(results), official_count)
-    for item in results:
-        logger.info("MCP source | official=%s | title=%s | url=%s", item["is_official_domain"], item["title"], item["url"])
-    return {"query": search_query, "total_results": len(results), "official_results": official_count, "sources": results}
+        if not api_key:
+            raise RuntimeError("TAVILY_API_KEY is missing.")
+
+        if not scheme_name or not scheme_name.strip():
+            raise ValueError("scheme_name is required.")
+
+        research_topics = (
+            "official government scheme guidelines notification latest changes; "
+            "benefits assistance amount payment frequency; "
+            "subsidy percentage maximum subsidy limit; "
+            "loan minimum maximum amount repayment period interest rate "
+            "interest subsidy; "
+            "minimum maximum age eligibility; "
+            "annual family income BPL criteria; "
+            "application opening closing dates deadlines renewal dates; "
+            "land property asset financial investment limits; "
+            "documents required application process; "
+            "other eligibility conditions thresholds and scheme restrictions"
+        )
+
+        search_query = (
+            f'"{scheme_name.strip()}" '
+            f'{scheme_state.strip()} '
+            f'{research_topics} '
+            f'government official notification India'
+        ).strip()
+
+        # Keep the user's question as supplementary search context.
+        if question and question.strip():
+            search_query += f' "{question.strip()}"'
+
+        logger.info(
+            "Scheme-wide web research started | scheme=%s | state=%s",
+            scheme_name,
+            scheme_state or "not specified",
+        )
+
+        tavily = TavilyClient(api_key=api_key)
+
+        response = await asyncio.to_thread(
+            tavily.search,
+            query=search_query,
+            search_depth="advanced",
+            max_results=15,
+            include_answer=False,
+        )
+
+        results = []
+
+        for item in response.get("results", []):
+            url = item.get("url", "")
+
+            results.append({
+                "title": item.get("title", ""),
+                "url": url,
+                "content": item.get("content", ""),
+                "published_date": item.get("published_date"),
+                "score": item.get("score"),
+                "is_official_domain": is_official_source(url),
+            })
+
+        official_sources = [
+            item for item in results
+            if item["is_official_domain"]
+        ]
+
+        logger.info(
+            "Scheme-wide research completed | scheme=%s | "
+            "total_sources=%d | official_sources=%d",
+            scheme_name,
+            len(results),
+            len(official_sources),
+        )
+
+        for source in official_sources:
+            logger.info(
+                "Official source | title=%s | url=%s",
+                source["title"],
+                source["url"],
+            )
+
+        return {
+            "query": search_query,
+            "total_results": len(results),
+            "official_results": len(official_sources),
+            "sources": results,
+        }
+
+    except ValueError:
+        logger.exception(
+            "Invalid scheme-wide search request | scheme=%s",
+            scheme_name,
+        )
+        raise
+
+    except Exception:
+        logger.exception(
+            "Scheme-wide web research failed | scheme=%s",
+            scheme_name,
+        )
+        raise
+
 
 
 if __name__ == "__main__":

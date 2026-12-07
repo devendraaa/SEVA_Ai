@@ -5,11 +5,14 @@ import os
 import re
 from pathlib import Path
 from urllib.parse import urlparse
-
 from agents.state.agent_state import AgentState
 from generation.llm.llm import invoke_llm
 from observability.tracing import trace_span
 from seva_mcp.clients.connection import get_mcp_client
+from agents.tools.scheme_tool import (
+    get_scheme_verification,
+    get_verified_updates_db,
+)
 
 logger = logging.getLogger(__name__)
 PROMPT_DIR = Path(__file__).resolve().parents[1] / "prompts"
@@ -93,6 +96,56 @@ def validate_updates(result: dict, sources: list[dict]) -> list[dict]:
         return []
     return [u for u in updates if isinstance(u, dict) and u.get("field") and u.get("new_value") is not None]
 
+def load_cached_scheme_facts(scheme_id: str) -> list[dict]:
+    """Load verified facts for a scheme from ChromaDB."""
+
+    try:
+        if not scheme_id:
+            raise ValueError("scheme_id is required.")
+
+        db = get_verified_updates_db()
+
+        result = db.get(
+            where={
+                "scheme_id": scheme_id,
+                "record_type": "fact",
+            },
+            include=["metadatas"],
+        )
+
+        facts = []
+
+        for metadata in result.get("metadatas") or []:
+            if not metadata:
+                continue
+
+            facts.append({
+                "field": metadata.get("field", ""),
+                "value": metadata.get("verified_value", ""),
+                "original_value": metadata.get(
+                    "original_value", "not_available"
+                ),
+                "updated": metadata.get("updated", "No"),
+                "source_url": metadata.get("source_url", ""),
+                "evidence_quote": metadata.get("evidence_quote", ""),
+                "effective_date": metadata.get("effective_date"),
+            })
+
+        logger.info(
+            "Cached scheme facts loaded | scheme_id=%s | facts=%d",
+            scheme_id,
+            len(facts),
+        )
+
+        return facts
+
+    except Exception:
+        logger.exception(
+            "Failed to load cached scheme facts | scheme_id=%s",
+            scheme_id,
+        )
+        raise
+
 
 async def scheme_freshness_node(state: AgentState) -> dict:
     scheme_id = state.get("selected_scheme_id")
@@ -108,8 +161,63 @@ async def scheme_freshness_node(state: AgentState) -> dict:
         logger.warning("Freshness skipped: no Chroma context | scheme_id=%s", scheme_id)
         return {**fallback, "freshness_status": "skipped_no_rag_context"}
 
+
     try:
+        # Check whether a valid 30-day verification snapshot exists.
+        snapshot = await asyncio.to_thread(
+            get_scheme_verification,
+            scheme_id,
+        )
+
+        if snapshot.get("valid"):
+            cached_facts = await asyncio.to_thread(
+                load_cached_scheme_facts,
+                scheme_id,
+            )
+
+            if cached_facts:
+                cached_updates = [
+                    {
+                        "field": fact["field"],
+                        "old_value": fact["original_value"],
+                        "new_value": fact["value"],
+                    }
+                    for fact in cached_facts
+                    if fact.get("updated") == "Yes"
+                ]
+
+                logger.info(
+                    "Using cached verification | scheme_id=%s | facts=%d",
+                    scheme_id,
+                    len(cached_facts),
+                )
+
+                return {
+                    "web_evidence": [],
+                    "web_search_query": "",
+                    "verification_result": {
+                        "verification_status": "verified",
+                        "reason": "Using valid 30-day ChromaDB verification snapshot.",
+                    },
+                    "verified_facts": cached_facts,
+                    "verified_updates": cached_updates,
+                    "freshness_status": "cached_verified_facts",
+                }
+
+            logger.warning(
+                "Valid snapshot has no stored facts; performing fresh search | "
+                "scheme_id=%s",
+                scheme_id,
+            )
+
+        else:
+            logger.info(
+                "No valid snapshot; performing fresh verification | scheme_id=%s",
+                scheme_id,
+            )
+
         with trace_span(
+
             name="scheme-freshness-node",
             input_data={"query": query, "scheme_id": scheme_id, "scheme_name": scheme_name},
             metadata={"verification_method": "chroma_vs_official_web"},

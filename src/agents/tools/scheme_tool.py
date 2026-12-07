@@ -1,7 +1,9 @@
 import json
 import logging
 import os
-
+from pathlib import Path
+from datetime import datetime, timedelta, timezone
+from langchain_chroma import Chroma
 import cohere
 from dotenv import load_dotenv
 from langchain_core.tools import tool
@@ -13,6 +15,8 @@ from retrieval.hybrid.retrieval import retrieve_hybrid_schemes
 logger = logging.getLogger(__name__)
 
 _resources = None
+
+_verified_updates_db = None
 
 def get_retrieval_resources():
     global _resources
@@ -49,6 +53,262 @@ def get_retrieval_resources():
 def get_detail_db():
     """Return the cached detail vector store."""
     return get_retrieval_resources()[1]
+
+
+def get_verified_updates_db():
+    """Return the cached verified scheme updates collection."""
+    global _verified_updates_db
+
+    try:
+        if _verified_updates_db is None:
+            detail_db = get_detail_db()
+
+            if detail_db is None:
+                raise RuntimeError("Detail vector store is unavailable.")
+
+            project_root = Path(__file__).resolve().parents[3]
+
+            persist_dir = (
+                project_root
+                / "artifacts"
+                / "indexing"
+                / "vectorstores"
+                / "verified_updates"
+            )
+
+            persist_dir.mkdir(parents=True, exist_ok=True)
+
+            _verified_updates_db = Chroma(
+                collection_name="seva_verified_updates_v1",
+                persist_directory=str(persist_dir),
+                embedding_function=detail_db._embedding_function,
+            )
+
+            logger.info(
+                "Verified updates collection initialized | path=%s",
+                persist_dir,
+            )
+
+        return _verified_updates_db
+
+    except Exception:
+        logger.exception(
+            "Failed to initialize verified updates collection."
+        )
+        raise
+
+
+def get_scheme_verification(scheme_id: str) -> dict:
+    """Check whether a complete scheme verification snapshot is valid."""
+
+    try:
+        if not scheme_id or not isinstance(scheme_id, str):
+            raise ValueError("A valid scheme_id is required.")
+
+        db = get_verified_updates_db()
+        record_id = f"{scheme_id}__verification"
+
+        result = db.get(
+            ids=[record_id],
+            include=["metadatas"],
+        )
+
+        if not result.get("ids"):
+            logger.info(
+                "No verification snapshot found | scheme_id=%s",
+                scheme_id,
+            )
+            return {"exists": False, "valid": False}
+
+        metadata = result["metadatas"][0]
+
+        if not metadata or not metadata.get("expires_at"):
+            logger.warning(
+                "Snapshot metadata or expiry missing | scheme_id=%s",
+                scheme_id,
+            )
+            return {
+                "exists": True,
+                "valid": False,
+                "metadata": metadata or {},
+            }
+
+        expires_at = datetime.fromisoformat(metadata["expires_at"])
+
+        if expires_at.tzinfo is None:
+            expires_at = expires_at.replace(tzinfo=timezone.utc)
+
+        is_valid = (
+            metadata.get("snapshot_status") == "verified"
+            and datetime.now(timezone.utc) < expires_at
+        )
+
+        logger.info(
+            "Verification snapshot checked | scheme_id=%s | valid=%s",
+            scheme_id,
+            is_valid,
+        )
+
+        return {
+            "exists": True,
+            "valid": is_valid,
+            "metadata": metadata,
+        }
+
+    except ValueError:
+        logger.exception(
+            "Invalid scheme verification request | scheme_id=%s",
+            scheme_id,
+        )
+        raise
+
+    except Exception:
+        logger.exception(
+            "Failed to check scheme verification | scheme_id=%s",
+            scheme_id,
+        )
+        raise
+
+
+def upsert_verified_scheme_facts(
+    scheme_id: str,
+    facts: list[dict],
+) -> None:
+    """Store verified scheme facts and their 30-day snapshot."""
+
+    try:
+        if not scheme_id or not isinstance(scheme_id, str):
+            raise ValueError("A valid scheme_id is required.")
+
+        if not isinstance(facts, list) or not facts:
+            raise ValueError(
+                "Cannot save an empty or invalid verification snapshot."
+            )
+
+        verified_at = datetime.now(timezone.utc)
+        expires_at = verified_at + timedelta(days=30)
+
+        snapshot_id = (
+            f"{scheme_id}_{verified_at.strftime('%Y%m%d%H%M%S')}"
+        )
+
+        ids = []
+        documents = []
+        metadatas = []
+        seen_fields = set()
+
+        for fact in facts:
+            if not isinstance(fact, dict):
+                raise ValueError("Each fact must be a dictionary.")
+
+            field = fact.get("field")
+            value = fact.get("value")
+
+            if not isinstance(field, str) or not field.strip():
+                raise ValueError("Every fact must contain a valid field.")
+
+            if value is None:
+                raise ValueError(
+                    f"Verified value is missing for field: {field}"
+                )
+
+            field = field.strip()
+
+            if field in seen_fields:
+                raise ValueError(
+                    f"Duplicate fact field found: {field}"
+                )
+
+            seen_fields.add(field)
+
+            value_text = (
+                value if isinstance(value, str)
+                else json.dumps(value, ensure_ascii=False)
+            )
+
+            updated = str(fact.get("updated", "No"))
+
+            if updated not in ("Yes", "No"):
+                raise ValueError(
+                    f"Invalid updated value for field {field}: {updated}"
+                )
+
+            ids.append(f"{scheme_id}__{field}")
+            documents.append(f"{field}: {value_text}")
+
+            metadata = {
+                "scheme_id": scheme_id,
+                "record_type": "fact",
+                "snapshot_id": snapshot_id,
+                "field": field,
+                "original_value": str(
+                    fact.get("original_value", "not_available")
+                ),
+                "verified_value": value_text,
+                "updated": updated,
+                "verification_status": "verified",
+                "verified_at": verified_at.isoformat(),
+                "expires_at": expires_at.isoformat(),
+            }
+
+            for key in (
+                "source_url",
+                "evidence_quote",
+                "effective_date",
+            ):
+                if fact.get(key) is not None:
+                    metadata[key] = str(fact[key])
+
+            metadatas.append(metadata)
+
+        # Add the parent snapshot only after validating all facts.
+        ids.append(f"{scheme_id}__verification")
+
+        documents.append(
+            f"Complete verified snapshot for scheme {scheme_id}"
+        )
+
+        metadatas.append({
+            "scheme_id": scheme_id,
+            "record_type": "snapshot",
+            "snapshot_id": snapshot_id,
+            "snapshot_status": "verified",
+            "verified_at": verified_at.isoformat(),
+            "expires_at": expires_at.isoformat(),
+            "verification_period_days": 30,
+            "facts_count": len(facts),
+        })
+
+        db = get_verified_updates_db()
+
+        # Store facts and parent snapshot in one upsert operation.
+        db.add_texts(
+            texts=documents,
+            metadatas=metadatas,
+            ids=ids,
+        )
+
+        logger.info(
+            "Verified scheme snapshot stored successfully | "
+            "scheme_id=%s | snapshot_id=%s | facts=%d",
+            scheme_id,
+            snapshot_id,
+            len(facts),
+        )
+
+    except ValueError:
+        logger.exception(
+            "Invalid verified scheme facts | scheme_id=%s",
+            scheme_id,
+        )
+        raise
+
+    except Exception:
+        logger.exception(
+            "Failed to store verified scheme snapshot | scheme_id=%s",
+            scheme_id,
+        )
+        raise
 
 
 @tool
