@@ -67,8 +67,6 @@ def is_official_source(url: str) -> bool:
         return False
 
 
-
-
 def validate_facts(facts: list, sources: list[dict]) -> list[dict]:
     """Validate facts independently against official source content."""
     try:
@@ -284,7 +282,6 @@ def validate_coverage(
         logger.exception("Scheme coverage validation failed.")
         return False
 
-
 def validate_updates(result: dict, sources: list[dict]) -> list[dict]:
     if result.get("discrepancy_found") is not True or str(result.get("confidence", "")).lower() != "high":
         return []
@@ -345,7 +342,6 @@ def load_cached_scheme_facts(scheme_id: str) -> list[dict]:
             scheme_id,
         )
         raise
-
 
 async def scheme_freshness_node(state: AgentState) -> dict:
     scheme_id = state.get("selected_scheme_id")
@@ -430,7 +426,7 @@ async def scheme_freshness_node(state: AgentState) -> dict:
             async with get_mcp_client() as client:
                 result = await client.call_tool("search_scheme_web", {
                     "question": query, "scheme_name": scheme_name,
-                    "scheme_state": scheme_state, "rag_context": rag_context,
+                    "scheme_state": scheme_state
                 })
                 web_data = extract_mcp_data(result)
                 if not isinstance(web_data, dict):
@@ -448,12 +444,12 @@ async def scheme_freshness_node(state: AgentState) -> dict:
                 if not official:
                     return {**fallback, "web_search_query": search_query, "freshness_status": "no_official_sources"}
 
-                prompt = load_prompt("freshness_node_v1.txt")
+                prompt = load_prompt("freshness_node_v2.txt")
                 prompt = (prompt.replace("{{SCHEME_ID}}", str(scheme_id or ""))
                     .replace("{{SCHEME_NAME}}", str(scheme_name or ""))
                     .replace("{{SCHEME_STATE}}", str(scheme_state or "Not specified"))
                     .replace("{{QUERY}}", query)
-                    .replace("{{RAG_DATA}}", rag_context)
+                    # .replace("{{RAG_DATA}}", rag_context)
                     .replace("{{WEB_DATA}}", json.dumps(official, ensure_ascii=False)))
                 response = await asyncio.to_thread(invoke_llm, prompt)
                 verification = extract_json(extract_llm_content(response))

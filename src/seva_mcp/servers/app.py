@@ -31,8 +31,7 @@ def is_official_source(url: str) -> bool:
 async def search_scheme_web(
     question: str,
     scheme_name: str,
-    scheme_state: str = "",
-    rag_context: str = "",
+    scheme_state: str = ""
 ) -> dict:
     """Search official sources for comprehensive scheme-level updates."""
 
@@ -45,19 +44,16 @@ async def search_scheme_web(
         if not scheme_name or not scheme_name.strip():
             raise ValueError("scheme_name is required.")
 
+
         research_topics = (
-            "official government scheme guidelines notification latest changes; "
-            "benefits assistance amount payment frequency; "
-            "subsidy percentage maximum subsidy limit; "
-            "loan minimum maximum amount repayment period interest rate "
-            "interest subsidy; "
-            "minimum maximum age eligibility; "
-            "annual family income BPL criteria; "
-            "application opening closing dates deadlines renewal dates; "
-            "land property asset financial investment limits; "
-            "documents required application process; "
-            "other eligibility conditions thresholds and scheme restrictions"
+            "latest official updates and notifications; "
+            "scheme benefit amount and subsidy amount; "
+            "interest rate; "
+            "maximum and minimum loan amount; "
+            "application start date and last date; "
+            "recent changes to these amounts, rates and dates"
         )
+
 
         search_query = (
             f'"{scheme_name.strip()}" '
