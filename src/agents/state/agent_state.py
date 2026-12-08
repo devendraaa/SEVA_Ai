@@ -30,3 +30,5 @@ class AgentState(TypedDict, total=False):
     verified_facts: list[dict]
     verified_updates: list[dict]
     freshness_status: str
+
+    answer_data: dict

@@ -19,6 +19,67 @@ logger = logging.getLogger(__name__)
 
 PROMPT_DIR = Path(r"G:\SEVA_Ai\SEVA_Ai\src\agents\prompts")
 
+class AnswerItem(BaseModel):
+    label: str = ""
+    value: str = ""
+    details: str = ""
+
+
+class AnswerSection(BaseModel):
+    title: str
+    type: Literal["list", "steps", "text"] = "list"
+    items: list[AnswerItem] = Field(default_factory=list)
+    content: str = ""
+
+
+class SchemeAnswer(BaseModel):
+    type: Literal[
+        "eligibility", "benefits", "documents",
+        "application_steps", "financial_details",
+        "dates", "overview", "eligibility_assessment"
+    ]
+    title: str
+    intro: str = ""
+    sections: list[AnswerSection] = Field(default_factory=list)
+    summary: str = ""
+
+
+class AnswerSource(BaseModel):
+    title: str = ""
+    url: str
+    evidence_quote: str = ""
+
+
+class AnswerVerification(BaseModel):
+    status: str
+    message: str = ""
+    checked_at: str | None = None
+    sources: list[AnswerSource] = Field(default_factory=list)
+
+
+class SchemeAnswerResponse(BaseModel):
+    schema_version: str = "1.0"
+    scheme: dict
+    answer: SchemeAnswer
+    verification: AnswerVerification
+    data_provenance: dict
+
+class SchemeCard(BaseModel):
+    rank: int
+    scheme_id: str
+    name: str
+    description: str = ""
+    benefits: list[str] = Field(default_factory=list)
+    eligibility: list[str] = Field(default_factory=list)
+    application_url: str = ""
+
+
+class SchemeDiscoveryResponse(BaseModel):
+    schema_version: str = "1.0"
+    query: str
+    title: str = "Government Schemes"
+    schemes: list[SchemeCard] = Field(default_factory=list)
+    selection_instruction: str = "Reply with a scheme number to select it."
 
 def load_prompt(filename: str) -> str:
     try:
@@ -193,47 +254,13 @@ def route_intent(state: AgentState) -> str:
         raise
 
 
-def scheme_search_node(state: AgentState) -> dict:
-    """Retrieve, deduplicate and summarize the top 5 schemes."""
-
-    try:
-        query = state['query']
-
-        result = json.loads(
-            search_schemes.invoke({"query": query})
-        )
-
-        # 1. Remove duplicate scheme IDs from retrieved candidates.
-        unique_schemes = []
-        seen_ids = set()
-
-        for scheme in result["results"]:
-            scheme_id = scheme["scheme_id"]
-
-            if scheme_id not in seen_ids:
-                seen_ids.add(scheme_id)
-                unique_schemes.append(scheme)
-
-        # 2. Keep top 5 unique schemes and update ranks.
-        schemes = unique_schemes[:5]
-
-        for rank, scheme in enumerate(schemes, start=1):
-            scheme["rank"] = rank
-
-        result["results"] = schemes
-
-        retrieved_count = len(result["results"])
-
-        logger.info(
-            "Scheme deduplication | retrieved=%d | unique=%d | displayed=%d",
-            retrieved_count,
-            len(unique_schemes),
-            len(schemes),
-        )
-
         if not schemes:
-            answer = "I couldn't find any relevant government schemes."
-
+            response_data = SchemeDiscoveryResponse(
+                query=query,
+                title="No matching schemes found",
+                schemes=[],
+                selection_instruction="Try another search query.",
+            )
         else:
             scheme_context = "\n\n".join(
                 (
@@ -244,31 +271,46 @@ def scheme_search_node(state: AgentState) -> dict:
                 for scheme in schemes
             )
 
-            # Load versioned prompt
             prompt = load_prompt("scheme_summarization_v1.txt")
-
             prompt = prompt.replace("{query}", query)
             prompt = prompt.replace("{scheme_context}", scheme_context)
 
-            response = invoke_llm(prompt)
-            answer = response.content
+            raw_response = invoke_llm(prompt).content
+            response_data = SchemeDiscoveryResponse.model_validate_json(
+                raw_response
+            )
 
-            answer += "\n\nReply with a scheme number (1–5) to select it."
+            # Preserve original retrieval IDs and ranks.
+            original = {
+                item["rank"]: item for item in schemes
+            }
+
+            for card in response_data.schemes:
+                source = original.get(card.rank)
+                if not source or card.scheme_id != source["scheme_id"]:
+                    raise ValueError(
+                        f"Invalid scheme mapping for rank {card.rank}"
+                    )
+
+                card.name = (
+                    source["profile"].split("\n")[0]
+                    .replace("Scheme: ", "")
+                )
+
+        answer_data = response_data.model_dump()
+        answer = json.dumps(answer_data, ensure_ascii=False)
 
         logger.info(
-            "Top 5 scheme summaries generated | count=%d",
-            len(schemes),
+            "Structured scheme discovery generated | count=%d",
+            len(response_data.schemes),
         )
 
         return {
             "tool_result": json.dumps(result, ensure_ascii=False),
             "answer": answer,
+            "answer_data": answer_data,
             "messages": [AIMessage(content=answer)],
         }
-
-    except Exception:
-        logger.exception("Scheme search failed.")
-        raise
 
 
 def selected_scheme_retrieval_node(state: AgentState) -> dict:
@@ -310,6 +352,14 @@ def selected_scheme_retrieval_node(state: AgentState) -> dict:
                 for doc in documents
             ]
 
+            detail_documents = [
+            doc for doc in detail_documents
+            if not (
+                doc["metadata"].get("source_field") == "faqs"
+                and "NBCFDC" in doc["page_content"].upper()
+            )
+                ]
+
             context = "\n\n".join(
                 (
                     f"Section: "
@@ -346,7 +396,7 @@ def selected_scheme_retrieval_node(state: AgentState) -> dict:
         raise
 
 def selected_scheme_answer_node(state: AgentState) -> dict:
-    """Answer from Chroma plus independently validated current official facts."""
+    """Generate a structured scheme answer for frontend rendering."""
     try:
         scheme_name = state["selected_scheme_name"]
         scheme_id = state["selected_scheme_id"]
@@ -358,25 +408,66 @@ def selected_scheme_answer_node(state: AgentState) -> dict:
         freshness_status = state.get("freshness_status", "not_checked")
 
         prompt = load_prompt("select_scheme_node_v1.txt")
-        prompt = prompt.replace("{scheme_name}", scheme_name)
-        prompt = prompt.replace("{scheme_id}", scheme_id)
-        prompt = prompt.replace("{query}", query)
-        prompt = prompt.replace("{context}", context)
-        prompt = prompt.replace("{freshness_status}", freshness_status)
-        prompt = prompt.replace("{verified_facts}", json.dumps(verified_facts, ensure_ascii=False))
-        prompt = prompt.replace("{verified_updates}", json.dumps(verified_updates, ensure_ascii=False))
-        prompt = prompt.replace("{verification_result}", json.dumps(verification_result, ensure_ascii=False))
+        replacements = {
+            "{scheme_name}": scheme_name,
+            "{scheme_id}": scheme_id,
+            "{query}": query,
+            "{context}": context,
+            "{freshness_status}": freshness_status,
+            "{verified_facts}": json.dumps(verified_facts, ensure_ascii=False),
+            "{verified_updates}": json.dumps(verified_updates, ensure_ascii=False),
+            "{verification_result}": json.dumps(
+                verification_result, ensure_ascii=False
+            ),
+        }
+
+        for key, value in replacements.items():
+            prompt = prompt.replace(key, value)
 
         if not context.strip() and not verified_facts:
-            answer = "I couldn't find sufficient information to answer your question about this scheme."
+            response_data = SchemeAnswerResponse(
+                scheme={"id": scheme_id, "name": scheme_name},
+                answer=SchemeAnswer(
+                    type="overview",
+                    title=f"Information about {scheme_name}",
+                    intro="",
+                    summary="I couldn't find sufficient information to answer this question.",
+                ),
+                verification=AnswerVerification(
+                    status="not_verified",
+                    message="No supporting information was available.",
+                ),
+                data_provenance={
+                    "primary": "none",
+                    "current_official_verification": False,
+                },
+            )
         else:
-            answer = invoke_llm(prompt).content
+            raw_response = invoke_llm(prompt).content
+            response_data = SchemeAnswerResponse.model_validate_json(
+                raw_response
+            )
 
-        logger.info("Scheme answer generated | scheme_id=%s | freshness=%s | verified_facts=%d",
-                    scheme_id, freshness_status, len(verified_facts))
-        return {"answer": answer, "messages": [AIMessage(content=answer)]}
+        answer_data = response_data.model_dump()
+        answer_json = json.dumps(answer_data, ensure_ascii=False)
+
+        logger.info(
+            "Structured scheme answer generated | scheme_id=%s | type=%s",
+            scheme_id,
+            answer_data["answer"]["type"],
+        )
+
+        return {
+            "answer": answer_json,
+            "answer_data": answer_data,
+            "messages": [AIMessage(content=answer_json)],
+        }
+
     except Exception:
-        logger.exception("Scheme answer generation failed.")
+        logger.exception(
+            "Structured scheme answer generation failed | scheme_id=%s",
+            state.get("selected_scheme_id"),
+        )
         raise
 
 
