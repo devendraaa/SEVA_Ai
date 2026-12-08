@@ -98,8 +98,9 @@ def get_verified_updates_db():
         raise
 
 
+
 def get_scheme_verification(scheme_id: str) -> dict:
-    """Check whether a complete or partial verification snapshot is valid."""
+    """Check whether a complete 30-day verification snapshot is valid."""
     try:
         if not scheme_id or not isinstance(scheme_id, str):
             raise ValueError("A valid scheme_id is required.")
@@ -107,34 +108,56 @@ def get_scheme_verification(scheme_id: str) -> dict:
         db = get_verified_updates_db()
         record_id = f"{scheme_id}__verification"
 
-        result = db.get(ids=[record_id], include=["metadatas"])
+        result = db.get(
+            ids=[record_id],
+            include=["metadatas"],
+        )
 
         if not result.get("ids"):
-            logger.info("No verification snapshot found | scheme_id=%s", scheme_id)
-            return {"exists": False, "valid": False}
+            logger.info(
+                "No verification snapshot found | scheme_id=%s",
+                scheme_id,
+            )
+            return {
+                "exists": False,
+                "valid": False,
+            }
 
         metadata = result["metadatas"][0] or {}
         expires_at_text = metadata.get("expires_at")
 
         if not expires_at_text:
-            return {"exists": True, "valid": False, "metadata": metadata}
+            logger.warning(
+                "Snapshot expiry is missing | scheme_id=%s",
+                scheme_id,
+            )
+            return {
+                "exists": True,
+                "valid": False,
+                "metadata": metadata,
+            }
 
         expires_at = datetime.fromisoformat(expires_at_text)
+
         if expires_at.tzinfo is None:
-            expires_at = expires_at.replace(tzinfo=timezone.utc)
+            expires_at = expires_at.replace(
+                tzinfo=timezone.utc
+            )
 
         snapshot_status = metadata.get("snapshot_status")
-        valid_statuses = {"verified", "partial_verified"}
 
+        # Only complete verified snapshots can be used as cache hits.
         is_valid = (
-            snapshot_status in valid_statuses
+            snapshot_status == "verified"
             and datetime.now(timezone.utc) < expires_at
         )
 
         logger.info(
             "Verification snapshot checked | scheme_id=%s | "
             "status=%s | valid=%s",
-            scheme_id, snapshot_status, is_valid,
+            scheme_id,
+            snapshot_status,
+            is_valid,
         )
 
         return {
@@ -149,6 +172,7 @@ def get_scheme_verification(scheme_id: str) -> dict:
             scheme_id,
         )
         raise
+
 
 def upsert_verified_scheme_facts(
     scheme_id: str,

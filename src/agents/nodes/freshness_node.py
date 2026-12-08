@@ -68,7 +68,15 @@ def is_official_source(url: str) -> bool:
 
 
 def validate_facts(facts: list, sources: list[dict]) -> list[dict]:
-    """Validate facts independently against official source content."""
+    """Validate dynamic facts independently against official source content."""
+    allowed_fields = {
+        "benefit_amount",
+        "interest_rate",
+        "loan_amount",
+        "application_start_date",
+        "application_deadline",
+    }
+
     try:
         if not isinstance(facts, list) or not facts:
             raise ValueError("No verified facts were supplied.")
@@ -97,21 +105,26 @@ def validate_facts(facts: list, sources: list[dict]) -> list[dict]:
                     raise ValueError("Fact must be a dictionary.")
 
                 field = str(fact.get("field") or "").strip()
+
+                if field not in allowed_fields:
+                    raise ValueError(
+                        f"Unsupported dynamic field: {field}"
+                    )
+
+                if field in seen_fields:
+                    raise ValueError(
+                        f"Duplicate fact field: {field}"
+                    )
+
                 url = fact.get("source_url")
                 source = by_url.get(url)
 
                 value = fact.get("value")
                 original_value = fact.get("original_value")
                 updated = fact.get("updated")
-                quote = str(fact.get("evidence_quote") or "").strip()
-
-                if not field:
-                    raise ValueError("Missing fact field.")
-
-                if field in seen_fields:
-                    raise ValueError(
-                        f"Duplicate fact field: {field}"
-                    )
+                quote = str(
+                    fact.get("evidence_quote") or ""
+                ).strip()
 
                 if not source or not is_official_source(url):
                     raise ValueError(
@@ -122,7 +135,19 @@ def validate_facts(facts: list, sources: list[dict]) -> list[dict]:
                     raise ValueError("Verified value is missing.")
 
                 if original_value is None:
-                    raise ValueError("Original Chroma value is missing.")
+                    raise ValueError(
+                        "Original Chroma value is missing."
+                    )
+
+                original_text = str(original_value).strip()
+
+                if (
+                    not original_text
+                    or original_text.casefold() == "not_available"
+                ):
+                    raise ValueError(
+                        "Original value must come from Chroma."
+                    )
 
                 if updated not in ("Yes", "No"):
                     raise ValueError(
@@ -134,7 +159,9 @@ def validate_facts(facts: list, sources: list[dict]) -> list[dict]:
                         "Evidence quote is missing or too short."
                     )
 
-                source_content = str(source.get("content") or "")
+                source_content = str(
+                    source.get("content") or ""
+                )
 
                 if normalize(quote) not in normalize(source_content):
                     raise ValueError(
@@ -142,16 +169,20 @@ def validate_facts(facts: list, sources: list[dict]) -> list[dict]:
                         "in source content."
                     )
 
-                original_text = str(original_value).strip()
                 value_text = str(value).strip()
 
-                if (
-                    original_text.casefold() == "not_available"
-                    and updated != "Yes"
-                ):
-                    raise ValueError(
-                        "New fact must have updated=Yes."
-                    )
+                # Check that the updated flag agrees with the values.
+                # values_differ = (
+                #     normalize(original_text) != normalize(value_text)
+                # )
+
+                # expected_updated = "Yes" if values_differ else "No"
+
+                # if updated != expected_updated:
+                #     raise ValueError(
+                #         "Updated flag does not match the original "
+                #         "and verified values."
+                #     )
 
                 valid.append({
                     "field": field,
@@ -207,20 +238,36 @@ def validate_coverage(
     verification: dict,
     facts: list[dict],
 ) -> bool:
-    """Check whether all declared applicable fields have verified coverage."""
+    """Validate coverage for only the applicable dynamic fields."""
+    allowed_fields = {
+        "benefit_amount",
+        "interest_rate",
+        "loan_amount",
+        "application_start_date",
+        "application_deadline",
+    }
+
     try:
         if verification.get("coverage_complete") is not True:
-            logger.warning("Verifier reported incomplete scheme coverage.")
+            logger.warning(
+                "Verifier reported incomplete scheme coverage."
+            )
             return False
 
         coverage = verification.get("coverage")
 
         if not isinstance(coverage, list) or not coverage:
-            logger.warning("Verification coverage list is missing or empty.")
+            logger.warning(
+                "Verification coverage list is missing or empty."
+            )
             return False
 
-        if not str(verification.get("coverage_summary") or "").strip():
-            logger.warning("Verification coverage summary is missing.")
+        if not str(
+            verification.get("coverage_summary") or ""
+        ).strip():
+            logger.warning(
+                "Verification coverage summary is missing."
+            )
             return False
 
         seen_fields = set()
@@ -235,13 +282,26 @@ def validate_coverage(
             status = item.get("status")
             reason = str(item.get("reason") or "").strip()
 
-            if not field or field in seen_fields:
-                logger.warning("Missing or duplicate coverage field.")
+            if field not in allowed_fields:
+                logger.warning(
+                    "Unsupported coverage field | field=%s",
+                    field,
+                )
+                return False
+
+            if field in seen_fields:
+                logger.warning(
+                    "Duplicate coverage field | field=%s",
+                    field,
+                )
                 return False
 
             seen_fields.add(field)
 
-            if status not in ("verified", "not_applicable"):
+            if status not in (
+                "verified",
+                "not_applicable",
+            ):
                 logger.warning(
                     "Unverified coverage field | field=%s | status=%s",
                     field,
@@ -259,28 +319,43 @@ def validate_coverage(
             if status == "verified":
                 verified_fields.add(field)
 
-        fact_fields = {fact["field"] for fact in facts}
+        fact_fields = {
+            fact["field"]
+            for fact in facts
+        }
 
-        if not fact_fields.issubset(verified_fields):
+        # Every verified coverage entry must have a validated fact,
+        # and every validated fact must have verified coverage.
+        if fact_fields != verified_fields:
             logger.warning(
-                "Some verified facts are missing from coverage records."
+                "Coverage and verified facts do not match | "
+                "coverage_fields=%s | fact_fields=%s",
+                sorted(verified_fields),
+                sorted(fact_fields),
             )
             return False
 
         if not verified_fields:
-            logger.warning("No dynamically changing fields were verified.")
+            logger.warning(
+                "No dynamic fields were verified."
+            )
             return False
 
         logger.info(
-            "Scheme coverage validated | fields=%d | verified=%d",
+            "Scheme coverage validated | "
+            "applicable_fields=%d | verified_fields=%d",
             len(coverage),
             len(verified_fields),
         )
+
         return True
 
     except Exception:
-        logger.exception("Scheme coverage validation failed.")
+        logger.exception(
+            "Scheme coverage validation failed."
+        )
         return False
+
 
 def validate_updates(result: dict, sources: list[dict]) -> list[dict]:
     if result.get("discrepancy_found") is not True or str(result.get("confidence", "")).lower() != "high":
