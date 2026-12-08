@@ -68,11 +68,15 @@ def is_official_source(url: str) -> bool:
 
 
 
+
 def validate_facts(facts: list, sources: list[dict]) -> list[dict]:
-    """Validate verified facts against official source content and Chroma values."""
+    """Validate facts independently against official source content."""
     try:
         if not isinstance(facts, list) or not facts:
             raise ValueError("No verified facts were supplied.")
+
+        if not isinstance(sources, list):
+            raise ValueError("Sources must be supplied as a list.")
 
         by_url = {
             source.get("url"): source
@@ -81,97 +85,123 @@ def validate_facts(facts: list, sources: list[dict]) -> list[dict]:
         }
 
         valid = []
+        rejected = []
         seen_fields = set()
 
-        for fact in facts:
-            if not isinstance(fact, dict):
-                raise ValueError("Each verified fact must be a dictionary.")
+        def normalize(text: str) -> str:
+            return " ".join(str(text).casefold().split())
 
-            field = str(fact.get("field") or "").strip()
-            url = fact.get("source_url")
-            source = by_url.get(url)
+        for index, fact in enumerate(facts):
+            field = ""
 
-            value = fact.get("value")
-            original_value = fact.get("original_value")
-            updated = fact.get("updated")
-            quote = str(fact.get("evidence_quote") or "").strip()
+            try:
+                if not isinstance(fact, dict):
+                    raise ValueError("Fact must be a dictionary.")
 
-            if not field:
-                raise ValueError("Verified fact is missing its field.")
+                field = str(fact.get("field") or "").strip()
+                url = fact.get("source_url")
+                source = by_url.get(url)
 
-            if field in seen_fields:
-                raise ValueError(
-                    f"Duplicate verified fact field: {field}"
+                value = fact.get("value")
+                original_value = fact.get("original_value")
+                updated = fact.get("updated")
+                quote = str(fact.get("evidence_quote") or "").strip()
+
+                if not field:
+                    raise ValueError("Missing fact field.")
+
+                if field in seen_fields:
+                    raise ValueError(
+                        f"Duplicate fact field: {field}"
+                    )
+
+                if not source or not is_official_source(url):
+                    raise ValueError(
+                        "No matching valid official source."
+                    )
+
+                if value is None or not str(value).strip():
+                    raise ValueError("Verified value is missing.")
+
+                if original_value is None:
+                    raise ValueError("Original Chroma value is missing.")
+
+                if updated not in ("Yes", "No"):
+                    raise ValueError(
+                        f"Invalid updated flag: {updated}"
+                    )
+
+                if not quote or len(quote) < 12:
+                    raise ValueError(
+                        "Evidence quote is missing or too short."
+                    )
+
+                source_content = str(source.get("content") or "")
+
+                if normalize(quote) not in normalize(source_content):
+                    raise ValueError(
+                        "Evidence quote does not appear verbatim "
+                        "in source content."
+                    )
+
+                original_text = str(original_value).strip()
+                value_text = str(value).strip()
+
+                if (
+                    original_text.casefold() == "not_available"
+                    and updated != "Yes"
+                ):
+                    raise ValueError(
+                        "New fact must have updated=Yes."
+                    )
+
+                valid.append({
+                    "field": field,
+                    "original_value": original_text,
+                    "value": value_text,
+                    "updated": updated,
+                    "source_title": str(
+                        source.get("title")
+                        or fact.get("source_title")
+                        or ""
+                    ),
+                    "source_url": url,
+                    "evidence_quote": quote,
+                    "effective_date": fact.get("effective_date"),
+                })
+
+                seen_fields.add(field)
+
+            except Exception as fact_error:
+                rejected.append(field or f"index_{index}")
+
+                logger.warning(
+                    "Verified fact rejected | field=%s | reason=%s",
+                    field or f"index_{index}",
+                    fact_error,
                 )
-            seen_fields.add(field)
-
-            if not source or not is_official_source(url):
-                raise ValueError(
-                    f"Fact has no valid official source: {field}"
-                )
-
-            if value is None or not str(value).strip():
-                raise ValueError(
-                    f"Verified value is missing: {field}"
-                )
-
-            if original_value is None:
-                raise ValueError(
-                    f"Original Chroma value is missing: {field}"
-                )
-
-            if updated not in ("Yes", "No"):
-                raise ValueError(
-                    f"Invalid updated flag for {field}: {updated}"
-                )
-
-            if not quote or len(quote) < 12:
-                raise ValueError(
-                    f"Evidence quote is missing or too short: {field}"
-                )
-
-            source_content = str(source.get("content") or "")
-
-            normalize = lambda text: " ".join(
-                str(text).casefold().split()
-            )
-
-            if normalize(quote) not in normalize(source_content):
-                raise ValueError(
-                    f"Evidence quote does not appear in source content: {field}"
-                )
-
-            original_text = str(original_value).strip()
-            value_text = str(value).strip()
-
-            if original_text.lower() == "not_available" and updated != "Yes":
-                raise ValueError(
-                    f"New fact must be marked updated=Yes: {field}"
-                )
-
-            valid.append({
-                "field": field,
-                "original_value": original_text,
-                "value": value_text,
-                "updated": updated,
-                "source_title": str(
-                    source.get("title") or fact.get("source_title") or ""
-                ),
-                "source_url": url,
-                "evidence_quote": quote,
-                "effective_date": fact.get("effective_date"),
-            })
 
         logger.info(
-            "Verified facts validated | facts=%d | fields=%s",
+            "Verified fact validation completed | "
+            "received=%d | valid=%d | rejected=%d | fields=%s",
+            len(facts),
             len(valid),
+            len(rejected),
             [fact["field"] for fact in valid],
         )
+
+        if rejected:
+            logger.warning(
+                "Some verified facts were rejected | fields=%s",
+                rejected,
+            )
 
         return valid
 
     except Exception:
-        logger.exception("Verified fact validation failed.")
+        logger.exception(
+            "Verified fact validation could not be completed."
+        )
         raise
 
 
@@ -480,11 +510,29 @@ async def scheme_freshness_node(state: AgentState) -> dict:
                 elif facts:
                     status = "partial_verified_facts"
 
+
                 else:
                     status = "insufficient_verified_evidence"
 
+                # Preserve the LLM's original verification claim.
+                verification["model_verification_status"] = verifier_status
+
+                # Expose only the application-validated outcome.
+                verification["verification_status"] = (
+                    "verified"
+                    if status in (
+                        "verified_discrepancy",
+                        "verified_current_facts",
+                    )
+                    else status
+                )
+
+                verification["coverage_complete"] = coverage_complete
+                verification["validated_fact_count"] = len(facts)
+
                 logger.info(
                     "Verification outcome | scheme_id=%s | status=%s | "
+
                     "coverage_complete=%s | facts=%d | updates=%d | reason=%s",
                     scheme_id,
                     status,
