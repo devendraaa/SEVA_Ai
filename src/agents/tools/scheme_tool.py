@@ -99,8 +99,7 @@ def get_verified_updates_db():
 
 
 def get_scheme_verification(scheme_id: str) -> dict:
-    """Check whether a complete scheme verification snapshot is valid."""
-
+    """Check whether a complete or partial verification snapshot is valid."""
     try:
         if not scheme_id or not isinstance(scheme_id, str):
             raise ValueError("A valid scheme_id is required.")
@@ -108,45 +107,34 @@ def get_scheme_verification(scheme_id: str) -> dict:
         db = get_verified_updates_db()
         record_id = f"{scheme_id}__verification"
 
-        result = db.get(
-            ids=[record_id],
-            include=["metadatas"],
-        )
+        result = db.get(ids=[record_id], include=["metadatas"])
 
         if not result.get("ids"):
-            logger.info(
-                "No verification snapshot found | scheme_id=%s",
-                scheme_id,
-            )
+            logger.info("No verification snapshot found | scheme_id=%s", scheme_id)
             return {"exists": False, "valid": False}
 
-        metadata = result["metadatas"][0]
+        metadata = result["metadatas"][0] or {}
+        expires_at_text = metadata.get("expires_at")
 
-        if not metadata or not metadata.get("expires_at"):
-            logger.warning(
-                "Snapshot metadata or expiry missing | scheme_id=%s",
-                scheme_id,
-            )
-            return {
-                "exists": True,
-                "valid": False,
-                "metadata": metadata or {},
-            }
+        if not expires_at_text:
+            return {"exists": True, "valid": False, "metadata": metadata}
 
-        expires_at = datetime.fromisoformat(metadata["expires_at"])
-
+        expires_at = datetime.fromisoformat(expires_at_text)
         if expires_at.tzinfo is None:
             expires_at = expires_at.replace(tzinfo=timezone.utc)
 
+        snapshot_status = metadata.get("snapshot_status")
+        valid_statuses = {"verified", "partial_verified"}
+
         is_valid = (
-            metadata.get("snapshot_status") == "verified"
+            snapshot_status in valid_statuses
             and datetime.now(timezone.utc) < expires_at
         )
 
         logger.info(
-            "Verification snapshot checked | scheme_id=%s | valid=%s",
-            scheme_id,
-            is_valid,
+            "Verification snapshot checked | scheme_id=%s | "
+            "status=%s | valid=%s",
+            scheme_id, snapshot_status, is_valid,
         )
 
         return {
@@ -155,13 +143,6 @@ def get_scheme_verification(scheme_id: str) -> dict:
             "metadata": metadata,
         }
 
-    except ValueError:
-        logger.exception(
-            "Invalid scheme verification request | scheme_id=%s",
-            scheme_id,
-        )
-        raise
-
     except Exception:
         logger.exception(
             "Failed to check scheme verification | scheme_id=%s",
@@ -169,10 +150,10 @@ def get_scheme_verification(scheme_id: str) -> dict:
         )
         raise
 
-
 def upsert_verified_scheme_facts(
     scheme_id: str,
     facts: list[dict],
+    snapshot_status: str = "verified",
 ) -> None:
     """Store verified scheme facts and their 30-day snapshot."""
 
@@ -185,8 +166,12 @@ def upsert_verified_scheme_facts(
                 "Cannot save an empty or invalid verification snapshot."
             )
 
+        if snapshot_status not in ("verified", "partial_verified"):
+            raise ValueError(f"Invalid snapshot status: {snapshot_status}")
+
         verified_at = datetime.now(timezone.utc)
-        expires_at = verified_at + timedelta(days=30)
+        expiry_days = 30 if snapshot_status == "verified" else 7
+        expires_at = verified_at + timedelta(days=expiry_days)
 
         snapshot_id = (
             f"{scheme_id}_{verified_at.strftime('%Y%m%d%H%M%S')}"
@@ -272,10 +257,10 @@ def upsert_verified_scheme_facts(
             "scheme_id": scheme_id,
             "record_type": "snapshot",
             "snapshot_id": snapshot_id,
-            "snapshot_status": "verified",
+            "snapshot_status": snapshot_status,
             "verified_at": verified_at.isoformat(),
             "expires_at": expires_at.isoformat(),
-            "verification_period_days": 30,
+            "verification_period_days": expiry_days,
             "facts_count": len(facts),
         })
 

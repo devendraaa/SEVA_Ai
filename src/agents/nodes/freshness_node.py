@@ -293,19 +293,24 @@ def validate_updates(result: dict, sources: list[dict]) -> list[dict]:
         return []
     return [u for u in updates if isinstance(u, dict) and u.get("field") and u.get("new_value") is not None]
 
-def load_cached_scheme_facts(scheme_id: str) -> list[dict]:
-    """Load verified facts for a scheme from ChromaDB."""
-
+def load_cached_scheme_facts(
+    scheme_id: str,
+    snapshot_id: str,
+) -> list[dict]:
+    """Load facts belonging to one specific verification snapshot."""
     try:
-        if not scheme_id:
-            raise ValueError("scheme_id is required.")
+        if not scheme_id or not snapshot_id:
+            raise ValueError("scheme_id and snapshot_id are required.")
 
         db = get_verified_updates_db()
 
         result = db.get(
             where={
-                "scheme_id": scheme_id,
-                "record_type": "fact",
+                "$and": [
+                    {"scheme_id": scheme_id},
+                    {"record_type": "fact"},
+                    {"snapshot_id": snapshot_id},
+                ]
             },
             include=["metadatas"],
         )
@@ -329,17 +334,18 @@ def load_cached_scheme_facts(scheme_id: str) -> list[dict]:
             })
 
         logger.info(
-            "Cached scheme facts loaded | scheme_id=%s | facts=%d",
-            scheme_id,
-            len(facts),
+            "Cached snapshot facts loaded | scheme_id=%s | "
+            "snapshot_id=%s | facts=%d",
+            scheme_id, snapshot_id, len(facts),
         )
 
         return facts
 
     except Exception:
         logger.exception(
-            "Failed to load cached scheme facts | scheme_id=%s",
-            scheme_id,
+            "Failed to load cached snapshot facts | "
+            "scheme_id=%s | snapshot_id=%s",
+            scheme_id, snapshot_id,
         )
         raise
 
@@ -356,7 +362,6 @@ async def scheme_freshness_node(state: AgentState) -> dict:
     if not rag_context.strip():
         logger.warning("Freshness skipped: no Chroma context | scheme_id=%s", scheme_id)
         return {**fallback, "freshness_status": "skipped_no_rag_context"}
-
 
     try:
         # Check whether a valid 30-day verification snapshot exists.
@@ -445,12 +450,18 @@ async def scheme_freshness_node(state: AgentState) -> dict:
                     return {**fallback, "web_search_query": search_query, "freshness_status": "no_official_sources"}
 
                 prompt = load_prompt("freshness_node_v2.txt")
-                prompt = (prompt.replace("{{SCHEME_ID}}", str(scheme_id or ""))
+                prompt = (
+                    prompt
+                    .replace("{{SCHEME_ID}}", str(scheme_id or ""))
                     .replace("{{SCHEME_NAME}}", str(scheme_name or ""))
                     .replace("{{SCHEME_STATE}}", str(scheme_state or "Not specified"))
-                    .replace("{{QUERY}}", query)
-                    # .replace("{{RAG_DATA}}", rag_context)
-                    .replace("{{WEB_DATA}}", json.dumps(official, ensure_ascii=False)))
+                    .replace("{{QUERY}}", str(query or ""))
+                    .replace("{{RAG_CONTEXT}}", rag_context)
+                    .replace(
+                        "{{WEB_DATA}}",
+                        json.dumps(official, ensure_ascii=False),
+                    )
+                )
                 response = await asyncio.to_thread(invoke_llm, prompt)
                 verification = extract_json(extract_llm_content(response))
                 if not isinstance(verification, dict):

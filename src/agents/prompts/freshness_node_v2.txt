@@ -5,6 +5,12 @@ EXACT SCHEME NAME: {{SCHEME_NAME}}
 SCHEME STATE / UT: {{SCHEME_STATE}}
 USER QUESTION: {{QUERY}}
 
+CURRENT SCHEME INFORMATION FROM CHROMA:
+{{RAG_CONTEXT}}
+
+Use this information as the original baseline when comparing current official values.
+Only compare the five specified dynamic fields.
+
 CURRENT WEB SEARCH RESULTS:
 {{WEB_DATA}}
 

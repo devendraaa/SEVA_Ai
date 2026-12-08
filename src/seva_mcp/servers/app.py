@@ -63,8 +63,8 @@ async def search_scheme_web(
         ).strip()
 
         # Keep the user's question as supplementary search context.
-        if question and question.strip():
-            search_query += f' "{question.strip()}"'
+        # if question and question.strip():
+        #     search_query += f' "{question.strip()}"'
 
         logger.info(
             "Scheme-wide web research started | scheme=%s | state=%s",
