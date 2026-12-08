@@ -3,6 +3,7 @@ import logging
 import os
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
+from unittest import result
 from langchain_chroma import Chroma
 import cohere
 from dotenv import load_dotenv
@@ -339,7 +340,7 @@ def search_schemes(query: str) -> str:
         )
 
         profiles = {
-            item["scheme_id"]: item["text"]
+            item["scheme_id"]: item
             for item in result["scheme_profiles"]
         }
 
@@ -348,12 +349,17 @@ def search_schemes(query: str) -> str:
         for item in result["retrieved_schemes"]:
             scheme_id = item["scheme_id"]
 
+            profile_data = profiles.get(scheme_id, {})
+
             schemes.append({
                 "scheme_id": scheme_id,
                 "rank": item["rank"],
                 "relevance_score": item.get("relevance_score"),
                 "rrf_score": item.get("rrf_score"),
-                "profile": profiles.get(scheme_id, ""),
+                "profile": profile_data.get("text", ""),
+                "application_urls": profile_data.get(
+                    "application_urls", []
+                ),
             })
 
         output = {

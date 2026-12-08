@@ -127,6 +127,23 @@ def check_scheme_selection(state: AgentState) -> dict:
             .replace("Scheme: ", "")
         )
 
+        application_urls = scheme.get("application_urls") or []
+
+        selected_scheme_apply_url = next(
+            (
+                url for url in application_urls
+                if isinstance(url, str)
+                and url.startswith("https://")
+            ),
+            "",
+        )
+
+        logger.info(
+            "Selected scheme application URL | scheme_id=%s | found=%s",
+            scheme["scheme_id"],
+            bool(selected_scheme_apply_url),
+        )
+
         answer = (
             f"You selected **{name}**.\n"
             "You can now ask questions about this scheme."
@@ -139,6 +156,7 @@ def check_scheme_selection(state: AgentState) -> dict:
             "scheme_selected": True,
             "selected_scheme_id": scheme["scheme_id"],
             "selected_scheme_name": name,
+            "selected_scheme_apply_url": selected_scheme_apply_url,
             "answer": answer,
             "messages": [AIMessage(content=answer)],
             "tool_result": "",

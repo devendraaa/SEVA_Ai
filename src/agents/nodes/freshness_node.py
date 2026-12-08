@@ -53,17 +53,40 @@ def extract_llm_content(response) -> str:
     return str(content).strip()
 
 
-def is_official_source(url: str) -> bool:
+def is_official_source(
+    url: str,
+    trusted_domains: list[str] | None = None,
+) -> bool:
+    """Validate government sources and the selected scheme's seed domain."""
+
     try:
         parsed = urlparse(url)
+
         if parsed.scheme != "https" or not parsed.hostname:
             return False
+
         host = parsed.hostname.lower().rstrip(".")
+
         if host.endswith(".gov.in") or host.endswith(".nic.in"):
             return True
-        domains = [d.strip().lower().lstrip(".") for d in os.getenv("SEVA_TRUSTED_GOV_DOMAINS", "").split(",") if d.strip()]
-        return any(host == d or host.endswith("." + d) for d in domains)
+
+        domains = [
+            d.strip().lower().lstrip(".")
+            for d in os.getenv(
+                "SEVA_TRUSTED_GOV_DOMAINS", ""
+            ).split(",")
+            if d.strip()
+        ]
+
+        domains.extend(trusted_domains or [])
+
+        return any(
+            host == domain or host.endswith("." + domain)
+            for domain in domains
+        )
+
     except Exception:
+        logger.exception("Official source validation failed.")
         return False
 
 
@@ -428,6 +451,16 @@ async def scheme_freshness_node(state: AgentState) -> dict:
     scheme_id = state.get("selected_scheme_id")
     scheme_name = state.get("selected_scheme_name", "")
     scheme_state = state.get("selected_scheme_state", "")
+    official_url = state.get("selected_scheme_apply_url", "")
+    trusted_domains = []
+
+    if official_url:
+        official_host = urlparse(official_url).hostname
+
+        if official_host:
+            trusted_domains.append(
+                official_host.lower().rstrip(".")
+            )
     query = state.get("query", "")
     rag_context = state.get("detail_context", "")
     fallback = {
@@ -504,15 +537,37 @@ async def scheme_freshness_node(state: AgentState) -> dict:
             metadata={"verification_method": "chroma_vs_official_web"},
         ) as span:
             async with get_mcp_client() as client:
-                result = await client.call_tool("search_scheme_web", {
-                    "question": query, "scheme_name": scheme_name,
-                    "scheme_state": scheme_state
-                })
+                result = await client.call_tool(
+                    "search_scheme_web",
+                    {
+                        "question": query,
+                        "scheme_name": scheme_name,
+                        "scheme_state": scheme_state,
+                        "official_url": official_url,
+                    },
+                )
                 web_data = extract_mcp_data(result)
                 if not isinstance(web_data, dict):
                     raise ValueError("MCP search response must be an object.")
                 all_sources = web_data.get("sources", [])
-                official = [s for s in all_sources if isinstance(s, dict) and is_official_source(s.get("url", ""))]
+                official = [
+                            source
+                            for source in all_sources
+                            if (
+                                isinstance(source, dict)
+                                and is_official_source(
+                                    source.get("url", ""),
+                                    trusted_domains,
+                                )
+                                and source.get("content")
+                            )
+                        ]
+
+                logger.info(
+                    "Selected scheme | name=%s | application_url=%s",
+                    state.get("selected_scheme_name"),
+                    state.get("selected_scheme_apply_url"),
+                )
                 search_query = str(web_data.get("query", ""))
                 logger.info(
                     "Freshness search | scheme_id=%s | query=%s | total=%d | official=%d",
