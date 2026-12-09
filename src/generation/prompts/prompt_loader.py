@@ -9,7 +9,12 @@ logger = logging.getLogger(__name__)
 PROMPT_DIR = Path(__file__).resolve().parent / "versions" / "chat"
 DEFAULT_VERSION = "v1"
 
-def build_chat_prompt(query: str, context: str, version: str = None):
+def build_chat_prompt(
+    query: str,
+    context: str,
+    preferences: dict | None = None,
+    version: str = None,
+):
     try:
         version = version or os.getenv(
             "CHAT_PROMPT_VERSION", DEFAULT_VERSION
@@ -27,13 +32,30 @@ def build_chat_prompt(query: str, context: str, version: str = None):
 
         template = prompt_path.read_text(encoding="utf-8")
 
+        preferences_text = (
+            "\n".join(
+                f"{key}: {value}"
+                for key, value in preferences.items()
+            )
+            if preferences
+            else "Not provided"
+        )
+
         prompt = (
             template
             .replace("{{QUERY}}", query)
             .replace("{{CONTEXT}}", context)
+            .replace("{{USER_PREFERENCES}}", preferences_text)
         )
 
-        if "{{QUERY}}" in prompt or "{{CONTEXT}}" in prompt:
+        if any(
+            placeholder in prompt
+            for placeholder in (
+                "{{QUERY}}",
+                "{{CONTEXT}}",
+                "{{USER_PREFERENCES}}",
+            )
+        ):
             raise ValueError("Prompt contains unresolved placeholders.")
 
         logger.info("Chat prompt loaded | version=%s", version)

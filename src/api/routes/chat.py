@@ -1,4 +1,6 @@
 import logging
+
+from requests import request
 from generation.prompts.prompt_loader import build_chat_prompt
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -15,6 +17,7 @@ from generation.llm.llm import invoke_llm
 
 from observability.tracing import trace_span
 from observability.langfuse_client import get_langfuse_client
+from database.repositories.aws.thread_preferences import get_thread_preferences
 
 
 logger = logging.getLogger(__name__)
@@ -118,6 +121,17 @@ def chat(
 
     query = request.query.strip()
 
+    preferences = None
+
+    if request.thread_id:
+        preferences = get_thread_preferences(request.thread_id)
+
+        if preferences is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Session expired or not found. Please create a new session.",
+            )
+
     try:
         logger.info("Chat request received | query=%s", query)
 
@@ -137,6 +151,7 @@ def chat(
         prompt, prompt_version = build_chat_prompt(
             query=query,
             context=context,
+            preferences=preferences,
         )
 
         with trace_span(
@@ -166,7 +181,9 @@ def chat(
                 span.update(output=result)
 
         return result
-
+    
+    except HTTPException:
+        raise
     except Exception:
         logger.exception("Chat request failed")
 

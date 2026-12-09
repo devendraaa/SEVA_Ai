@@ -37,7 +37,7 @@ def route_selection(state: AgentState) -> str:
     """Route based on the current scheme-selection state."""
 
     if state.get("selection_confirmed"):
-        return "selection_complete"
+        return "selected_scheme_retrieval"
 
     if state.get("scheme_selected"):
         return "selected_scheme_retrieval"
@@ -80,7 +80,7 @@ async def build_agent():
             "check_scheme_selection",
             route_selection,
             {
-                "selection_complete": END,
+                # "selection_complete": END,
                 "selected_scheme_retrieval": "selected_scheme_retrieval",
                 "classify_intent": "classify_intent",
             },

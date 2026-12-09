@@ -49,7 +49,7 @@ def invoke_llm(prompt: str) -> AIMessage:
 
         with trace_span(
             name=f"llm-attempt-{name}",
-            input_data={"prompt_logged": False},
+            input_data={"prompt": prompt},
             metadata={
                 "provider": name,
                 "experiment_version": os.getenv(
@@ -79,7 +79,7 @@ def invoke_llm(prompt: str) -> AIMessage:
 
                 if span:
                     span.update(
-                        output={"status": "success"},
+                        output={"status": "success", "response": response.content},
                         usage_details={
                             "prompt_tokens": usage.get("input_tokens", 0),
                             "completion_tokens": usage.get("output_tokens", 0),

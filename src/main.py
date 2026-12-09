@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from time import perf_counter
 from fastapi import FastAPI
 
-from api.routes import health, chat
+from api.routes import health, chat, session
 from core.logging import setup_logging
 from indexing import load_embedding_model, load_vectorstores
 from retrieval.bm25.retrieval import build_bm25_retriever
@@ -84,6 +84,7 @@ app = FastAPI(
 
 app.include_router(health.router, prefix="/api/v1")
 app.include_router(chat.router, prefix="/api/v1/chat")
+app.include_router(session.router, prefix="/api/v1")
 
 
 @app.get("/")
