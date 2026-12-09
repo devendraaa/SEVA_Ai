@@ -128,7 +128,6 @@ def classify_intent(state: AgentState) -> dict:
         logger.exception("Intent classification failed.")
         raise
 
-
 def understand_query(state: AgentState) -> dict:
     try:
         prompt = load_prompt("query_understanding_v1.txt")
@@ -158,7 +157,6 @@ def understand_query(state: AgentState) -> dict:
     except Exception:
         logger.exception("Query understanding failed.")
         raise
-
 
 def check_scheme_selection(state: AgentState) -> dict:
     """Check whether the user selected a scheme by its result number."""
@@ -253,6 +251,43 @@ def route_intent(state: AgentState) -> str:
         logger.exception("Intent routing failed.")
         raise
 
+def scheme_search_node(state: AgentState) -> dict:
+    """Retrieve, deduplicate and summarize the top 5 schemes."""
+
+    try:
+        query = state['query']
+
+        result = json.loads(
+            search_schemes.invoke({"query": query})
+        )
+
+        # 1. Remove duplicate scheme IDs from retrieved candidates.
+        unique_schemes = []
+        seen_ids = set()
+
+        for scheme in result["results"]:
+            scheme_id = scheme["scheme_id"]
+
+            if scheme_id not in seen_ids:
+                seen_ids.add(scheme_id)
+                unique_schemes.append(scheme)
+
+        # 2. Keep top 5 unique schemes and update ranks.
+        schemes = unique_schemes[:5]
+
+        for rank, scheme in enumerate(schemes, start=1):
+            scheme["rank"] = rank
+
+        result["results"] = schemes
+
+        retrieved_count = len(result["results"])
+
+        logger.info(
+            "Scheme deduplication | retrieved=%d | unique=%d | displayed=%d",
+            retrieved_count,
+            len(unique_schemes),
+            len(schemes),
+        )
 
         if not schemes:
             response_data = SchemeDiscoveryResponse(
@@ -312,6 +347,9 @@ def route_intent(state: AgentState) -> str:
             "messages": [AIMessage(content=answer)],
         }
 
+    except Exception:
+        logger.exception("Scheme search failed.")
+        raise
 
 def selected_scheme_retrieval_node(state: AgentState) -> dict:
     """Retrieve selected scheme details from the existing Chroma collection."""
@@ -351,14 +389,6 @@ def selected_scheme_retrieval_node(state: AgentState) -> dict:
                 }
                 for doc in documents
             ]
-
-            detail_documents = [
-            doc for doc in detail_documents
-            if not (
-                doc["metadata"].get("source_field") == "faqs"
-                and "NBCFDC" in doc["page_content"].upper()
-            )
-                ]
 
             context = "\n\n".join(
                 (
@@ -444,6 +474,14 @@ def selected_scheme_answer_node(state: AgentState) -> dict:
             )
         else:
             raw_response = invoke_llm(prompt).content
+            logger.info(
+                "Selected answer input | scheme=%s | query=%s | context_chars=%d",
+                scheme_name,
+                query,
+                len(context),
+            )
+
+            logger.debug("Selected scheme Chroma context:\n%s", context)
             response_data = SchemeAnswerResponse.model_validate_json(
                 raw_response
             )
@@ -469,7 +507,6 @@ def selected_scheme_answer_node(state: AgentState) -> dict:
             state.get("selected_scheme_id"),
         )
         raise
-
 
 def general_help_node(state: AgentState) -> dict:
     try:
