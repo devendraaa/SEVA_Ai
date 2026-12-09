@@ -20,7 +20,7 @@ from agents.nodes.nodes import (
     selected_scheme_answer_node,
     general_help_node,
 )
-from agents.nodes.freshness_node import scheme_freshness_node
+# from agents.nodes.freshness_node import scheme_freshness_node
 from observability.tracing import trace_span
 from cloud.aws.aws_db_connection import (get_checkpointer,reset_checkpointer)
 
@@ -60,10 +60,10 @@ async def build_agent():
             selected_scheme_retrieval_node,
         )
 
-        workflow.add_node(
-            "scheme_freshness",
-            scheme_freshness_node,
-        )
+        # workflow.add_node(
+        #     "scheme_freshness",
+        #     scheme_freshness_node,
+        # )
 
         workflow.add_node(
             "selected_scheme_answer",
@@ -105,13 +105,13 @@ async def build_agent():
         # Selected scheme: retrieve -> verify -> answer
         workflow.add_edge(
             "selected_scheme_retrieval",
-            "scheme_freshness",
-        )
-
-        workflow.add_edge(
-            "scheme_freshness",
             "selected_scheme_answer",
         )
+
+        # workflow.add_edge(
+        #     "scheme_freshness",
+        #     "selected_scheme_answer",
+        # )
 
         workflow.add_edge("selected_scheme_answer", END)
 
