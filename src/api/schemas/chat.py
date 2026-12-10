@@ -4,7 +4,7 @@ from websocket import Optional
 class ChatRequest(BaseModel):
     query: str = Field(
         ...,
-        min_length=3,
+        min_length=1,
         max_length=2000,
         description="User's government scheme related question",
     )

@@ -27,7 +27,6 @@ def get_preferences_table():
     )
     return dynamodb.Table(table_name)
 
-
 def save_thread_preferences(
     state: str,
     category: str,
@@ -102,4 +101,45 @@ def get_thread_preferences(thread_id: str) -> dict | None:
         raise
     except Exception:
         logger.exception("Unexpected error retrieving thread preferences.")
+        raise
+
+
+def save_thread_scheme_ids(
+    thread_id: str,
+    scheme_ids: list[str],
+) -> bool:
+    """Save retrieved scheme IDs without changing user preferences or TTL."""
+
+    try:
+        with trace_span(
+            name="save-thread-scheme-ids",
+            metadata={"operation": "dynamodb_update"},
+        ) as span:
+            get_preferences_table().update_item(
+                Key={"thread_id": thread_id},
+                UpdateExpression="SET last_scheme_ids = :ids",
+                ConditionExpression=(
+                    "attribute_exists(thread_id) AND expires_at > :now"
+                ),
+                ExpressionAttributeValues={
+                    ":ids": scheme_ids,
+                    ":now": int(time.time()),
+                },
+            )
+
+            if span:
+                span.update(
+                    output={
+                        "selected_scheme_id": scheme_ids
+                    }
+                )
+
+        logger.info("Scheme IDs saved for thread.")
+        return True
+
+    except (ClientError, BotoCoreError):
+        logger.exception("Failed to save scheme IDs.")
+        raise
+    except Exception:
+        logger.exception("Unexpected error saving scheme IDs.")
         raise

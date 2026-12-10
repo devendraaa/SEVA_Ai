@@ -60,11 +60,6 @@ async def build_agent():
             selected_scheme_retrieval_node,
         )
 
-        # workflow.add_node(
-        #     "scheme_freshness",
-        #     scheme_freshness_node,
-        # )
-
         workflow.add_node(
             "selected_scheme_answer",
             selected_scheme_answer_node,
