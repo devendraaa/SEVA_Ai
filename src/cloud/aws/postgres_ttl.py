@@ -2,12 +2,35 @@
 import logging
 
 from cloud.aws.aws_db_connection import get_db_connection, get_checkpointer
+from contextlib import asynccontextmanager
 
 logger = logging.getLogger(__name__)
 
 TTL_HOURS = 24
 CLEANUP_LOCK_ID = 8242026
 
+
+@asynccontextmanager
+async def protect_active_thread(thread_id: str):
+    """Prevent cleanup from deleting a thread during an active request."""
+
+    connection = await get_db_connection()
+
+    try:
+        await connection.execute(
+            "SELECT pg_advisory_lock(hashtextextended(%s, 0))",
+            (thread_id,),
+        )
+        yield
+
+    finally:
+        try:
+            await connection.execute(
+                "SELECT pg_advisory_unlock(hashtextextended(%s, 0))",
+                (thread_id,),
+            )
+        finally:
+            await connection.close()
 
 async def initialize_thread_ttl():
     """Create the PostgreSQL thread expiry registry."""
@@ -107,6 +130,19 @@ async def cleanup_expired_threads():
         for item in expired_threads:
             thread_id = item["thread_id"]
 
+            lock_cursor = await connection.execute(
+                """
+                SELECT pg_try_advisory_lock(hashtextextended(%s, 0)) AS acquired
+                """,
+                (thread_id,),
+            )
+
+            lock_result = await lock_cursor.fetchone()
+
+            if not lock_result["acquired"]:
+                logger.info("Skipping active thread | thread_id=%s", thread_id)
+                continue
+
             try:
                 await checkpointer.adelete_thread(thread_id)
 
@@ -117,15 +153,18 @@ async def cleanup_expired_threads():
 
                 deleted_count += 1
 
-                logger.info(
-                    "Expired thread deleted | thread_id=%s",
-                    thread_id,
-                )
+                logger.info("Expired thread deleted | thread_id=%s", thread_id)
 
             except Exception:
                 logger.exception(
                     "Failed to delete expired thread | thread_id=%s",
                     thread_id,
+                )
+
+            finally:
+                await connection.execute(
+                    "SELECT pg_advisory_unlock(hashtextextended(%s, 0))",
+                    (thread_id,),
                 )
 
         logger.info(

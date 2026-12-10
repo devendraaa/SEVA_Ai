@@ -173,3 +173,60 @@ TypeError: load_vectorstores() takes 0 positional arguments but 1 was given
 2026-12-10 12:41:53,419 | INFO | seva_ai | Starting SEVA_Ai application...
 2026-12-10 12:42:41,457 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=48.04s
 2026-12-10 12:48:47,740 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 12:48:59,494 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 12:49:48,403 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=48.91s
+2026-12-10 12:50:22,839 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 12:50:34,137 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 12:51:02,923 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=28.79s
+2026-12-10 12:52:50,098 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 12:53:05,448 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 12:53:38,271 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=32.82s
+2026-12-10 12:54:32,161 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 12:54:44,583 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 12:55:21,517 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=36.93s
+2026-12-10 12:57:36,957 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 12:57:48,669 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 12:58:18,281 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=29.62s
+2026-12-10 12:59:55,618 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 13:00:06,832 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 13:00:08,029 | ERROR | seva_ai | SEVA_Ai application startup failed
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\main.py", line 48, in lifespan
+    await initialize_thread_ttl()
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\postgres_ttl.py", line 38, in initialize_thread_ttl
+    connection = await get_db_connection()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\aws_db_connection.py", line 58, in get_db_connection
+    token = await generate_iam_token()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\aws_db_connection.py", line 28, in generate_iam_token
+    result = await asyncio.to_thread(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['aws', 'rds', 'generate-db-auth-token', '--hostname', 'database-1-instance-1.cji6oiuw6q7k.ap-southeast-2.rds.amazonaws.com', '--port', '5432', '--username', 'postgres', '--region', 'ap-southeast-2']' returned non-zero exit status 130.
+2026-12-10 13:00:08,029 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 13:00:17,250 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 13:00:47,802 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=30.55s
+2026-12-10 13:03:27,709 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 13:03:39,272 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 13:04:10,990 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=31.72s
+2026-12-10 13:06:37,145 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 13:06:49,521 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 13:07:17,955 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=28.43s
+2026-12-10 13:08:10,072 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 13:08:21,599 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 13:08:52,027 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=30.43s
+2026-12-10 13:11:50,231 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 13:12:05,152 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 13:12:35,604 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=30.45s
+2026-12-10 13:22:27,285 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 13:22:38,633 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 13:23:10,495 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=31.85s
+2026-12-10 13:25:26,512 | INFO | seva_ai | SEVA_Ai application shutdown completed
