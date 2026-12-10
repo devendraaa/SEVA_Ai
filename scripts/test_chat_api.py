@@ -20,21 +20,17 @@ def test_chat_api():
         response.raise_for_status()
         result = response.json()
 
+        print("\nTHREAD ID:")
+        print(result["thread_id"])
+
         print("\nQUESTION:")
         print(result["query"])
 
         print("\nANSWER:")
         print(result["answer"])
 
-        print("\nSOURCES:")
-        for source in result["sources"]:
-            print(
-                f"Scheme ID: {source['scheme_id']} | "
-                f"Rank: {source['rank']}"
-            )
-
-        print("\nRETRIEVAL METHOD:", result["retrieval_method"])
-        print("RETRIEVED COUNT:", result["retrieved_count"])
+        print("\nANSWER DATA:")
+        print(result.get("answer_data"))
 
     except requests.RequestException:
         logger.exception("Chat API request failed")

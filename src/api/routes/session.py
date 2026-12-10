@@ -5,6 +5,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from database.repositories.aws.thread_preferences import save_thread_preferences
+from cloud.aws.postgres_ttl import register_thread_ttl
 from observability.langfuse_client import get_langfuse_client
 
 
@@ -24,8 +25,8 @@ class SessionResponse(BaseModel):
 
 
 @router.post("/session", response_model=SessionResponse)
-def create_session(request: SessionRequest):
-    """Create an anonymous session and save user preferences."""
+async def create_session(request: SessionRequest):
+    """Create an anonymous session with 24-hour TTL."""
 
     try:
         thread_id = save_thread_preferences(
@@ -34,7 +35,12 @@ def create_session(request: SessionRequest):
             occupation=request.occupation,
         )
 
-        logger.info("Anonymous session created | thread_id=%s", thread_id)
+        await register_thread_ttl(thread_id)
+
+        logger.info(
+            "Anonymous session created | thread_id=%s",
+            thread_id,
+        )
 
         return SessionResponse(thread_id=thread_id)
 

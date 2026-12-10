@@ -1,14 +1,20 @@
 
+import asyncio
 import logging
 import os
+from contextlib import asynccontextmanager, suppress
+from time import perf_counter
 
 import cohere
 from dotenv import load_dotenv
-from contextlib import asynccontextmanager
-from time import perf_counter
 from fastapi import FastAPI
 
 from api.routes import health, chat, session
+from cloud.aws.aws_db_connection import close_db_connection
+from cloud.aws.postgres_ttl import (
+    initialize_thread_ttl,
+    cleanup_expired_threads,
+)
 from core.logging import setup_logging
 from indexing import load_embedding_model, load_vectorstores
 from retrieval.bm25.retrieval import build_bm25_retriever
@@ -18,38 +24,55 @@ load_dotenv()
 logger = setup_logging()
 
 
+async def postgres_ttl_cleanup_loop():
+    """Run expired-thread cleanup every hour."""
+
+    while True:
+        try:
+            await cleanup_expired_threads()
+        except Exception:
+            logger.exception("Scheduled PostgreSQL TTL cleanup failed")
+
+        await asyncio.sleep(3600)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     startup_time = perf_counter()
+    ttl_task = None
 
     logger.info("Starting SEVA_Ai application...")
 
     try:
-        # 1. Load embedding model
+        # 1. Initialize PostgreSQL TTL registry
+        await initialize_thread_ttl()
+
+        # 2. Load embedding model
         embeddings = load_embedding_model()
 
-        # 2. Load Chroma vector stores
+        # 3. Load Chroma vector stores
         discovery_db, detail_db = load_vectorstores(embeddings)
 
-        # 3. Build BM25 index once
+        # 4. Build BM25 index once
         bm25_retriever = build_bm25_retriever(discovery_db)
 
-        # 4. Initialize Cohere client once
+        # 5. Initialize Cohere client
         cohere_api_key = os.getenv("COHERE_API_KEY")
 
         if not cohere_api_key:
             raise ValueError("COHERE_API_KEY is missing.")
 
-        cohere_client = cohere.ClientV2(
-            api_key=cohere_api_key
-        )
+        cohere_client = cohere.ClientV2(api_key=cohere_api_key)
 
-        # 5. Register shared application resources
+        # 6. Register shared application resources
         app.state.embeddings = embeddings
         app.state.discovery_db = discovery_db
         app.state.detail_db = detail_db
         app.state.bm25_retriever = bm25_retriever
         app.state.cohere_client = cohere_client
+
+        # 7. Start background TTL cleanup
+        ttl_task = asyncio.create_task(postgres_ttl_cleanup_loop())
 
         logger.info(
             "SEVA_Ai startup completed | "
@@ -66,6 +89,18 @@ async def lifespan(app: FastAPI):
         raise
 
     finally:
+        # Stop background cleanup
+        if ttl_task:
+            ttl_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await ttl_task
+
+        # Close PostgreSQL checkpointer connection
+        try:
+            await close_db_connection()
+        except Exception:
+            logger.exception("PostgreSQL connection shutdown failed")
+
         app.state.embeddings = None
         app.state.discovery_db = None
         app.state.detail_db = None
