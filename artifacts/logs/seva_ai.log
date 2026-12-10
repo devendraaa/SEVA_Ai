@@ -268,3 +268,30 @@ Traceback (most recent call last):
     raise CalledProcessError(retcode, process.args,
 subprocess.CalledProcessError: Command '['aws', 'rds', 'generate-db-auth-token', '--hostname', 'database-1-instance-1.cji6oiuw6q7k.ap-southeast-2.rds.amazonaws.com', '--port', '5432', '--username', 'postgres', '--region', 'ap-southeast-2']' returned non-zero exit status 255.
 2026-12-10 22:08:47,219 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 22:11:39,058 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 22:11:41,282 | ERROR | seva_ai | SEVA_Ai application startup failed
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\main.py", line 43, in lifespan
+    await initialize_thread_ttl()
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\postgres_ttl.py", line 38, in initialize_thread_ttl
+    connection = await get_db_connection()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\aws_db_connection.py", line 58, in get_db_connection
+    token = await generate_iam_token()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\aws_db_connection.py", line 28, in generate_iam_token
+    result = await asyncio.to_thread(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['aws', 'rds', 'generate-db-auth-token', '--hostname', 'database-1-instance-1.cji6oiuw6q7k.ap-southeast-2.rds.amazonaws.com', '--port', '5432', '--username', 'postgres', '--region', 'ap-southeast-2']' returned non-zero exit status 255.
+2026-12-10 22:11:41,285 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 22:13:34,810 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 22:14:25,386 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=50.59s
+2026-12-10 22:21:48,400 | INFO | seva_ai | SEVA_Ai application shutdown completed
