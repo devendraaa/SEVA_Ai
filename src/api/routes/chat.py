@@ -1,5 +1,6 @@
 import logging
 from uuid import uuid4
+from cloud.aws.postgres_ttl import register_thread_ttl
 
 from fastapi import APIRouter, HTTPException
 
@@ -20,6 +21,9 @@ async def chat(request: ChatRequest):
 
     query = request.query.strip()
     thread_id = request.thread_id or str(uuid4())
+            # Register automatically generated threads for 24-hour cleanup
+    if not request.thread_id:
+        await register_thread_ttl(thread_id)
 
     try:
         if request.thread_id:

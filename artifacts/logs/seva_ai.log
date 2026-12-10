@@ -170,3 +170,6 @@ TypeError: load_vectorstores() takes 0 positional arguments but 1 was given
 2026-12-10 12:38:43,515 | INFO | seva_ai | Starting SEVA_Ai application...
 2026-12-10 12:39:10,703 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=27.19s
 2026-12-10 12:41:41,952 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 12:41:53,419 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 12:42:41,457 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=48.04s
+2026-12-10 12:48:47,740 | INFO | seva_ai | SEVA_Ai application shutdown completed
