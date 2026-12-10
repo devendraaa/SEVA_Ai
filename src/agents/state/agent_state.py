@@ -32,3 +32,8 @@ class AgentState(TypedDict, total=False):
     freshness_status: str
 
     answer_data: dict
+
+    # User session profile
+    user_state: str
+    user_category: str
+    user_occupation: str

@@ -44,27 +44,19 @@ async def chat(request: ChatRequest):
                         detail="Session expired or not found. Please create a new session.",
                     )
 
-            # Add saved user context to discovery queries.
-            agent_query = query
-
-            if preferences and not query.isdigit():
-                agent_query = (
-                    f"I am a {preferences['occupation']} from "
-                    f"{preferences['state']}, belonging to the "
-                    f"{preferences['category']} category. "
-                    f"I want information about: {query}"
+                logger.info(
+                    "Chat request received | thread_id=%s | profile_available=%s",
+                    thread_id,
+                    bool(preferences),
                 )
 
-            logger.info(
-                "Chat request received | thread_id=%s | preferences_applied=%s",
-                thread_id,
-                bool(preferences and not query.isdigit()),
-            )
-
-            result = await run_agent(
-                query=agent_query,
-                thread_id=thread_id,
-            )
+                result = await run_agent(
+                    query=query,
+                    thread_id=thread_id,
+                    user_state=preferences.get("state") if preferences else None,
+                    user_category=preferences.get("category") if preferences else None,
+                    user_occupation=preferences.get("occupation") if preferences else None,
+                )
 
         answer_data = result.get("answer_data")
 

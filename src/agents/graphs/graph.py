@@ -103,11 +103,6 @@ async def build_agent():
             "selected_scheme_answer",
         )
 
-        # workflow.add_edge(
-        #     "scheme_freshness",
-        #     "selected_scheme_answer",
-        # )
-
         workflow.add_edge("selected_scheme_answer", END)
 
         # General questions
@@ -131,7 +126,13 @@ async def build_agent():
         raise
 
 
-async def run_agent(query: str, thread_id: str) -> dict:
+async def run_agent(
+    query: str,
+    thread_id: str,
+    user_state: str | None = None,
+    user_category: str | None = None,
+    user_occupation: str | None = None,
+) -> dict:
     """Execute the SEVA LangGraph agent."""
 
     global _agent
@@ -153,6 +154,23 @@ async def run_agent(query: str, thread_id: str) -> dict:
             "baseline",
         )
 
+        agent_input = {
+            "query": validated.query,
+            "messages": [HumanMessage(content=validated.query)],
+                }
+
+        profile = {
+            "user_state": user_state,
+            "user_category": user_category,
+            "user_occupation": user_occupation,
+        }
+
+        agent_input.update({
+            key: value
+            for key, value in profile.items()
+            if value is not None
+        })
+
         with trace_span(
             name="seva-agent-request",
             input_data={"query": validated.query},
@@ -164,10 +182,7 @@ async def run_agent(query: str, thread_id: str) -> dict:
 
             try:
                 result = await _agent.ainvoke(
-                    {
-                        "query": validated.query,
-                        "messages": [HumanMessage(content=validated.query)],
-                    },
+                    agent_input,
                     config={"configurable": {"thread_id": thread_id}},
                 )
 
@@ -182,19 +197,9 @@ async def run_agent(query: str, thread_id: str) -> dict:
                 _agent = await build_agent()
 
                 result = await _agent.ainvoke(
-                    {
-                        "query": validated.query,
-                        "messages": [
-                            HumanMessage(content=validated.query)
-                        ],
-                    },
-                    config={
-                        "configurable": {
-                            "thread_id": thread_id
-                        }
-                    },
+                    agent_input,
+                    config={"configurable": {"thread_id": thread_id}},
                 )
-
 
             finally:
                 elapsed = time.perf_counter() - start_time

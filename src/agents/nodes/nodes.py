@@ -24,13 +24,11 @@ class AnswerItem(BaseModel):
     value: str = ""
     details: str = ""
 
-
 class AnswerSection(BaseModel):
     title: str
     type: Literal["list", "steps", "text"] = "list"
     items: list[AnswerItem] = Field(default_factory=list)
     content: str = ""
-
 
 class SchemeAnswer(BaseModel):
     type: Literal[
@@ -43,19 +41,16 @@ class SchemeAnswer(BaseModel):
     sections: list[AnswerSection] = Field(default_factory=list)
     summary: str = ""
 
-
 class AnswerSource(BaseModel):
     title: str = ""
     url: str
     evidence_quote: str = ""
-
 
 class AnswerVerification(BaseModel):
     status: str
     message: str = ""
     checked_at: str | None = None
     sources: list[AnswerSource] = Field(default_factory=list)
-
 
 class SchemeAnswerResponse(BaseModel):
     schema_version: str = "1.0"
@@ -73,7 +68,6 @@ class SchemeCard(BaseModel):
     eligibility: list[str] = Field(default_factory=list)
     application_url: str = ""
 
-
 class SchemeDiscoveryResponse(BaseModel):
     schema_version: str = "1.0"
     query: str
@@ -88,7 +82,6 @@ def load_prompt(filename: str) -> str:
         logger.exception("Prompt loading failed: %s", filename)
         raise
 
-
 class IntentResult(BaseModel):
     intent: Literal[
         "scheme_discovery",
@@ -99,13 +92,11 @@ class IntentResult(BaseModel):
         "general",
     ]
 
-
 class QueryEntities(BaseModel):
     age: int | None = None
     occupation: str | None = None
     location: str | None = None
     scheme_name: str | None = None
-
 
 class QueryUnderstanding(BaseModel):
     rewritten_query: str
@@ -255,12 +246,34 @@ def scheme_search_node(state: AgentState) -> dict:
     """Retrieve, deduplicate and summarize the top 5 schemes."""
 
     try:
-        query = state['query']
+        query = state["query"]
 
-        result = json.loads(
-            search_schemes.invoke({"query": query})
+        profile_parts = [
+            f"Occupation: {state['user_occupation']}"
+            if state.get("user_occupation") else None,
+            f"State: {state['user_state']}"
+            if state.get("user_state") else None,
+            f"Category: {state['user_category']}"
+            if state.get("user_category") else None,
+        ]
+
+        profile_context = ", ".join(
+            part for part in profile_parts if part
         )
 
+        retrieval_query = (
+            f"{query}. User profile: {profile_context}"
+            if profile_context else query
+        )
+
+        logger.info(
+            "Personalized scheme retrieval | profile_applied=%s",
+            bool(profile_context),
+        )
+
+        result = json.loads(
+            search_schemes.invoke({"query": retrieval_query})
+        )
         # 1. Remove duplicate scheme IDs from retrieved candidates.
         unique_schemes = []
         seen_ids = set()
