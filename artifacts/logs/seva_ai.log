@@ -232,3 +232,39 @@ subprocess.CalledProcessError: Command '['aws', 'rds', 'generate-db-auth-token',
 2026-12-10 13:25:26,512 | INFO | seva_ai | SEVA_Ai application shutdown completed
 2026-12-10 13:25:45,395 | INFO | seva_ai | Starting SEVA_Ai application...
 2026-12-10 13:26:16,046 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=30.65s
+2026-12-10 21:39:04,401 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 21:40:35,386 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=90.98s
+2026-12-10 21:40:35,494 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 21:40:51,816 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 21:41:21,894 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=30.08s
+2026-12-10 21:56:43,065 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 21:56:55,592 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 21:57:27,410 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=31.83s
+2026-12-10 21:58:39,505 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 21:58:50,371 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 21:59:22,418 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=32.04s
+2026-12-10 22:08:12,389 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-10 22:08:24,299 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-10 22:08:47,219 | ERROR | seva_ai | SEVA_Ai application startup failed
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\main.py", line 43, in lifespan
+    await initialize_thread_ttl()
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\postgres_ttl.py", line 38, in initialize_thread_ttl
+    connection = await get_db_connection()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\aws_db_connection.py", line 58, in get_db_connection
+    token = await generate_iam_token()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\aws_db_connection.py", line 28, in generate_iam_token
+    result = await asyncio.to_thread(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['aws', 'rds', 'generate-db-auth-token', '--hostname', 'database-1-instance-1.cji6oiuw6q7k.ap-southeast-2.rds.amazonaws.com', '--port', '5432', '--username', 'postgres', '--region', 'ap-southeast-2']' returned non-zero exit status 255.
+2026-12-10 22:08:47,219 | INFO | seva_ai | SEVA_Ai application shutdown completed

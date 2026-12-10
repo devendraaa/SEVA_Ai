@@ -1,15 +1,10 @@
 
 import asyncio
-import logging
-import os
 from contextlib import asynccontextmanager, suppress
 from time import perf_counter
-
-import cohere
 from dotenv import load_dotenv
 from fastapi import FastAPI
-
-from SEVA_Ai.src.agents.tools.scheme_tool import get_retrieval_resources
+from agents.tools.scheme_tool import get_retrieval_resources
 from api.routes import health, chat, session
 from cloud.aws.aws_db_connection import close_db_connection
 from cloud.aws.postgres_ttl import (
@@ -17,8 +12,6 @@ from cloud.aws.postgres_ttl import (
     cleanup_expired_threads,
 )
 from core.logging import setup_logging
-from indexing import load_embedding_model, load_vectorstores
-from retrieval.bm25.retrieval import build_bm25_retriever
 
 
 load_dotenv()

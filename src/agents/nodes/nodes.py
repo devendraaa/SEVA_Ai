@@ -119,25 +119,47 @@ def classify_intent(state: AgentState) -> dict:
         logger.exception("Intent classification failed.")
         raise
 
+
 def understand_query(state: AgentState) -> dict:
     try:
-        prompt = load_prompt("query_understanding_v1.txt")
-        prompt = prompt.replace("{intent}", state["intent"])
-        prompt = prompt.replace("{query}", state["query"])
+        prompt = load_prompt("query_understanding_v2.txt")
+
+        profile = {
+            "{user_state}": state.get("user_state") or "Not provided",
+            "{user_category}": state.get("user_category") or "Not provided",
+            "{user_occupation}": state.get("user_occupation") or "Not provided",
+            "{intent}": state["intent"],
+            "{query}": state["query"],
+        }
+
+        for key, value in profile.items():
+            prompt = prompt.replace(key, str(value))
 
         # Add selected scheme context when available.
         if state.get("scheme_selected"):
             prompt = prompt.replace(
-                "User query:",
+                "USER QUERY:",
                 (
-                    f"Selected scheme: {state['selected_scheme_name']}\n"
-                    f"Selected scheme ID: {state['selected_scheme_id']}\n"
-                    "User query:"
+                    f"SELECTED SCHEME: {state['selected_scheme_name']}\n"
+                    f"SELECTED SCHEME ID: {state['selected_scheme_id']}\n"
+                    "USER QUERY:"
                 ),
             )
 
         response = invoke_llm(prompt)
         result = QueryUnderstanding.model_validate_json(response.content)
+
+        logger.info(
+            "Query understanding completed | intent=%s | "
+            "profile_applied=%s | rewritten_query=%s",
+            state["intent"],
+            any(state.get(key) for key in (
+                "user_state",
+                "user_category",
+                "user_occupation",
+            )),
+            result.rewritten_query,
+        )
 
         return {
             "rewritten_query": result.rewritten_query,
@@ -148,6 +170,7 @@ def understand_query(state: AgentState) -> dict:
     except Exception:
         logger.exception("Query understanding failed.")
         raise
+
 
 def check_scheme_selection(state: AgentState) -> dict:
     """Check whether the user selected a scheme by its result number."""
@@ -246,29 +269,35 @@ def scheme_search_node(state: AgentState) -> dict:
     """Retrieve, deduplicate and summarize the top 5 schemes."""
 
     try:
+
         query = state["query"]
 
-        profile_parts = [
-            f"Occupation: {state['user_occupation']}"
-            if state.get("user_occupation") else None,
-            f"State: {state['user_state']}"
-            if state.get("user_state") else None,
-            f"Category: {state['user_category']}"
-            if state.get("user_category") else None,
-        ]
+        user_occupation = state.get("user_occupation")
+        user_state = state.get("user_state")
+        user_category = state.get("user_category")
 
-        profile_context = ", ".join(
-            part for part in profile_parts if part
-        )
+        profile_sentences = []
+
+        if user_occupation:
+            profile_sentences.append(f"I am a {user_occupation}")
+
+        if user_state:
+            profile_sentences.append(f"from {user_state}")
+
+        if user_category:
+            profile_sentences.append(f"and belong to the {user_category} category")
+
+        profile_context = " ".join(profile_sentences)
 
         retrieval_query = (
-            f"{query}. User profile: {profile_context}"
+            f"{profile_context}and My requirement is: {query}"
             if profile_context else query
         )
 
         logger.info(
-            "Personalized scheme retrieval | profile_applied=%s",
+            "Personalized scheme retrieval | profile_applied=%s | retrieval_query=%s",
             bool(profile_context),
+            retrieval_query,
         )
 
         result = json.loads(
