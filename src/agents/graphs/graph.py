@@ -31,6 +31,7 @@ _agent = None
 
 class UserInput(BaseModel):
     query: str = Field(min_length=1, max_length=1000)
+    user_state: str = Field(min_length=1)
 
 
 def route_selection(state: AgentState) -> str:
@@ -144,7 +145,6 @@ async def run_agent(
             _agent = await build_agent()
 
         process = psutil.Process()
-
         cpu_before = process.cpu_times()
         memory_before = process.memory_info().rss
         start_time = time.perf_counter()
@@ -156,24 +156,20 @@ async def run_agent(
 
         agent_input = {
             "query": validated.query,
-            "messages": [HumanMessage(content=validated.query)],
-                }
-
-        profile = {
             "user_state": user_state,
             "user_category": user_category,
             "user_occupation": user_occupation,
+            "messages": [HumanMessage(content=validated.query)],
         }
-
-        agent_input.update({
-            key: value
-            for key, value in profile.items()
-            if value is not None
-        })
 
         with trace_span(
             name="seva-agent-request",
-            input_data={"query": validated.query},
+            input_data={
+                "query": validated.query,
+                "user_state": user_state,
+                "user_category": user_category,
+                "user_occupation": user_occupation,
+            },
             metadata={
                 "experiment_version": experiment_version,
                 "thread_id": thread_id,
@@ -187,13 +183,10 @@ async def run_agent(
                 )
 
             except psycopg.OperationalError:
-                logger.warning(
-                    "Database connection lost. Rebuilding agent..."
-                )
+                logger.warning("Database connection lost. Rebuilding agent.")
 
                 _agent = None
                 await reset_checkpointer()
-
                 _agent = await build_agent()
 
                 result = await _agent.ainvoke(
@@ -203,35 +196,24 @@ async def run_agent(
 
             finally:
                 elapsed = time.perf_counter() - start_time
-
                 cpu_after = process.cpu_times()
                 memory_after = process.memory_info().rss
 
                 cpu_seconds = (
-                    cpu_after.user
-                    + cpu_after.system
-                    - cpu_before.user
-                    - cpu_before.system
+                    cpu_after.user + cpu_after.system
+                    - cpu_before.user - cpu_before.system
                 )
 
                 metrics = {
                     "request_latency_seconds": round(elapsed, 4),
                     "process_cpu_seconds": round(cpu_seconds, 4),
                     "process_cpu_percent": round(
-                        (cpu_seconds / elapsed) * 100,
-                        2,
+                        (cpu_seconds / elapsed) * 100, 2
                     ) if elapsed else 0,
-                    "memory_before_mb": round(
-                        memory_before / (1024 ** 2),
-                        2,
-                    ),
-                    "memory_after_mb": round(
-                        memory_after / (1024 ** 2),
-                        2,
-                    ),
+                    "memory_before_mb": round(memory_before / (1024 ** 2), 2),
+                    "memory_after_mb": round(memory_after / (1024 ** 2), 2),
                     "memory_delta_mb": round(
-                        (memory_after - memory_before) / (1024 ** 2),
-                        2,
+                        (memory_after - memory_before) / (1024 ** 2), 2
                     ),
                 }
 

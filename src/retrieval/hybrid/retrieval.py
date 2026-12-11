@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 
 def retrieve_hybrid_schemes(
     query: str,
+    user_state: str,
     discovery_db,
     bm25_retriever,
     cohere_client,
@@ -26,12 +27,13 @@ def retrieve_hybrid_schemes(
         # 1. Dense retrieval
         with trace_span(
             "dense-retrieval",
-            input_data={"query": query, "k": retrieval_k},
+            input_data={"query": query, "user_state": user_state, "k": retrieval_k},
         ) as span:
 
             dense_result = retrieve_dense_schemes(
                 query=query,
                 discovery_db=discovery_db,
+                user_state=user_state,
                 k=retrieval_k,
             )
 
@@ -48,12 +50,14 @@ def retrieve_hybrid_schemes(
         # 2. BM25 retrieval
         with trace_span(
             "bm25-retrieval",
-            input_data={"query": query},
+            input_data={"query": query, "user_state": user_state},
         ) as span:
 
             bm25_result = retrieve_bm25_schemes(
                 query=query,
                 bm25_retriever=bm25_retriever,
+                user_state=user_state,
+
             )
 
             bm25_results = bm25_result["retrieved_schemes"]

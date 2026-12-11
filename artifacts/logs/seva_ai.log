@@ -327,3 +327,5 @@ Traceback (most recent call last):
     raise CalledProcessError(retcode, process.args,
 subprocess.CalledProcessError: Command '['aws', 'rds', 'generate-db-auth-token', '--hostname', 'database-1-instance-1.cji6oiuw6q7k.ap-southeast-2.rds.amazonaws.com', '--port', '5432', '--username', 'postgres', '--region', 'ap-southeast-2']' returned non-zero exit status 255.
 2026-12-11 12:20:52,705 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-11 12:24:38,838 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-11 12:26:13,766 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=94.92s

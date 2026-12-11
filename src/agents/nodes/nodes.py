@@ -286,10 +286,20 @@ def scheme_search_node(state: AgentState) -> dict:
             retrieval_query,
         )
 
+        user_state = state["user_state"]
+
         result = json.loads(
-            search_schemes.invoke({"query": retrieval_query})
+            search_schemes.invoke({
+                "query": retrieval_query,
+                "user_state": user_state,
+            })
         )
 
+        logger.info(
+            "Scheme search started | state=%s | query=%s",
+            user_state,
+            query,
+        )
         # 1. Remove duplicate scheme IDs from retrieved candidates.
         unique_schemes = []
         seen_ids = set()

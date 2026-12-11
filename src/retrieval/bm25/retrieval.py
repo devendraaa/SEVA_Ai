@@ -2,13 +2,13 @@
 import logging
 import re
 import time
-
+import json
 from langchain_community.retrievers import BM25Retriever
 from langchain_core.documents import Document
 
 logger = logging.getLogger(__name__)
 
-BM25_K = 30
+BM25_K = 100
 
 
 def bm25_tokenize(text: str) -> list[str]:
@@ -62,18 +62,30 @@ def build_bm25_retriever(discovery_db) -> BM25Retriever:
 def retrieve_bm25_schemes(
     query: str,
     bm25_retriever: BM25Retriever,
+    user_state: str,
 ) -> dict:
-    """Retrieve schemes using BM25."""
+    """Retrieve Central and user-state schemes using BM25."""
 
     start_time = time.perf_counter()
 
     try:
         results = bm25_retriever.invoke(query)
 
+        allowed_states = {
+            "",
+            '["All"]',
+            json.dumps([user_state], ensure_ascii=False),
+        }
+
         retrieved_schemes = []
         seen_scheme_ids = set()
 
         for chunk_rank, doc in enumerate(results, start=1):
+            states = doc.metadata.get("states", "")
+
+            if states not in allowed_states:
+                continue
+
             scheme_id = doc.metadata.get("scheme_id")
 
             if scheme_id and scheme_id not in seen_scheme_ids:
@@ -89,7 +101,8 @@ def retrieve_bm25_schemes(
         latency = time.perf_counter() - start_time
 
         logger.info(
-            "BM25 retrieval completed | chunks=%d | schemes=%d | latency=%.4fs",
+            "BM25 retrieval completed | state=%s | chunks=%d | schemes=%d | latency=%.4fs",
+            user_state,
             len(results),
             len(retrieved_schemes),
             latency,

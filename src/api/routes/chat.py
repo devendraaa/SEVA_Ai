@@ -44,23 +44,22 @@ async def chat(request: ChatRequest):
                         detail="Session expired or not found. Please create a new session.",
                     )
 
-                logger.info(
-                    "Chat request received | thread_id=%s | profile_available=%s",
-                    thread_id,
-                    bool(preferences),
-                )
+            logger.info(
+                "Chat request received | thread_id=%s | profile_available=%s",
+                thread_id,
+                bool(preferences),
+            )
 
-                result = await run_agent(
-                    query=query,
-                    thread_id=thread_id,
-                    user_state=preferences.get("state") if preferences else None,
-                    user_category=preferences.get("category") if preferences else None,
-                    user_occupation=preferences.get("occupation") if preferences else None,
-                )
+            result = await run_agent(
+                query=query,
+                thread_id=thread_id,
+                user_state=preferences.get("state") if preferences else None,
+                user_category=preferences.get("category") if preferences else None,
+                user_occupation=preferences.get("occupation") if preferences else None,
+            )
 
         answer_data = result.get("answer_data")
 
-        # Keep the original user query in the API response.
         if isinstance(answer_data, dict) and "query" in answer_data:
             answer_data["query"] = query
 

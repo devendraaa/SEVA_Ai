@@ -12,16 +12,26 @@ RETRIEVAL_K = 30
 def retrieve_dense_schemes(
     query: str,
     discovery_db: Chroma,
+    user_state: str,
     k: int = RETRIEVAL_K,
 ) -> dict:
-    """Retrieve schemes using dense vector search."""
+    """Retrieve Central and user-state schemes using dense search."""
 
     start_time = time.perf_counter()
 
     try:
+        metadata_filter = {
+            "$or": [
+                {"states": {"$eq": ""}},
+                {"states": {"$eq": '["All"]'}},
+                {"states": {"$eq": f'["{user_state}"]'}},
+            ]
+        }
+
         results = discovery_db.similarity_search_with_score(
             query=query,
             k=k,
+            filter=metadata_filter,
         )
 
         ranked_schemes = []
@@ -44,7 +54,8 @@ def retrieve_dense_schemes(
         latency = time.perf_counter() - start_time
 
         logger.info(
-            "Dense retrieval completed | chunks=%d | schemes=%d | latency=%.4fs",
+            "Dense retrieval completed | state=%s | chunks=%d | schemes=%d | latency=%.4fs",
+            user_state,
             len(results),
             len(ranked_schemes),
             latency,

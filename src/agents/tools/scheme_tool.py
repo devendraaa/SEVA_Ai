@@ -322,11 +322,15 @@ def upsert_verified_scheme_facts(
 
 
 @tool
-def search_schemes(query: str) -> str:
+def search_schemes(query: str, user_state: str) -> str:
     """Search government schemes using hybrid retrieval."""
 
     try:
-        logger.info("Scheme search started | query=%s", query)
+        logger.info(
+            "Scheme search started | state=%s | query=%s",
+            user_state,
+            query,
+        )
 
         discovery_db, _, bm25_retriever, cohere_client = (
             get_retrieval_resources()
@@ -334,13 +338,14 @@ def search_schemes(query: str) -> str:
 
         result = retrieve_hybrid_schemes(
             query=query,
+            user_state=user_state,
             discovery_db=discovery_db,
             bm25_retriever=bm25_retriever,
             cohere_client=cohere_client,
         )
 
         profiles = {
-            item["scheme_id"]: item
+            item["scheme_id"]: item["text"]
             for item in result["scheme_profiles"]
         }
 
@@ -349,27 +354,24 @@ def search_schemes(query: str) -> str:
         for item in result["retrieved_schemes"]:
             scheme_id = item["scheme_id"]
 
-            profile_data = profiles.get(scheme_id, {})
-
             schemes.append({
                 "scheme_id": scheme_id,
                 "rank": item["rank"],
                 "relevance_score": item.get("relevance_score"),
                 "rrf_score": item.get("rrf_score"),
-                "profile": profile_data.get("text", ""),
-                "application_urls": profile_data.get(
-                    "application_urls", []
-                ),
+                "profile": profiles.get(scheme_id, ""),
             })
 
         output = {
             "query": query,
+            "user_state": user_state,
             "retrieval_method": result["final_method"],
             "results": schemes,
         }
 
         logger.info(
-            "Scheme search completed | results=%d | method=%s",
+            "Scheme search completed | state=%s | results=%d | method=%s",
+            user_state,
             len(schemes),
             result["final_method"],
         )

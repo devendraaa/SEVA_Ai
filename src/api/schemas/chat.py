@@ -4,19 +4,25 @@ from pydantic import BaseModel, Field
 class ChatRequest(BaseModel):
     query: str = Field(
         ...,
-        min_length=1,
-        max_length=1000,
+        min_length=3,
+        max_length=2000,
         description="User's government scheme related question",
     )
-
-    thread_id: str | None = Field(
-        default=None,
-        description="Anonymous session identifier",
+    user_state: str = Field(
+        ...,
+        min_length=2,
+        description="User's state",
     )
+
+
+class SchemeSource(BaseModel):
+    scheme_id: str
+    rank: int
 
 
 class ChatResponse(BaseModel):
-    thread_id: str
     query: str
     answer: str
-    answer_data: dict | None = None
+    sources: list[SchemeSource]
+    retrieval_method: str
+    retrieved_count: int
