@@ -1,3 +1,4 @@
+
 from pydantic import BaseModel, Field
 
 
@@ -8,10 +9,10 @@ class ChatRequest(BaseModel):
         max_length=2000,
         description="User's government scheme related question",
     )
-    user_state: str = Field(
+    thread_id: str = Field(
         ...,
-        min_length=2,
-        description="User's state",
+        min_length=1,
+        description="Anonymous session thread ID",
     )
 
 
