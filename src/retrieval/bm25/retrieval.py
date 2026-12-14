@@ -1,10 +1,11 @@
-
 import logging
 import re
 import time
-import json
+
 from langchain_community.retrievers import BM25Retriever
 from langchain_core.documents import Document
+
+from retrieval.metadata_filter import build_scheme_metadata_filter
 
 logger = logging.getLogger(__name__)
 
@@ -16,81 +17,63 @@ def bm25_tokenize(text: str) -> list[str]:
     return re.findall(r"\w+", text.lower())
 
 
-def build_bm25_retriever(discovery_db) -> BM25Retriever:
-    """Build an in-memory BM25 index from existing Chroma documents."""
+def build_bm25_retriever(discovery_db, metadata_filter: dict) -> BM25Retriever:
+    """Build BM25 from the same metadata-filtered Chroma documents as Dense."""
 
-    start_time = time.perf_counter()
+    data = discovery_db.get(
+        where=metadata_filter,
+        include=["documents", "metadatas"],
+    )
 
-    try:
-        data = discovery_db.get(
-            include=["documents", "metadatas"]
+    documents = [
+        Document(page_content=content, metadata=metadata or {})
+        for content, metadata in zip(
+            data["documents"],
+            data["metadatas"],
         )
+        if content and metadata
+    ]
 
-        documents = [
-            Document(
-                page_content=content,
-                metadata=metadata or {},
-            )
-            for content, metadata in zip(
-                data["documents"],
-                data["metadatas"],
-            )
-            if content and metadata
-        ]
+    if not documents:
+        raise ValueError("No overview documents matched the metadata filter.")
 
-        retriever = BM25Retriever.from_documents(
-            documents,
-            k=BM25_K,
-            preprocess_func=bm25_tokenize,
-        )
-
-        latency = time.perf_counter() - start_time
-
-        logger.info(
-            "BM25 index built | documents=%d | latency=%.4fs",
-            len(documents),
-            latency,
-        )
-
-        return retriever
-
-    except Exception:
-        logger.exception("BM25 index construction failed")
-        raise
+    return BM25Retriever.from_documents(
+        documents,
+        k=min(BM25_K, len(documents)),
+        preprocess_func=bm25_tokenize,
+    )
 
 
 def retrieve_bm25_schemes(
     query: str,
-    bm25_retriever: BM25Retriever,
+    discovery_db,
     user_state: str,
+    user_category: str | None = None,
 ) -> dict:
-    """Retrieve Central and user-state schemes using BM25."""
+    """Retrieve schemes from the same eligible overview set used by Dense."""
 
     start_time = time.perf_counter()
 
     try:
+        metadata_filter = build_scheme_metadata_filter(
+            user_state=user_state,
+            user_category=user_category,
+            query=query,
+        )
+        bm25_retriever = build_bm25_retriever(
+            discovery_db=discovery_db,
+            metadata_filter=metadata_filter,
+        )
         results = bm25_retriever.invoke(query)
-
-        allowed_states = {
-            "",
-            '["All"]',
-            json.dumps([user_state], ensure_ascii=False),
-        }
 
         retrieved_schemes = []
         seen_scheme_ids = set()
 
         for chunk_rank, doc in enumerate(results, start=1):
-            states = doc.metadata.get("states", "")
-
-            if states not in allowed_states:
-                continue
-
             scheme_id = doc.metadata.get("scheme_id")
 
             if scheme_id and scheme_id not in seen_scheme_ids:
                 seen_scheme_ids.add(scheme_id)
-
                 retrieved_schemes.append({
                     "scheme_id": scheme_id,
                     "rank": len(retrieved_schemes) + 1,
@@ -101,8 +84,9 @@ def retrieve_bm25_schemes(
         latency = time.perf_counter() - start_time
 
         logger.info(
-            "BM25 retrieval completed | state=%s | chunks=%d | schemes=%d | latency=%.4fs",
+            "BM25 retrieval completed | state=%s | category=%s | chunks=%d | schemes=%d | latency=%.4fs",
             user_state,
+            user_category,
             len(results),
             len(retrieved_schemes),
             latency,
