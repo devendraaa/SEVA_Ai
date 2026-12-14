@@ -24,12 +24,19 @@ def invoke_llm(prompt: str) -> AIMessage:
             "model": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
             "api_key": "GROQ_API_KEY",
             "client": ChatGroq,
+            "parameters": {
+                "temperature": 0,
+                "max_tokens": 8192,
+            },
         },
         {
             "name": "gemini",
             "model": os.getenv("GEMINI_MODEL", "gemini-3.6-flash"),
             "api_key": "GEMINI_API_KEY",
             "client": ChatGoogleGenerativeAI,
+            "parameters": {
+                "temperature": 0,
+            },
         },
     ]
 
@@ -71,10 +78,21 @@ def invoke_llm(prompt: str) -> AIMessage:
 
                 llm = provider["client"](
                     model=model_name,
-                    temperature=0,
+                    **provider["parameters"]
                 )
 
                 response = llm.invoke(prompt)
+
+                if not response.content or not response.content.strip():
+                    logger.warning(
+                        "Empty LLM response | provider=%s | model=%s | finish_reason=%s | usage=%s",
+                        name,
+                        model_name,
+                        response.response_metadata.get("finish_reason"),
+                        response.usage_metadata,
+                    )
+                    raise ValueError("LLM returned empty content")
+
                 usage = response.usage_metadata or {}
 
                 if span:
