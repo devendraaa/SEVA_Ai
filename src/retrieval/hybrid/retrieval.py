@@ -15,8 +15,8 @@ def retrieve_hybrid_schemes(
     query: str,
     user_state: str,
     discovery_db,
-    bm25_retriever,
     cohere_client,
+    user_category: str | None = None,
     retrieval_k: int = 30,
     rrf_k: int = 60,
     top_n: int = 10,
@@ -27,13 +27,14 @@ def retrieve_hybrid_schemes(
         # 1. Dense retrieval
         with trace_span(
             "dense-retrieval",
-            input_data={"query": query, "user_state": user_state, "k": retrieval_k},
+            input_data={"query": query, "user_state": user_state, "user_category": user_category, "k": retrieval_k},
         ) as span:
 
             dense_result = retrieve_dense_schemes(
                 query=query,
                 discovery_db=discovery_db,
                 user_state=user_state,
+                user_category=user_category,
                 k=retrieval_k,
             )
 
@@ -50,13 +51,14 @@ def retrieve_hybrid_schemes(
         # 2. BM25 retrieval
         with trace_span(
             "bm25-retrieval",
-            input_data={"query": query, "user_state": user_state},
+            input_data={"query": query, "user_state": user_state, "user_category": user_category},
         ) as span:
 
             bm25_result = retrieve_bm25_schemes(
                 query=query,
-                bm25_retriever=bm25_retriever,
+                discovery_db=discovery_db,
                 user_state=user_state,
+                user_category=user_category,
 
             )
 
