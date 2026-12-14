@@ -1,8 +1,8 @@
-
 import logging
 import time
 
 from langchain_chroma import Chroma
+from retrieval.metadata_filter import build_scheme_metadata_filter
 
 logger = logging.getLogger(__name__)
 
@@ -13,20 +13,19 @@ def retrieve_dense_schemes(
     query: str,
     discovery_db: Chroma,
     user_state: str,
+    user_category: str | None = None,
     k: int = RETRIEVAL_K,
 ) -> dict:
-    """Retrieve Central and user-state schemes using dense search."""
+    """Retrieve eligible overview schemes using dense search."""
 
     start_time = time.perf_counter()
 
     try:
-        metadata_filter = {
-            "$or": [
-                {"states": {"$eq": ""}},
-                {"states": {"$eq": '["All"]'}},
-                {"states": {"$eq": f'["{user_state}"]'}},
-            ]
-        }
+        metadata_filter = build_scheme_metadata_filter(
+            user_state=user_state,
+            user_category=user_category,
+            query=query,
+        )
 
         results = discovery_db.similarity_search_with_score(
             query=query,
@@ -42,7 +41,6 @@ def retrieve_dense_schemes(
 
             if scheme_id and scheme_id not in seen_scheme_ids:
                 seen_scheme_ids.add(scheme_id)
-
                 ranked_schemes.append({
                     "scheme_id": scheme_id,
                     "rank": len(ranked_schemes) + 1,
@@ -54,8 +52,9 @@ def retrieve_dense_schemes(
         latency = time.perf_counter() - start_time
 
         logger.info(
-            "Dense retrieval completed | state=%s | chunks=%d | schemes=%d | latency=%.4fs",
+            "Dense retrieval completed | state=%s | category=%s | chunks=%d | schemes=%d | latency=%.4fs",
             user_state,
+            user_category,
             len(results),
             len(ranked_schemes),
             latency,
