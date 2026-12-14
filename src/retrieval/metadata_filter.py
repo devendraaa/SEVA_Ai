@@ -7,7 +7,7 @@ SOCIAL_CATEGORY_KEYS = {
 }
 
 BENEFICIARY_KEYS = {
-    "women": (r"\bwomen\b", r"\bwoman\b", r"\bfemale\b", r"\b महिल"),
+    "women": (r"\bwomen\b", r"\bwoman\b", r"\bfemale\b", r"महिला", r"महिलाएं", r"महिलाओं"),
     "girl_child": (r"\bgirl\b", r"\bgirls\b", r"\bgirl child\b", r"\bdaughter\b"),
     "boy_child": (r"\bboy\b", r"\bboys\b", r"\bboy child\b", r"\bson\b"),
     "widow": (r"\bwidow\b", r"\bwidows\b"),
