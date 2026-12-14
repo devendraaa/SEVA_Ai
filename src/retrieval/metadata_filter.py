@@ -38,7 +38,9 @@ def build_scheme_metadata_filter(
     ]
 
     category = (user_category or "").strip().upper()
-    if category in SOCIAL_CATEGORY_KEYS:
+    if category:
+        if category not in SOCIAL_CATEGORY_KEYS:
+            raise ValueError(f"Unsupported social category: {user_category}")
         clauses.append({f"social_{category}": {"$eq": True}})
 
     query_text = (query or "").lower()
