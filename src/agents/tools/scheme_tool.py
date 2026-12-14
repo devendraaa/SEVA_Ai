@@ -10,7 +10,6 @@ from dotenv import load_dotenv
 from langchain_core.tools import tool
 import uuid
 from indexing import load_vectorstores
-from retrieval.bm25.retrieval import build_bm25_retriever
 from retrieval.hybrid.retrieval import retrieve_hybrid_schemes
 
 logger = logging.getLogger(__name__)
@@ -32,13 +31,12 @@ def get_retrieval_resources():
 
             discovery_db, detail_db = load_vectorstores()
 
-            bm25_retriever = build_bm25_retriever(discovery_db)
             cohere_client = cohere.ClientV2(api_key=api_key)
 
             _resources = (
                 discovery_db,
                 detail_db,
-                bm25_retriever,
+                None,
                 cohere_client,
             )
 
@@ -322,25 +320,34 @@ def upsert_verified_scheme_facts(
 
 
 @tool
-def search_schemes(query: str, user_state: str) -> str:
+def search_schemes(
+    query: str,
+    user_state: str,
+    user_category: str = "",
+    user_occupation: str = "",
+) -> str:
     """Search government schemes using hybrid retrieval."""
 
     try:
+        enriched_query = query
+        if user_occupation:
+            enriched_query = f"{query} Occupation: {user_occupation}."
+
         logger.info(
-            "Scheme search started | state=%s | query=%s",
+            "Scheme search started | state=%s | category=%s | occupation=%s | query=%s",
             user_state,
-            query,
+            user_category,
+            user_occupation,
+            enriched_query,
         )
 
-        discovery_db, _, bm25_retriever, cohere_client = (
-            get_retrieval_resources()
-        )
+        discovery_db, _, _, cohere_client = get_retrieval_resources()
 
         result = retrieve_hybrid_schemes(
-            query=query,
+            query=enriched_query,
             user_state=user_state,
+            user_category=user_category or None,
             discovery_db=discovery_db,
-            bm25_retriever=bm25_retriever,
             cohere_client=cohere_client,
         )
 
@@ -363,8 +370,10 @@ def search_schemes(query: str, user_state: str) -> str:
             })
 
         output = {
-            "query": query,
+            "query": enriched_query,
             "user_state": user_state,
+            "user_category": user_category,
+            "user_occupation": user_occupation,
             "retrieval_method": result["final_method"],
             "results": schemes,
         }
