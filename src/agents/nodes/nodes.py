@@ -292,6 +292,8 @@ def scheme_search_node(state: AgentState) -> dict:
             search_schemes.invoke({
                 "query": retrieval_query,
                 "user_state": user_state,
+                "user_category": state.get("user_category") or "",
+                "user_occupation": state.get("user_occupation") or "",
             })
         )
 
