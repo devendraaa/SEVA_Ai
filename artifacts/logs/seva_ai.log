@@ -329,3 +329,39 @@ subprocess.CalledProcessError: Command '['aws', 'rds', 'generate-db-auth-token',
 2026-12-11 12:20:52,705 | INFO | seva_ai | SEVA_Ai application shutdown completed
 2026-12-11 12:24:38,838 | INFO | seva_ai | Starting SEVA_Ai application...
 2026-12-11 12:26:13,766 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=94.92s
+2026-12-14 19:32:29,829 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-14 19:32:34,183 | ERROR | seva_ai | SEVA_Ai application startup failed
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\main.py", line 43, in lifespan
+    await initialize_thread_ttl()
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\postgres_ttl.py", line 38, in initialize_thread_ttl
+    connection = await get_db_connection()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\aws_db_connection.py", line 58, in get_db_connection
+    token = await generate_iam_token()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\aws_db_connection.py", line 28, in generate_iam_token
+    result = await asyncio.to_thread(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['aws', 'rds', 'generate-db-auth-token', '--hostname', 'database-1-instance-1.cji6oiuw6q7k.ap-southeast-2.rds.amazonaws.com', '--port', '5432', '--username', 'postgres', '--region', 'ap-southeast-2']' returned non-zero exit status 255.
+2026-12-14 19:32:34,185 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-14 19:36:26,661 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-14 19:37:45,671 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=79.02s
+2026-12-14 19:41:26,250 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-14 19:41:37,964 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-14 19:42:01,835 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=23.86s
+2026-12-14 20:59:06,516 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-14 20:59:20,059 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-14 20:59:51,255 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=31.20s
+2026-12-14 20:59:51,357 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-14 21:00:03,291 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-14 21:00:25,782 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=22.48s
+2026-12-14 21:03:31,371 | INFO | seva_ai | SEVA_Ai application shutdown completed

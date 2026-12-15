@@ -30,7 +30,7 @@ def retrieve_dense_schemes(
         results = discovery_db.similarity_search_with_score(
             query=query,
             k=k,
-            filter=metadata_filter,
+            # filter=metadata_filter,
         )
 
         ranked_schemes = []

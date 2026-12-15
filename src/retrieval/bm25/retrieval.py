@@ -21,7 +21,7 @@ def build_bm25_retriever(discovery_db, metadata_filter: dict) -> BM25Retriever:
     """Build BM25 from the same metadata-filtered Chroma documents as Dense."""
 
     data = discovery_db.get(
-        where=metadata_filter,
+        # where=metadata_filter,
         include=["documents", "metadatas"],
     )
 

@@ -9,7 +9,7 @@ import cohere
 from dotenv import load_dotenv
 from langchain_core.tools import tool
 import uuid
-from indexing import load_vectorstores
+from indexing.stores.chroma_store import load_vectorstores
 from retrieval.hybrid.retrieval import retrieve_hybrid_schemes
 
 logger = logging.getLogger(__name__)

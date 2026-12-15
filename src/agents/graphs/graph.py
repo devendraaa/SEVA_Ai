@@ -139,7 +139,10 @@ async def run_agent(
     global _agent
 
     try:
-        validated = UserInput(query=query)
+        validated = UserInput(
+            query=query,
+            user_state=user_state,
+        )
 
         if _agent is None:
             _agent = await build_agent()
