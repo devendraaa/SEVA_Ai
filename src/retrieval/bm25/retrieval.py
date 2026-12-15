@@ -1,11 +1,10 @@
+
 import logging
 import re
 import time
 
 from langchain_community.retrievers import BM25Retriever
 from langchain_core.documents import Document
-
-from retrieval.metadata_filter import build_scheme_metadata_filter
 
 logger = logging.getLogger(__name__)
 
@@ -17,53 +16,54 @@ def bm25_tokenize(text: str) -> list[str]:
     return re.findall(r"\w+", text.lower())
 
 
-def build_bm25_retriever(discovery_db, metadata_filter: dict) -> BM25Retriever:
-    """Build BM25 from the same metadata-filtered Chroma documents as Dense."""
+def build_bm25_retriever(discovery_db) -> BM25Retriever:
+    """Build BM25 from the complete Discovery collection."""
+
+    start_time = time.perf_counter()
 
     data = discovery_db.get(
-        # where=metadata_filter,
         include=["documents", "metadatas"],
     )
 
     documents = [
-        Document(page_content=content, metadata=metadata or {})
+        Document(
+            page_content=content,
+            metadata=metadata or {},
+        )
         for content, metadata in zip(
             data["documents"],
             data["metadatas"],
         )
-        if content and metadata
+        if content
     ]
 
     if not documents:
-        raise ValueError("No overview documents matched the metadata filter.")
+        raise ValueError("Discovery collection contains no documents.")
 
-    return BM25Retriever.from_documents(
+    retriever = BM25Retriever.from_documents(
         documents,
         k=min(BM25_K, len(documents)),
         preprocess_func=bm25_tokenize,
     )
 
+    logger.info(
+        "BM25 index built | documents=%d | latency=%.4fs",
+        len(documents),
+        time.perf_counter() - start_time,
+    )
+
+    return retriever
+
 
 def retrieve_bm25_schemes(
     query: str,
-    discovery_db,
-    user_state: str,
-    user_category: str | None = None,
+    bm25_retriever: BM25Retriever,
 ) -> dict:
-    """Retrieve schemes from the same eligible overview set used by Dense."""
+    """Retrieve schemes from the complete Discovery index."""
 
     start_time = time.perf_counter()
 
     try:
-        metadata_filter = build_scheme_metadata_filter(
-            user_state=user_state,
-            user_category=user_category,
-            query=query,
-        )
-        bm25_retriever = build_bm25_retriever(
-            discovery_db=discovery_db,
-            metadata_filter=metadata_filter,
-        )
         results = bm25_retriever.invoke(query)
 
         retrieved_schemes = []
@@ -74,6 +74,7 @@ def retrieve_bm25_schemes(
 
             if scheme_id and scheme_id not in seen_scheme_ids:
                 seen_scheme_ids.add(scheme_id)
+
                 retrieved_schemes.append({
                     "scheme_id": scheme_id,
                     "rank": len(retrieved_schemes) + 1,
@@ -84,9 +85,7 @@ def retrieve_bm25_schemes(
         latency = time.perf_counter() - start_time
 
         logger.info(
-            "BM25 retrieval completed | state=%s | category=%s | chunks=%d | schemes=%d | latency=%.4fs",
-            user_state,
-            user_category,
+            "BM25 retrieval completed | chunks=%d | schemes=%d | latency=%.4fs",
             len(results),
             len(retrieved_schemes),
             latency,
