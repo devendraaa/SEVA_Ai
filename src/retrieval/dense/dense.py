@@ -1,3 +1,4 @@
+
 import logging
 import time
 
@@ -14,9 +15,10 @@ def retrieve_dense_schemes(
     discovery_db: Chroma,
     user_state: str,
     user_category: str | None = None,
+    user_occupation: str | None = None,
     k: int = RETRIEVAL_K,
 ) -> dict:
-    """Retrieve eligible overview schemes using dense search."""
+    """Retrieve profile-filtered schemes using dense search."""
 
     start_time = time.perf_counter()
 
@@ -24,13 +26,14 @@ def retrieve_dense_schemes(
         metadata_filter = build_scheme_metadata_filter(
             user_state=user_state,
             user_category=user_category,
+            user_occupation=user_occupation,
             query=query,
         )
 
         results = discovery_db.similarity_search_with_score(
             query=query,
             k=k,
-            # filter=metadata_filter,
+            filter=metadata_filter,
         )
 
         ranked_schemes = []
@@ -41,6 +44,7 @@ def retrieve_dense_schemes(
 
             if scheme_id and scheme_id not in seen_scheme_ids:
                 seen_scheme_ids.add(scheme_id)
+
                 ranked_schemes.append({
                     "scheme_id": scheme_id,
                     "rank": len(ranked_schemes) + 1,
@@ -52,9 +56,11 @@ def retrieve_dense_schemes(
         latency = time.perf_counter() - start_time
 
         logger.info(
-            "Dense retrieval completed | state=%s | category=%s | chunks=%d | schemes=%d | latency=%.4fs",
+            "Dense retrieval completed | state=%s | category=%s | "
+            "occupation=%s | chunks=%d | schemes=%d | latency=%.4fs",
             user_state,
             user_category,
+            user_occupation,
             len(results),
             len(ranked_schemes),
             latency,

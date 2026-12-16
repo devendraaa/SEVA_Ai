@@ -17,7 +17,7 @@ def bm25_tokenize(text: str) -> list[str]:
 
 
 def build_bm25_retriever(discovery_db) -> BM25Retriever:
-    """Build BM25 from the complete Discovery collection."""
+    """Build BM25 once from the complete Discovery collection."""
 
     start_time = time.perf_counter()
 
@@ -55,16 +55,97 @@ def build_bm25_retriever(discovery_db) -> BM25Retriever:
     return retriever
 
 
+def _matches_profile(
+    metadata: dict,
+    user_state: str,
+    user_category: str | None = None,
+    user_occupation: str | None = None,
+) -> bool:
+    """Check whether a document matches the user's compact metadata."""
+
+    level = metadata.get("level")
+
+    # Geographic eligibility: Central + user's State
+    geographic_match = (
+        level == "Central"
+        or (
+            level == "State"
+            and user_state in (metadata.get("states") or [])
+        )
+    )
+
+    if not geographic_match:
+        return False
+
+    # Social category eligibility
+    if user_category:
+        categories = metadata.get("social_categories") or []
+
+        if user_category.upper() not in categories:
+            return False
+
+    # Occupation eligibility
+    if user_occupation:
+        occupations = metadata.get("occupation") or []
+
+        if user_occupation.lower() not in occupations:
+            return False
+
+    return True
+
+
 def retrieve_bm25_schemes(
     query: str,
     bm25_retriever: BM25Retriever,
+    user_state: str,
+    user_category: str | None = None,
+    user_occupation: str | None = None,
+    k: int = BM25_K,
 ) -> dict:
-    """Retrieve schemes from the complete Discovery index."""
+    """Retrieve profile-filtered schemes from the BM25 index."""
 
     start_time = time.perf_counter()
 
     try:
-        results = bm25_retriever.invoke(query)
+        if not user_state or not user_state.strip():
+            raise ValueError("user_state is required for BM25 retrieval.")
+
+        # Filter the already indexed documents for this user profile.
+        filtered_documents = [
+            doc
+            for doc in bm25_retriever.docs
+            if _matches_profile(
+                metadata=doc.metadata,
+                user_state=user_state.strip(),
+                user_category=user_category,
+                user_occupation=user_occupation,
+            )
+        ]
+
+        if not filtered_documents:
+            logger.info(
+                "BM25 retrieval found no profile matches | "
+                "state=%s | category=%s | occupation=%s",
+                user_state,
+                user_category,
+                user_occupation,
+            )
+
+            return {
+                "query": query,
+                "retrieved_chunks": 0,
+                "retrieved_schemes": [],
+                "latency": time.perf_counter() - start_time,
+            }
+
+        # Create a temporary profile-specific retriever.
+        profile_retriever = BM25Retriever.from_documents(
+            filtered_documents,
+            k=min(k, len(filtered_documents)),
+            preprocess_func=bm25_tokenize,
+        )
+
+        results = profile_retriever.invoke(query)
 
         retrieved_schemes = []
         seen_scheme_ids = set()
@@ -85,7 +166,13 @@ def retrieve_bm25_schemes(
         latency = time.perf_counter() - start_time
 
         logger.info(
-            "BM25 retrieval completed | chunks=%d | schemes=%d | latency=%.4fs",
+            "BM25 retrieval completed | state=%s | category=%s | "
+            "occupation=%s | filtered_chunks=%d | retrieved_chunks=%d | "
+            "schemes=%d | latency=%.4fs",
+            user_state,
+            user_category,
+            user_occupation,
+            len(filtered_documents),
             len(results),
             len(retrieved_schemes),
             latency,

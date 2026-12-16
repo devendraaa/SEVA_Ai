@@ -1,60 +1,115 @@
-import json
-import re
+
+import logging
+
+logger = logging.getLogger(__name__)
 
 SOCIAL_CATEGORY_KEYS = {
-    "SC", "ST", "OBC", "EWS", "MINORITY", "GENERAL", "BC",
-    "VJNT", "NT", "SBC", "MBC", "DNC", "OPEN", "PVTG",
+    "SC",
+    "ST",
+    "OBC",
+    "EWS",
+    "MINORITY",
+    "GENERAL",
+    "BC",
+    "VJNT",
+    "NT",
+    "SBC",
+    "MBC",
+    "DNC",
+    "OPEN",
+    "PVTG",
 }
 
-BENEFICIARY_KEYS = {
-    "women": (r"\bwomen\b", r"\bwoman\b", r"\bfemale\b", r"महिला", r"महिलाएं", r"महिलाओं"),
-    "girl_child": (r"\bgirl\b", r"\bgirls\b", r"\bgirl child\b", r"\bdaughter\b"),
-    "boy_child": (r"\bboy\b", r"\bboys\b", r"\bboy child\b", r"\bson\b"),
-    "widow": (r"\bwidow\b", r"\bwidows\b"),
-    "divorced": (r"\bdivorced\b", r"\bdivorcee\b"),
-}
+
+def _normalize_value(value: str | None) -> str | None:
+    """Normalize an optional metadata filter value."""
+
+    if not value:
+        return None
+
+    normalized = value.strip()
+
+    return normalized or None
 
 
 def build_scheme_metadata_filter(
     user_state: str,
     user_category: str | None = None,
     query: str = "",
+    user_occupation: str | None = None,
 ) -> dict:
-    """Build one shared filter for eligible overview chunks."""
+    """
+    Build a Chroma metadata filter for scheme discovery.
+
+    Geographic eligibility:
+        - Include every Central scheme.
+        - Include State schemes only for the user's state.
+
+    Optional profile filters:
+        - Social category
+        - Occupation
+
+    Compact metadata uses native Chroma arrays.
+    """
+
+    state = _normalize_value(user_state)
+
+    if not state:
+        raise ValueError("user_state is required for scheme retrieval.")
 
     clauses = [
-        {"child_type": {"$eq": "overview"}},
         {
             "$or": [
-                {"states": {"$eq": ""}},
-                {"states": {"$eq": '["All"]'}},
+                {"level": {"$eq": "Central"}},
                 {
-                    "states": {
-                        "$eq": json.dumps([user_state], ensure_ascii=False)
-                    }
+                    "$and": [
+                        {"level": {"$eq": "State"}},
+                        {"states": {"$contains": state}},
+                    ]
                 },
             ]
-        },
+        }
     ]
 
-    category = (user_category or "").strip().upper()
+    # Social category filter
+    category = _normalize_value(user_category)
+
     if category:
+        category = category.upper()
+
         if category not in SOCIAL_CATEGORY_KEYS:
-            raise ValueError(f"Unsupported social category: {user_category}")
-        clauses.append({f"social_{category}": {"$eq": True}})
+            raise ValueError(
+                f"Unsupported social category: {user_category}"
+            )
 
-    query_text = (query or "").lower()
-    matched_beneficiaries = [
-        key
-        for key, patterns in BENEFICIARY_KEYS.items()
-        if any(re.search(pattern, query_text) for pattern in patterns)
-    ]
-    if matched_beneficiaries:
-        clauses.append({
-            "$or": [
-                {key: {"$eq": True}}
-                for key in matched_beneficiaries
-            ]
-        })
+        clauses.append(
+            {
+                "social_categories": {
+                    "$contains": category
+                }
+            }
+        )
 
-    return {"$and": clauses}
+    # Occupation filter
+    occupation = _normalize_value(user_occupation)
+
+    if occupation:
+        clauses.append(
+            {
+                "occupation": {
+                    "$contains": occupation.lower()
+                }
+            }
+        )
+
+    metadata_filter = {"$and": clauses}
+
+    logger.debug(
+        "Discovery metadata filter built | state=%s | "
+        "category=%s | occupation=%s",
+        state,
+        category,
+        occupation,
+    )
+
+    return metadata_filter

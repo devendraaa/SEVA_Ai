@@ -11,6 +11,8 @@ from langchain_core.tools import tool
 import uuid
 from indexing.stores.chroma_store import load_vectorstores
 from retrieval.hybrid.retrieval import retrieve_hybrid_schemes
+from retrieval.bm25.retrieval import build_bm25_retriever
+
 
 logger = logging.getLogger(__name__)
 
@@ -31,23 +33,29 @@ def get_retrieval_resources():
 
             discovery_db, detail_db = load_vectorstores()
 
+            logger.info("Building BM25 index from Discovery collection...")
+            bm25_retriever = build_bm25_retriever(discovery_db)
+
             cohere_client = cohere.ClientV2(api_key=api_key)
 
             _resources = (
                 discovery_db,
                 detail_db,
-                None,
+                bm25_retriever,
                 cohere_client,
             )
 
-            logger.info("Retrieval resources initialized.")
+            logger.info(
+                "Retrieval resources initialized | "
+                "BM25 documents=%d",
+                len(bm25_retriever.docs),
+            )
 
         return _resources
 
     except Exception:
         logger.exception("Retrieval resource initialization failed.")
         raise
-
 
 def get_detail_db():
     """Return the cached detail vector store."""
@@ -341,13 +349,17 @@ def search_schemes(
             enriched_query,
         )
 
-        discovery_db, _, _, cohere_client = get_retrieval_resources()
+        discovery_db, _, bm25_retriever, cohere_client = (
+            get_retrieval_resources()
+        )
 
         result = retrieve_hybrid_schemes(
             query=enriched_query,
             user_state=user_state,
             user_category=user_category or None,
+            user_occupation=user_occupation or None,
             discovery_db=discovery_db,
+            bm25_retriever=bm25_retriever,
             cohere_client=cohere_client,
         )
 
