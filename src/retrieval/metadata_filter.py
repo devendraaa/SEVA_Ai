@@ -81,13 +81,15 @@ def build_scheme_metadata_filter(
     occupation = _normalize_value(user_occupation)
 
     if occupation:
-        clauses.append(
-            {
-                "occupation": {
-                    "$contains": occupation.lower()
-                }
-            }
-        )
+        occupation = occupation.lower().strip()
+
+        # Normalize common plural forms to indexed canonical values.
+        if occupation == "farmers":
+            occupation = "farmer"
+
+        clauses.append({
+            "occupation": {"$contains": occupation}
+        })
 
     metadata_filter = {"$and": clauses}
 
