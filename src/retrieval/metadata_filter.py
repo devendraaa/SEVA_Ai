@@ -28,7 +28,6 @@ def _normalize_value(value: str | None) -> str | None:
         return None
 
     normalized = value.strip()
-
     return normalized or None
 
 
@@ -40,16 +39,6 @@ def build_scheme_metadata_filter(
 ) -> dict:
     """
     Build a Chroma metadata filter for scheme discovery.
-
-    Geographic eligibility:
-        - Include every Central scheme.
-        - Include State schemes only for the user's state.
-
-    Optional profile filters:
-        - Social category
-        - Occupation
-
-    Compact metadata uses native Chroma arrays.
     """
 
     state = _normalize_value(user_state)
@@ -71,7 +60,6 @@ def build_scheme_metadata_filter(
         }
     ]
 
-    # Social category filter
     category = _normalize_value(user_category)
 
     if category:
@@ -90,7 +78,6 @@ def build_scheme_metadata_filter(
             }
         )
 
-    # Occupation filter
     occupation = _normalize_value(user_occupation)
 
     if occupation:
@@ -104,12 +91,15 @@ def build_scheme_metadata_filter(
 
     metadata_filter = {"$and": clauses}
 
-    logger.debug(
-        "Discovery metadata filter built | state=%s | "
-        "category=%s | occupation=%s",
+    logger.info(
+        "DISCOVERY_METADATA_FILTER | "
+        "state=%s | category=%s | occupation=%s | "
+        "query=%s | filter=%s",
         state,
         category,
         occupation,
+        query,
+        metadata_filter,
     )
 
     return metadata_filter
