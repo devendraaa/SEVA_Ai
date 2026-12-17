@@ -532,3 +532,84 @@ subprocess.CalledProcessError: Command '['aws', 'rds', 'generate-db-auth-token',
 2026-12-16 20:11:45,141 | INFO | api.routes.chat | Chat request completed | thread_id=9c61df39-0847-41af-bf79-4dbfc31e731f
 2026-12-16 20:15:48,192 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
 2026-12-16 20:15:48,192 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-16 20:16:05,314 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-16 20:16:05,314 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-16 20:16:06,927 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-16 20:16:09,815 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-16 20:16:10,983 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-16 20:16:10,989 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-16 20:17:06,181 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-16 20:17:06,197 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-16 20:17:08,098 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-16 20:17:08,098 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-16 20:17:14,839 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=6.7308s
+2026-12-16 20:17:14,904 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-16 20:17:14,947 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=69.63s
+2026-12-16 20:17:14,947 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-16 20:17:17,370 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-16 20:17:18,949 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-16 20:17:20,160 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-16 20:18:07,100 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-16 20:18:08,411 | INFO | database.repositories.aws.thread_preferences | Thread preferences saved successfully.
+2026-12-16 20:18:08,412 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-16 20:18:09,823 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-16 20:18:11,332 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-16 20:18:11,875 | INFO | cloud.aws.postgres_ttl | Thread TTL registered | thread_id=af1f71d7-fb0a-4a2d-a57a-2a63dbef4fdf | ttl_hours=24
+2026-12-16 20:18:11,876 | INFO | api.routes.session | Anonymous session created | thread_id=af1f71d7-fb0a-4a2d-a57a-2a63dbef4fdf
+2026-12-16 20:20:06,899 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-16 20:20:08,528 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-16 20:20:10,254 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-16 20:20:11,788 | INFO | api.routes.chat | Chat request received | thread_id=af1f71d7-fb0a-4a2d-a57a-2a63dbef4fdf | profile_available=True
+2026-12-16 20:20:11,791 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-16 20:20:11,792 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-16 20:20:13,076 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-16 20:20:14,692 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-16 20:20:15,832 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-16 20:20:15,839 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-16 20:20:17,299 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 147, 'output_tokens': 139, 'total_tokens': 286, 'output_token_details': {'reasoning': 119}}
+2026-12-16 20:20:17,299 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-16 20:20:18,903 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 448, 'output_tokens': 329, 'total_tokens': 777, 'output_token_details': {'reasoning': 256}}
+2026-12-16 20:20:18,903 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=Agricultural credit and loan schemes for SC farmers in Maharashtra
+2026-12-16 20:20:18,903 | INFO | agents.nodes.nodes | Scheme retrieval started | intent=scheme_discovery | profile_applied=True | original_query=Agricultural loan schemes for SC farmers in Maharashtra | rewritten_query=Agricultural credit and loan schemes for SC farmers in Maharashtra
+2026-12-16 20:20:18,903 | INFO | agents.tools.scheme_tool | Scheme search started | state=Maharashtra | category=SC | occupation=farmer | query=Agricultural credit and loan schemes for SC farmers in Maharashtra Occupation: farmer.
+2026-12-16 20:20:18,903 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Maharashtra | category=SC | occupation=farmer | query=Agricultural credit and loan schemes for SC farmers in Maharashtra Occupation: farmer. | filter={'$and': [{'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Maharashtra'}}]}]}, {'social_categories': {'$contains': 'SC'}}, {'occupation': {'$contains': 'farmer'}}]}
+2026-12-16 20:20:19,206 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Maharashtra | category=SC | occupation=farmer | chunks=30 | schemes=8 | latency=0.3022s
+2026-12-16 20:20:19,260 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Maharashtra | category=SC | occupation=farmer | filtered_chunks=70 | retrieved_chunks=70 | schemes=8 | latency=0.0479s
+2026-12-16 20:20:19,262 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=8 | bm25=8 | fused=8
+2026-12-16 20:20:19,296 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=8 | profiles=8 | latency=0.0333s
+2026-12-16 20:20:19,929 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=8 | returned=8 | api_latency=0.6314s | total_latency=0.6314s | retries=0
+2026-12-16 20:20:19,929 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=8 | bm25=8 | rrf=8 | profiles=8 | cohere=8 | final=8 | method=cohere
+2026-12-16 20:20:19,929 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Maharashtra | results=8 | method=cohere
+2026-12-16 20:20:19,929 | INFO | agents.nodes.nodes | Scheme search started | state=Maharashtra | query=Agricultural loan schemes for SC farmers in Maharashtra
+2026-12-16 20:20:19,933 | INFO | agents.nodes.nodes | Scheme deduplication | retrieved=5 | unique=8 | displayed=5
+2026-12-16 20:20:25,883 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 3580, 'output_tokens': 2423, 'total_tokens': 6003, 'output_token_details': {'reasoning': 1138}}
+2026-12-16 20:20:25,886 | INFO | agents.nodes.nodes | Structured scheme discovery generated | count=5
+2026-12-16 20:20:26,522 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 10.6841, 'process_cpu_seconds': 1.5625, 'process_cpu_percent': 14.62, 'memory_before_mb': 1145.12, 'memory_after_mb': 1153.01, 'memory_delta_mb': 7.88}
+2026-12-16 20:20:27,170 | INFO | api.routes.chat | Chat request completed | thread_id=af1f71d7-fb0a-4a2d-a57a-2a63dbef4fdf
+2026-12-16 21:17:20,836 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-16 21:17:23,323 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-16 21:17:31,384 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-16 21:17:32,595 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-16 22:17:33,164 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-16 22:17:35,579 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-16 22:17:46,088 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-16 22:17:49,298 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-16 22:25:01,442 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-16 22:25:01,442 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-16 22:25:15,139 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-16 22:25:15,139 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-16 22:25:16,463 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-16 22:25:50,001 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-16 22:25:51,152 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-16 22:25:51,157 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-16 22:26:07,358 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-16 22:26:07,358 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-16 22:26:08,515 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-16 22:26:08,515 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-16 22:26:16,409 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=7.9045s
+2026-12-16 22:26:16,492 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-16 22:26:16,535 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=61.39s
+2026-12-16 22:26:16,535 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-16 22:26:18,046 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-16 22:26:19,587 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-16 22:26:20,683 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
