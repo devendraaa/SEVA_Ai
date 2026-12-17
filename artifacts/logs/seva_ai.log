@@ -1210,3 +1210,326 @@ During task with name 'scheme_search' and id 'b30b9053-fccf-2d8d-2ed8-e90e3e69ef
 2026-12-17 13:52:18,530 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
 2026-12-17 13:56:27,241 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
 2026-12-17 13:56:27,241 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 13:56:39,066 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 13:56:39,066 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:56:40,490 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:56:42,828 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:56:43,888 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 13:56:43,911 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 13:57:01,669 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 13:57:01,670 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 13:57:02,768 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 13:57:02,768 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 13:57:10,322 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=7.5528s
+2026-12-17 13:57:10,412 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 13:57:10,446 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=31.38s
+2026-12-17 13:57:10,446 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:57:12,763 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:57:14,302 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:57:15,417 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:57:16,918 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:57:18,381 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:57:19,490 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 13:57:20,912 | INFO | cloud.aws.postgres_ttl | Expired thread deleted | thread_id=e5095f7f-2d28-4f75-88fc-b4e867322d6b
+2026-12-17 13:57:21,467 | INFO | cloud.aws.postgres_ttl | PostgreSQL TTL cleanup completed | deleted=1 | found=1
+2026-12-17 13:57:54,545 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:57:56,073 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:57:57,802 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:57:58,507 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 13:57:59,759 | INFO | api.routes.chat | Chat request received | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78 | profile_available=True
+2026-12-17 13:57:59,767 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 13:58:00,324 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 13:58:02,267 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 141, 'output_tokens': 167, 'total_tokens': 308, 'output_token_details': {'reasoning': 150}}
+2026-12-17 13:58:02,267 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 13:58:03,229 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 442, 'output_tokens': 226, 'total_tokens': 668, 'output_token_details': {'reasoning': 158}}
+2026-12-17 13:58:03,229 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=Student loan and financial assistance schemes for SC category in Maharashtra
+2026-12-17 13:58:03,238 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Maharashtra | query=Student loan and financial assistance schemes for SC category in Maharashtra
+2026-12-17 13:58:03,238 | INFO | agents.tools.scheme_tool | Scheme search started | state=Maharashtra | query=Student loan and financial assistance schemes for SC category in Maharashtra
+2026-12-17 13:58:03,238 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Maharashtra | query=Student loan and financial assistance schemes for SC category in Maharashtra | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Maharashtra'}}]}]}
+2026-12-17 13:58:03,521 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Maharashtra | category=None | occupation=None | chunks=30 | schemes=18 | latency=0.2830s
+2026-12-17 13:58:04,045 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Maharashtra | category=None | occupation=None | filtered_chunks=5484 | retrieved_chunks=100 | schemes=73 | latency=0.5268s
+2026-12-17 13:58:04,075 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=18 | bm25=73 | fused=86
+2026-12-17 13:58:04,218 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=86 | profiles=86 | latency=0.1334s
+2026-12-17 13:58:05,220 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=86 | returned=10 | api_latency=1.0092s | total_latency=1.0092s | retries=0
+2026-12-17 13:58:05,220 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=18 | bm25=73 | rrf=86 | profiles=86 | cohere=10 | final=10 | method=cohere
+2026-12-17 13:58:05,220 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Maharashtra | candidates=10 | method=cohere
+2026-12-17 13:58:05,220 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-17 13:58:05,236 | INFO | agents.nodes.nodes | Scheme classification started | query=i want loan | candidates=10
+2026-12-17 13:58:10,495 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1649, 'output_tokens': 2331, 'total_tokens': 3980, 'output_token_details': {'reasoning': 1795}}
+2026-12-17 13:58:10,495 | INFO | agents.nodes.nodes | Scheme classification completed | direct=2 | related=6 | not_relevant=2
+2026-12-17 13:58:10,606 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 8.000000 seconds
+2026-12-17 13:58:29,109 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 5092, 'output_tokens': 4692, 'total_tokens': 9784, 'output_token_details': {'reasoning': 2695}}
+2026-12-17 13:58:29,109 | INFO | agents.nodes.nodes | Scheme response generated | direct=2 | related=6 | displayed=8
+2026-12-17 13:58:29,663 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 29.3487, 'process_cpu_seconds': 2.2969, 'process_cpu_percent': 7.83, 'memory_before_mb': 1144.67, 'memory_after_mb': 1160.89, 'memory_delta_mb': 16.22}
+2026-12-17 13:58:30,307 | INFO | api.routes.chat | Chat request completed | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78
+2026-12-17 14:57:22,027 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 14:57:24,847 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 14:57:30,233 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 14:57:31,414 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 15:01:04,023 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 15:01:04,023 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 15:01:18,592 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 15:01:18,600 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:01:20,058 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:01:22,925 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:01:24,000 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 15:01:24,005 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 15:01:47,370 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 15:01:47,371 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 15:01:50,262 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 15:01:50,262 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 15:01:59,662 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=9.4083s
+2026-12-17 15:01:59,752 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 15:01:59,798 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=41.20s
+2026-12-17 15:01:59,798 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:02:01,245 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:02:02,738 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:02:03,818 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 15:02:42,227 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:02:43,731 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:02:45,368 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:02:45,983 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 15:02:47,453 | INFO | api.routes.chat | Chat request received | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78 | profile_available=True
+2026-12-17 15:02:47,458 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 15:02:47,459 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:02:48,943 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:02:50,417 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:02:51,484 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 15:02:51,508 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 15:02:53,630 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 141, 'output_tokens': 167, 'total_tokens': 308, 'output_token_details': {'reasoning': 150}}
+2026-12-17 15:02:53,630 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 15:02:54,667 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 442, 'output_tokens': 226, 'total_tokens': 668, 'output_token_details': {'reasoning': 158}}
+2026-12-17 15:02:54,667 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=Student loan and financial assistance schemes for SC category in Maharashtra
+2026-12-17 15:02:54,683 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Maharashtra | query=Student loan and financial assistance schemes for SC category in Maharashtra
+2026-12-17 15:02:54,683 | INFO | agents.tools.scheme_tool | Scheme search started | state=Maharashtra | query=Student loan and financial assistance schemes for SC category in Maharashtra
+2026-12-17 15:02:54,686 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Maharashtra | query=Student loan and financial assistance schemes for SC category in Maharashtra | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Maharashtra'}}]}]}
+2026-12-17 15:02:56,149 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Maharashtra | category=None | occupation=None | chunks=30 | schemes=18 | latency=1.4666s
+2026-12-17 15:02:56,668 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Maharashtra | category=None | occupation=None | filtered_chunks=5484 | retrieved_chunks=100 | schemes=73 | latency=0.5151s
+2026-12-17 15:02:56,698 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=18 | bm25=73 | fused=86
+2026-12-17 15:02:56,854 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=86 | profiles=86 | latency=0.1623s
+2026-12-17 15:02:57,925 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=86 | returned=10 | api_latency=1.0562s | total_latency=1.0563s | retries=0
+2026-12-17 15:02:57,926 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=18 | bm25=73 | rrf=86 | profiles=86 | cohere=10 | final=10 | method=cohere
+2026-12-17 15:02:57,927 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Maharashtra | candidates=10 | method=cohere
+2026-12-17 15:02:57,928 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-17 15:02:57,931 | INFO | agents.nodes.nodes | Scheme classification started | query=i want loan | candidates=10
+2026-12-17 15:03:01,488 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1649, 'output_tokens': 1438, 'total_tokens': 3087, 'output_token_details': {'reasoning': 925}}
+2026-12-17 15:03:01,488 | INFO | agents.nodes.nodes | Scheme classification completed | direct=3 | related=1 | not_relevant=6
+2026-12-17 15:03:06,663 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 2144, 'output_tokens': 2153, 'total_tokens': 4297, 'output_token_details': {'reasoning': 1029}}
+2026-12-17 15:03:06,671 | ERROR | agents.nodes.nodes | Scheme response generation failed.
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 947, in scheme_response_node
+    expected_ids = set(original.values())
+                   ^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+2026-12-17 15:03:06,932 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 15.4307, 'process_cpu_seconds': 2.3906, 'process_cpu_percent': 15.49, 'memory_before_mb': 1146.27, 'memory_after_mb': 1161.67, 'memory_delta_mb': 15.4}
+2026-12-17 15:03:06,953 | ERROR | agents.graphs.graph | Agent execution failed.
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\graphs\graph.py", line 182, in run_agent
+    result = await _agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4177, in ainvoke
+    async for chunk in self.astream(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3528, in astream
+    async for _ in runner.atick(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 395, in atick
+    await arun_with_retry(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 738, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 836, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 554, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 707, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 698, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 947, in scheme_response_node
+    expected_ids = set(original.values())
+                   ^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+During task with name 'scheme_response' and id 'd6ab0bf9-b5a0-cac3-5064-2e4b8b98ce76'
+2026-12-17 15:03:07,510 | ERROR | api.routes.chat | Chat request failed | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\api\routes\chat.py", line 53, in chat
+    result = await run_agent(
+             ^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\graphs\graph.py", line 182, in run_agent
+    result = await _agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4177, in ainvoke
+    async for chunk in self.astream(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3528, in astream
+    async for _ in runner.atick(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 395, in atick
+    await arun_with_retry(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 738, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 836, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 554, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 707, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 698, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 947, in scheme_response_node
+    expected_ids = set(original.values())
+                   ^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+During task with name 'scheme_response' and id 'd6ab0bf9-b5a0-cac3-5064-2e4b8b98ce76'
+2026-12-17 15:05:58,489 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 15:05:58,489 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 15:06:11,040 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 15:06:11,041 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:06:12,394 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:06:15,025 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:06:16,190 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 15:06:16,196 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 15:06:35,138 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 15:06:35,138 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 15:06:36,299 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 15:06:36,299 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 15:06:43,340 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=7.0370s
+2026-12-17 15:06:43,428 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 15:06:43,461 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=32.42s
+2026-12-17 15:06:43,461 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:06:44,761 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:06:47,742 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:06:48,886 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 15:08:14,786 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:08:17,289 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:08:20,071 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:08:20,723 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 15:08:21,983 | INFO | api.routes.chat | Chat request received | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78 | profile_available=True
+2026-12-17 15:08:21,987 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 15:08:21,987 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:08:23,366 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:08:24,970 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:08:26,046 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 15:08:26,066 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 15:08:28,208 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 141, 'output_tokens': 112, 'total_tokens': 253, 'output_token_details': {'reasoning': 95}}
+2026-12-17 15:08:28,208 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 15:08:28,992 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 442, 'output_tokens': 226, 'total_tokens': 668, 'output_token_details': {'reasoning': 158}}
+2026-12-17 15:08:28,993 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=Student loan and financial assistance schemes for SC category in Maharashtra
+2026-12-17 15:08:28,995 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Maharashtra | query=Student loan and financial assistance schemes for SC category in Maharashtra
+2026-12-17 15:08:28,997 | INFO | agents.tools.scheme_tool | Scheme search started | state=Maharashtra | query=Student loan and financial assistance schemes for SC category in Maharashtra
+2026-12-17 15:08:28,998 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Maharashtra | query=Student loan and financial assistance schemes for SC category in Maharashtra | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Maharashtra'}}]}]}
+2026-12-17 15:08:29,254 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Maharashtra | category=None | occupation=None | chunks=30 | schemes=18 | latency=0.2569s
+2026-12-17 15:08:29,820 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Maharashtra | category=None | occupation=None | filtered_chunks=5484 | retrieved_chunks=100 | schemes=73 | latency=0.5645s
+2026-12-17 15:08:29,850 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=18 | bm25=73 | fused=86
+2026-12-17 15:08:29,997 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=86 | profiles=86 | latency=0.1445s
+2026-12-17 15:08:31,185 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=86 | returned=10 | api_latency=1.1823s | total_latency=1.1823s | retries=0
+2026-12-17 15:08:31,186 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=18 | bm25=73 | rrf=86 | profiles=86 | cohere=10 | final=10 | method=cohere
+2026-12-17 15:08:31,186 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Maharashtra | candidates=10 | method=cohere
+2026-12-17 15:08:31,187 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-17 15:08:31,190 | INFO | agents.nodes.nodes | Scheme classification started | query=i want loan | candidates=10
+2026-12-17 15:08:34,324 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1649, 'output_tokens': 1383, 'total_tokens': 3032, 'output_token_details': {'reasoning': 904}}
+2026-12-17 15:08:34,325 | INFO | agents.nodes.nodes | Scheme classification completed | direct=3 | related=1 | not_relevant=6
+2026-12-17 15:08:37,750 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 2111, 'output_tokens': 1883, 'total_tokens': 3994, 'output_token_details': {'reasoning': 848}}
+2026-12-17 15:08:37,751 | INFO | agents.nodes.nodes | Scheme response generated | direct=3 | related=1 | displayed=4
+2026-12-17 15:08:38,319 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 12.2518, 'process_cpu_seconds': 2.25, 'process_cpu_percent': 18.36, 'memory_before_mb': 1144.59, 'memory_after_mb': 1161.13, 'memory_delta_mb': 16.55}
+2026-12-17 15:08:38,883 | INFO | api.routes.chat | Chat request completed | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78
+2026-12-17 15:12:10,508 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 15:12:10,508 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 15:12:23,213 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 15:12:23,213 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:12:24,504 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:12:28,736 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:12:29,810 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 15:12:29,810 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 15:12:45,765 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 15:12:45,780 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 15:12:46,901 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 15:12:46,901 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 15:12:53,767 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=6.8595s
+2026-12-17 15:12:53,845 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 15:12:53,879 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=30.67s
+2026-12-17 15:12:53,879 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:12:55,165 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:12:57,011 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:12:58,319 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 15:13:30,740 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:13:32,181 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:13:33,878 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:13:34,492 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 15:13:36,023 | INFO | api.routes.chat | Chat request received | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78 | profile_available=True
+2026-12-17 15:13:36,027 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 15:13:36,028 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:13:37,436 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:13:39,198 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:13:40,450 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 15:13:40,468 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 15:13:41,816 | INFO | agents.nodes.nodes | Selected scheme application URL | scheme_id=VqJ_cp4BXu-iUKXq6lca | found=False
+2026-12-17 15:13:41,817 | INFO | agents.nodes.nodes | Scheme selected: VqJ_cp4BXu-iUKXq6lca
+2026-12-17 15:13:41,820 | INFO | agents.nodes.nodes | Scheme detail retrieval started | scheme_id=VqJ_cp4BXu-iUKXq6lca
+2026-12-17 15:13:41,867 | INFO | retrieval.details_ret.metadata_filter | Scheme detail retrieval completed | scheme_id=VqJ_cp4BXu-iUKXq6lca | chunks=9 | latency=0.0473s
+2026-12-17 15:13:41,868 | INFO | agents.nodes.nodes | Scheme detail retrieval completed | scheme_id=VqJ_cp4BXu-iUKXq6lca | chunks=9
+2026-12-17 15:13:43,919 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1230, 'output_tokens': 526, 'total_tokens': 1756, 'output_token_details': {'reasoning': 293}}
+2026-12-17 15:13:43,920 | INFO | agents.nodes.nodes | Selected answer input | scheme=Education Loan Scheme | query=1 | context_chars=2841
+2026-12-17 15:13:43,921 | INFO | agents.nodes.nodes | Structured scheme answer generated | scheme_id=VqJ_cp4BXu-iUKXq6lca | type=overview
+2026-12-17 15:13:44,769 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 4.3133, 'process_cpu_seconds': 0.3125, 'process_cpu_percent': 7.25, 'memory_before_mb': 1144.61, 'memory_after_mb': 1146.01, 'memory_delta_mb': 1.4}
+2026-12-17 15:13:45,334 | INFO | api.routes.chat | Chat request completed | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78
+2026-12-17 15:14:37,742 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:14:39,216 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:14:41,253 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:14:44,870 | INFO | api.routes.chat | Chat request received | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78 | profile_available=True
+2026-12-17 15:14:46,648 | INFO | agents.nodes.nodes | Scheme detail retrieval started | scheme_id=VqJ_cp4BXu-iUKXq6lca
+2026-12-17 15:14:46,671 | INFO | retrieval.details_ret.metadata_filter | Scheme detail retrieval completed | scheme_id=VqJ_cp4BXu-iUKXq6lca | chunks=9 | latency=0.0211s
+2026-12-17 15:14:46,671 | INFO | agents.nodes.nodes | Scheme detail retrieval completed | scheme_id=VqJ_cp4BXu-iUKXq6lca | chunks=9
+2026-12-17 15:14:50,288 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1231, 'output_tokens': 787, 'total_tokens': 2018, 'output_token_details': {'reasoning': 197}}
+2026-12-17 15:14:50,289 | INFO | agents.nodes.nodes | Selected answer input | scheme=Education Loan Scheme | query=who can apply | context_chars=2841
+2026-12-17 15:14:50,289 | INFO | agents.nodes.nodes | Structured scheme answer generated | scheme_id=VqJ_cp4BXu-iUKXq6lca | type=eligibility
+2026-12-17 15:14:50,958 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 6.0875, 'process_cpu_seconds': 0.1562, 'process_cpu_percent': 2.57, 'memory_before_mb': 1146.12, 'memory_after_mb': 1146.72, 'memory_delta_mb': 0.6}
+2026-12-17 15:14:51,633 | INFO | api.routes.chat | Chat request completed | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78
+2026-12-17 15:15:35,983 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:15:37,446 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:15:39,173 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:15:40,137 | INFO | api.routes.chat | Chat request received | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78 | profile_available=True
+2026-12-17 15:15:41,130 | INFO | agents.nodes.nodes | Scheme detail retrieval started | scheme_id=VqJ_cp4BXu-iUKXq6lca
+2026-12-17 15:15:41,158 | INFO | retrieval.details_ret.metadata_filter | Scheme detail retrieval completed | scheme_id=VqJ_cp4BXu-iUKXq6lca | chunks=9 | latency=0.0270s
+2026-12-17 15:15:41,159 | INFO | agents.nodes.nodes | Scheme detail retrieval completed | scheme_id=VqJ_cp4BXu-iUKXq6lca | chunks=9
+2026-12-17 15:15:43,627 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1231, 'output_tokens': 948, 'total_tokens': 2179, 'output_token_details': {'reasoning': 508}}
+2026-12-17 15:15:43,627 | INFO | agents.nodes.nodes | Selected answer input | scheme=Education Loan Scheme | query=documents requireds | context_chars=2841
+2026-12-17 15:15:43,628 | INFO | agents.nodes.nodes | Structured scheme answer generated | scheme_id=VqJ_cp4BXu-iUKXq6lca | type=documents
+2026-12-17 15:15:44,322 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 4.1839, 'process_cpu_seconds': 0.1562, 'process_cpu_percent': 3.73, 'memory_before_mb': 1146.75, 'memory_after_mb': 1147.0, 'memory_delta_mb': 0.25}
+2026-12-17 15:15:44,962 | INFO | api.routes.chat | Chat request completed | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78
+2026-12-17 15:17:10,287 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:17:11,845 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:17:14,051 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:17:15,381 | INFO | api.routes.chat | Chat request received | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78 | profile_available=True
+2026-12-17 15:17:16,407 | INFO | agents.nodes.nodes | Scheme detail retrieval started | scheme_id=VqJ_cp4BXu-iUKXq6lca
+2026-12-17 15:17:16,430 | INFO | retrieval.details_ret.metadata_filter | Scheme detail retrieval completed | scheme_id=VqJ_cp4BXu-iUKXq6lca | chunks=9 | latency=0.0235s
+2026-12-17 15:17:16,431 | INFO | agents.nodes.nodes | Scheme detail retrieval completed | scheme_id=VqJ_cp4BXu-iUKXq6lca | chunks=9
+2026-12-17 15:17:18,384 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1237, 'output_tokens': 680, 'total_tokens': 1917, 'output_token_details': {'reasoning': 292}}
+2026-12-17 15:17:18,384 | INFO | agents.nodes.nodes | Selected answer input | scheme=Education Loan Scheme | query=what is the benifits of this scheme | context_chars=2841
+2026-12-17 15:17:18,384 | INFO | agents.nodes.nodes | Structured scheme answer generated | scheme_id=VqJ_cp4BXu-iUKXq6lca | type=benefits
+2026-12-17 15:17:19,300 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 3.9181, 'process_cpu_seconds': 0.1406, 'process_cpu_percent': 3.59, 'memory_before_mb': 1147.04, 'memory_after_mb': 1147.23, 'memory_delta_mb': 0.19}
+2026-12-17 15:17:19,867 | INFO | api.routes.chat | Chat request completed | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78
+2026-12-17 15:17:46,694 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 15:17:48,113 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 15:17:50,983 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 15:17:51,933 | INFO | api.routes.chat | Chat request received | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78 | profile_available=True
+2026-12-17 15:17:52,937 | INFO | agents.nodes.nodes | Scheme detail retrieval started | scheme_id=VqJ_cp4BXu-iUKXq6lca
+2026-12-17 15:17:52,964 | INFO | retrieval.details_ret.metadata_filter | Scheme detail retrieval completed | scheme_id=VqJ_cp4BXu-iUKXq6lca | chunks=9 | latency=0.0262s
+2026-12-17 15:17:52,965 | INFO | agents.nodes.nodes | Scheme detail retrieval completed | scheme_id=VqJ_cp4BXu-iUKXq6lca | chunks=9
+2026-12-17 15:17:54,950 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1231, 'output_tokens': 687, 'total_tokens': 1918, 'output_token_details': {'reasoning': 384}}
+2026-12-17 15:17:54,950 | INFO | agents.nodes.nodes | Selected answer input | scheme=Education Loan Scheme | query=total loan amount | context_chars=2841
+2026-12-17 15:17:54,951 | INFO | agents.nodes.nodes | Structured scheme answer generated | scheme_id=VqJ_cp4BXu-iUKXq6lca | type=financial_details
+2026-12-17 15:17:55,826 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 3.8924, 'process_cpu_seconds': 0.125, 'process_cpu_percent': 3.21, 'memory_before_mb': 1147.25, 'memory_after_mb': 1147.3, 'memory_delta_mb': 0.05}
+2026-12-17 15:17:56,500 | INFO | api.routes.chat | Chat request completed | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78
