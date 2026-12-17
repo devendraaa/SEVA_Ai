@@ -12,7 +12,7 @@ import uuid
 from indexing.stores.chroma_store import load_vectorstores
 from retrieval.hybrid.retrieval import retrieve_hybrid_schemes
 from retrieval.bm25.retrieval import build_bm25_retriever
-
+from observability.tracing import trace_span
 
 logger = logging.getLogger(__name__)
 
@@ -61,7 +61,6 @@ def get_detail_db():
     """Return the cached detail vector store."""
     return get_retrieval_resources()[1]
 
-
 def get_verified_updates_db():
     """Return the cached verified scheme updates collection."""
     global _verified_updates_db
@@ -103,8 +102,6 @@ def get_verified_updates_db():
             "Failed to initialize verified updates collection."
         )
         raise
-
-
 
 def get_scheme_verification(scheme_id: str) -> dict:
     """Check whether a complete 30-day verification snapshot is valid."""
@@ -179,7 +176,6 @@ def get_scheme_verification(scheme_id: str) -> dict:
             scheme_id,
         )
         raise
-
 
 def upsert_verified_scheme_facts(
     scheme_id: str,
@@ -326,6 +322,28 @@ def upsert_verified_scheme_facts(
         )
         raise
 
+def extract_scheme_overview(profile: str) -> str:
+    """Extract overview or brief description from a scheme profile."""
+    try:
+        lines = profile.splitlines()
+
+        for section in ("overview", "brief_description"):
+            for index, line in enumerate(lines):
+                if line.strip().lower() == f"section: {section}":
+                    content = []
+
+                    for next_line in lines[index + 1:]:
+                        if next_line.strip().lower().startswith("section:"):
+                            break
+                        content.append(next_line)
+
+                    return "\n".join(content).strip()
+
+        return ""
+
+    except Exception:
+        logger.exception("Scheme overview extraction failed.")
+        return ""
 
 @tool
 def search_schemes(
@@ -334,71 +352,117 @@ def search_schemes(
     user_category: str = "",
     user_occupation: str = "",
 ) -> str:
-    """Search government schemes using hybrid retrieval."""
+    """Search schemes using geographic hybrid retrieval."""
 
     try:
-        enriched_query = query
-        if user_occupation:
-            enriched_query = f"{query} Occupation: {user_occupation}."
+        if not query or not query.strip():
+            raise ValueError("Search query cannot be empty.")
+
+        if not user_state or not user_state.strip():
+            raise ValueError("User state is required.")
 
         logger.info(
-            "Scheme search started | state=%s | category=%s | occupation=%s | query=%s",
+            "Scheme search started | state=%s | query=%s",
             user_state,
-            user_category,
-            user_occupation,
-            enriched_query,
+            query,
         )
 
         discovery_db, _, bm25_retriever, cohere_client = (
             get_retrieval_resources()
         )
 
-        result = retrieve_hybrid_schemes(
-            query=enriched_query,
-            user_state=user_state,
-            user_category=user_category or None,
-            user_occupation=user_occupation or None,
-            discovery_db=discovery_db,
-            bm25_retriever=bm25_retriever,
-            cohere_client=cohere_client,
-        )
+        with trace_span(
+            name="scheme-search",
+            input_data={
+                "query": query,
+                "user_state": user_state,
+                "category_filter": None,
+                "occupation_filter": None,
+            },
+            metadata={"retrieval_method": "hybrid"},
+        ) as span:
 
-        profiles = {
-            item["scheme_id"]: item["text"]
-            for item in result["scheme_profiles"]
-        }
+            try:
+                result = retrieve_hybrid_schemes(
+                    query=query,
+                    user_state=user_state,
+                    discovery_db=discovery_db,
+                    bm25_retriever=bm25_retriever,
+                    cohere_client=cohere_client,
+                    user_category=None,
+                    user_occupation=None,
+                )
 
-        schemes = []
+                profile_map = {
+                    item["scheme_id"]: item
+                    for item in result["scheme_profiles"]
+                }
 
-        for item in result["retrieved_schemes"]:
-            scheme_id = item["scheme_id"]
+                schemes = []
 
-            schemes.append({
-                "scheme_id": scheme_id,
-                "rank": item["rank"],
-                "relevance_score": item.get("relevance_score"),
-                "rrf_score": item.get("rrf_score"),
-                "profile": profiles.get(scheme_id, ""),
-            })
+                for item in result["retrieved_schemes"]:
+                    scheme_id = item["scheme_id"]
+                    profile_data = profile_map.get(scheme_id, {})
+                    profile = profile_data.get("text", "")
 
-        output = {
-            "query": enriched_query,
-            "user_state": user_state,
-            "user_category": user_category,
-            "user_occupation": user_occupation,
-            "retrieval_method": result["final_method"],
-            "results": schemes,
-        }
+                    scheme_name = (
+                        profile.splitlines()[0]
+                        .replace("Scheme:", "")
+                        .strip()
+                        if profile else ""
+                    )
 
-        logger.info(
-            "Scheme search completed | state=%s | results=%d | method=%s",
-            user_state,
-            len(schemes),
-            result["final_method"],
-        )
+                    schemes.append({
+                        "scheme_id": scheme_id,
+                        "scheme_name": scheme_name,
+                        "overview": extract_scheme_overview(profile),
+                        "rank": item["rank"],
+                        "relevance_score": item.get("relevance_score"),
+                        "rrf_score": item.get("rrf_score"),
+                        "profile": profile,
+                        "application_urls": profile_data.get(
+                            "application_urls", []
+                        ),
+                    })
 
-        return json.dumps(output, ensure_ascii=False, indent=2)
+                output = {
+                    "query": query,
+                    "user_state": user_state,
+                    "retrieval_method": result["final_method"],
+                    "results": schemes,
+                }
+
+                if span:
+                    span.update(output={
+                        "candidate_count": len(schemes),
+                        "scheme_ids": [
+                            item["scheme_id"] for item in schemes
+                        ],
+                        "retrieval_method": result["final_method"],
+                    })
+
+                logger.info(
+                    "Scheme search completed | state=%s | "
+                    "candidates=%d | method=%s",
+                    user_state,
+                    len(schemes),
+                    result["final_method"],
+                )
+
+                return json.dumps(output, ensure_ascii=False)
+
+            except Exception as exc:
+                if span:
+                    span.update(output={
+                        "status": "failed",
+                        "error": str(exc),
+                    })
+                raise
 
     except Exception:
-        logger.exception("Scheme search tool failed.")
+        logger.exception(
+            "Scheme search tool failed | state=%s | query=%s",
+            user_state,
+            query,
+        )
         raise

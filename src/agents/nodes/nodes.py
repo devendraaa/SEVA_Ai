@@ -119,7 +119,6 @@ def classify_intent(state: AgentState) -> dict:
         logger.exception("Intent classification failed.")
         raise
 
-
 def understand_query(state: AgentState) -> dict:
     try:
         prompt = load_prompt("query_understanding_v2.txt")
@@ -170,7 +169,6 @@ def understand_query(state: AgentState) -> dict:
     except Exception:
         logger.exception("Query understanding failed.")
         raise
-
 
 def check_scheme_selection(state: AgentState) -> dict:
     """Check whether the user selected a scheme by its result number."""
@@ -313,8 +311,8 @@ def scheme_search_node(state: AgentState) -> dict:
                 seen_ids.add(scheme_id)
                 unique_schemes.append(scheme)
 
-        # 2. Keep top 5 unique schemes and update ranks.
-        schemes = unique_schemes[:5]
+        # 2. Keep top 10 unique schemes and update ranks.
+        schemes = unique_schemes[:10]
 
         for rank, scheme in enumerate(schemes, start=1):
             scheme["rank"] = rank
@@ -548,6 +546,285 @@ def selected_scheme_answer_node(state: AgentState) -> dict:
             state.get("selected_scheme_id"),
         )
         raise
+
+def _extract_scheme_information(scheme: dict) -> dict:
+    """Extract scheme name and overview from a retrieval profile."""
+
+    profile = scheme.get("profile", "") or ""
+
+    scheme_name = scheme.get("scheme_name") or ""
+    overview = scheme.get("overview") or ""
+
+    lines = profile.splitlines()
+
+    if not scheme_name and lines:
+        first_line = lines[0].strip()
+
+        if first_line.lower().startswith("scheme:"):
+            scheme_name = first_line.split(":", 1)[1].strip()
+
+    if not overview:
+        collecting_overview = False
+        overview_lines = []
+
+        for line in lines:
+            stripped = line.strip()
+
+            if stripped.lower().startswith("section:"):
+                section = stripped.split(":", 1)[1].strip().lower()
+
+                collecting_overview = section in (
+                    "overview",
+                    "brief_description",
+                    "brief description",
+                )
+                continue
+
+            if collecting_overview and stripped:
+                overview_lines.append(stripped)
+
+        overview = " ".join(overview_lines)
+
+    # Fallback when the profile does not contain a separate overview section.
+    if not overview and len(lines) > 1:
+        overview = " ".join(
+            line.strip()
+            for line in lines[1:]
+            if line.strip()
+        )
+
+    return {
+        "scheme_id": scheme.get("scheme_id"),
+        "scheme_name": scheme_name,
+        "overview": overview[:2500],
+    }
+
+def _parse_classification_response(content: str) -> dict:
+    """Parse JSON returned by the classification LLM."""
+
+    if not content or not content.strip():
+        raise ValueError("LLM returned an empty classification response.")
+
+    content = content.strip()
+
+    # Handle Markdown code fences if a provider returns them.
+    if content.startswith("```"):
+        content = content.split("\n", 1)[-1]
+        if content.endswith("```"):
+            content = content[:-3].strip()
+
+    result = json.loads(content)
+
+    if not isinstance(result, dict):
+        raise ValueError("Classification response must be a JSON object.")
+
+    required_groups = (
+        "direct_matches",
+        "related_alternatives",
+        "not_relevant",
+    )
+
+    for group in required_groups:
+        if not isinstance(result.get(group), list):
+            raise ValueError(
+                f"Invalid or missing classification group: {group}"
+            )
+
+    return {
+        group: result[group]
+        for group in required_groups
+    }
+
+def _validate_classification(
+    result: dict,
+    candidate_ids: list[str],
+) -> dict:
+    """Ensure every candidate ID appears exactly once."""
+
+    classified_ids = []
+
+    for group, items in result.items():
+        for item in items:
+            if not isinstance(item, dict):
+                raise ValueError(
+                    f"Invalid item in classification group: {group}"
+                )
+
+            scheme_id = item.get("scheme_id")
+            reason = item.get("reason")
+
+            if not isinstance(scheme_id, str) or not scheme_id.strip():
+                raise ValueError(
+                    f"Missing or invalid scheme_id in group: {group}"
+                )
+
+            if not isinstance(reason, str) or not reason.strip():
+                raise ValueError(
+                    f"Missing classification reason for scheme: {scheme_id}"
+                )
+
+            classified_ids.append(scheme_id)
+
+    if len(classified_ids) != len(set(classified_ids)):
+        raise ValueError("Duplicate scheme IDs found in classification.")
+
+    candidate_set = set(candidate_ids)
+    classified_set = set(classified_ids)
+
+    missing_ids = candidate_set - classified_set
+    unexpected_ids = classified_set - candidate_set
+
+    if missing_ids or unexpected_ids:
+        raise ValueError(
+            "Classification validation failed | "
+            f"missing_ids={sorted(missing_ids)} | "
+            f"unexpected_ids={sorted(unexpected_ids)}"
+        )
+
+    return result
+
+def scheme_classification_node(state: AgentState) -> dict:
+    """
+    Classify retrieved schemes into direct, related and irrelevant groups.
+    """
+
+    query = state.get("query", "")
+    candidates = state.get("scheme_candidates", [])
+
+    try:
+        if not query.strip():
+            raise ValueError("Original user query is missing.")
+
+        if not isinstance(candidates, list):
+            raise ValueError("scheme_candidates must be a list.")
+
+        if not candidates:
+            logger.warning(
+                "Scheme classification skipped | no candidates found."
+            )
+
+            empty_result = {
+                "direct_matches": [],
+                "related_alternatives": [],
+                "not_relevant": [],
+            }
+
+            return {
+                "classification_result": empty_result,
+                **empty_result,
+                "classification_status": "success",
+                "classification_error": "",
+            }
+
+        # Classification is performed on the top 10 retrieved candidates.
+        candidates = candidates[:10]
+
+        classification_inputs = [
+            _extract_scheme_information(scheme)
+            for scheme in candidates
+        ]
+
+        candidate_ids = [
+            item["scheme_id"]
+            for item in classification_inputs
+        ]
+
+        if any(not scheme_id for scheme_id in candidate_ids):
+            raise ValueError("A retrieved candidate has no scheme_id.")
+
+        if len(candidate_ids) != len(set(candidate_ids)):
+            raise ValueError(
+                "Duplicate scheme IDs found in retrieval candidates."
+            )
+
+        logger.info(
+            "Scheme classification started | query=%s | candidates=%d",
+            query,
+            len(classification_inputs),
+        )
+
+        prompt = load_prompt("classification_v1.txt")
+
+        prompt = prompt.replace("{query}", query)
+        prompt = prompt.replace(
+            "{candidates}",
+            json.dumps(
+                classification_inputs,
+                ensure_ascii=False,
+                indent=2,
+            ),
+        )
+
+        with trace_span(
+            name="scheme-classification",
+            input_data={
+                "user_query": query,
+                "candidates": classification_inputs,
+            },
+            metadata={
+                "classification_method": "llm",
+                "candidate_count": len(classification_inputs),
+                "experiment_version": "scheme-classification-v1",
+            },
+        ) as span:
+
+            response = invoke_llm(prompt)
+
+            classification_result = _parse_classification_response(
+                response.content
+            )
+
+            classification_result = _validate_classification(
+                classification_result,
+                candidate_ids,
+            )
+
+            if span:
+                span.update(
+                    output={
+                        "direct_matches": len(
+                            classification_result["direct_matches"]
+                        ),
+                        "related_alternatives": len(
+                            classification_result["related_alternatives"]
+                        ),
+                        "not_relevant": len(
+                            classification_result["not_relevant"]
+                        ),
+                        "validation": "passed",
+                    }
+                )
+
+        logger.info(
+            "Scheme classification completed | direct=%d | related=%d | "
+            "not_relevant=%d",
+            len(classification_result["direct_matches"]),
+            len(classification_result["related_alternatives"]),
+            len(classification_result["not_relevant"]),
+        )
+
+        return {
+            "classification_result": classification_result,
+            "direct_matches": classification_result["direct_matches"],
+            "related_alternatives": classification_result[
+                "related_alternatives"
+            ],
+            "not_relevant": classification_result["not_relevant"],
+            "classification_status": "success",
+            "classification_error": "",
+        }
+
+    except Exception as exc:
+        logger.exception("Scheme classification failed.")
+
+        return {
+            "classification_result": {},
+            "direct_matches": [],
+            "related_alternatives": [],
+            "not_relevant": [],
+            "classification_status": "failed",
+            "classification_error": str(exc),
+        }
 
 def general_help_node(state: AgentState) -> dict:
     try:

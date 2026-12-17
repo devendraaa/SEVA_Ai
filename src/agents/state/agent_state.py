@@ -1,3 +1,4 @@
+
 from typing import TypedDict, Annotated, Any
 from langgraph.graph.message import AnyMessage, add_messages
 
@@ -22,6 +23,15 @@ class AgentState(TypedDict, total=False):
     # Existing Chroma retrieval
     detail_context: str
     detail_documents: list[dict]
+
+    # Scheme classification
+    scheme_candidates: list[dict]
+    classification_result: dict
+    direct_matches: list[dict]
+    related_alternatives: list[dict]
+    not_relevant: list[dict]
+    classification_status: str
+    classification_error: str
 
     # Web evidence and verification
     web_evidence: list[dict]

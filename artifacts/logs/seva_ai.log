@@ -613,3 +613,506 @@ subprocess.CalledProcessError: Command '['aws', 'rds', 'generate-db-auth-token',
 2026-12-16 22:26:18,046 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
 2026-12-16 22:26:19,587 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
 2026-12-16 22:26:20,683 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 12:59:27,332 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 12:59:27,332 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 12:59:31,237 | ERROR | cloud.aws.aws_db_connection | Async PostgreSQL connection failed.
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\aws_db_connection.py", line 58, in get_db_connection
+    token = await generate_iam_token()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\aws_db_connection.py", line 28, in generate_iam_token
+    result = await asyncio.to_thread(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['aws', 'rds', 'generate-db-auth-token', '--hostname', 'database-1-instance-1.cji6oiuw6q7k.ap-southeast-2.rds.amazonaws.com', '--port', '5432', '--username', 'postgres', '--region', 'ap-southeast-2']' returned non-zero exit status 255.
+2026-12-17 12:59:31,272 | ERROR | seva_ai | SEVA_Ai application startup failed
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\main.py", line 43, in lifespan
+    await initialize_thread_ttl()
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\postgres_ttl.py", line 38, in initialize_thread_ttl
+    connection = await get_db_connection()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\aws_db_connection.py", line 58, in get_db_connection
+    token = await generate_iam_token()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\cloud\aws\aws_db_connection.py", line 28, in generate_iam_token
+    result = await asyncio.to_thread(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['aws', 'rds', 'generate-db-auth-token', '--hostname', 'database-1-instance-1.cji6oiuw6q7k.ap-southeast-2.rds.amazonaws.com', '--port', '5432', '--username', 'postgres', '--region', 'ap-southeast-2']' returned non-zero exit status 255.
+2026-12-17 12:59:31,292 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 12:59:31,292 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 13:00:30,066 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 13:00:30,066 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:00:31,513 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:00:54,823 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:00:55,984 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 13:00:55,993 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 13:01:50,181 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 13:01:50,185 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 13:01:52,091 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 13:01:52,092 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 13:01:59,193 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=7.1009s
+2026-12-17 13:01:59,274 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 13:01:59,316 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=89.25s
+2026-12-17 13:01:59,317 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:02:00,654 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:02:03,008 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:02:04,186 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:02:05,477 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:02:06,909 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:02:08,006 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 13:02:09,434 | INFO | cloud.aws.postgres_ttl | Expired thread deleted | thread_id=0e0971c6-fb2e-41c3-88a3-3ddec5f3d82a
+2026-12-17 13:02:09,988 | INFO | cloud.aws.postgres_ttl | PostgreSQL TTL cleanup completed | deleted=1 | found=1
+2026-12-17 13:03:46,031 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 13:03:47,418 | INFO | database.repositories.aws.thread_preferences | Thread preferences saved successfully.
+2026-12-17 13:03:47,418 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:03:48,879 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:03:50,414 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:03:50,962 | INFO | cloud.aws.postgres_ttl | Thread TTL registered | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78 | ttl_hours=24
+2026-12-17 13:03:50,963 | INFO | api.routes.session | Anonymous session created | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78
+2026-12-17 13:04:22,467 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:04:23,894 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:04:25,335 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:04:26,159 | INFO | api.routes.chat | Chat request received | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78 | profile_available=True
+2026-12-17 13:04:26,164 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 13:04:26,734 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 13:04:28,692 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 141, 'output_tokens': 167, 'total_tokens': 308, 'output_token_details': {'reasoning': 150}}
+2026-12-17 13:04:28,693 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 13:04:29,473 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 442, 'output_tokens': 226, 'total_tokens': 668, 'output_token_details': {'reasoning': 158}}
+2026-12-17 13:04:29,474 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=Student loan and financial assistance schemes for SC category in Maharashtra
+2026-12-17 13:04:29,478 | INFO | agents.nodes.nodes | Scheme retrieval started | intent=scheme_discovery | profile_applied=True | original_query=i want loan | rewritten_query=Student loan and financial assistance schemes for SC category in Maharashtra
+2026-12-17 13:04:29,479 | INFO | agents.tools.scheme_tool | Scheme search started | state=Maharashtra | query=Student loan and financial assistance schemes for SC category in Maharashtra
+2026-12-17 13:04:29,485 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Maharashtra | category=None | occupation=None | query=Student loan and financial assistance schemes for SC category in Maharashtra | filter={'$and': [{'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Maharashtra'}}]}]}]}
+2026-12-17 13:04:29,529 | ERROR | retrieval.dense.dense | Dense retrieval failed | query=Student loan and financial assistance schemes for SC category in Maharashtra
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\retrieval\dense\dense.py", line 33, in retrieve_dense_schemes
+    results = discovery_db.similarity_search_with_score(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 849, in similarity_search_with_score
+    results = self.__query_collection(
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\utils\utils.py", line 51, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 477, in __query_collection
+    return self._collection.query(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\Collection.py", line 253, in query
+    query_request = self._validate_and_prepare_query_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 103, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 329, in _validate_and_prepare_query_request
+    validate_filter_set(filter_set=filters)
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\types.py", line 555, in validate_filter_set
+    validate_where(filter_set["where"])
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\types.py", line 1215, in validate_where
+    raise ValueError(
+ValueError: Expected where value for $and or $or to be a list with at least two where expressions, got [{'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Maharashtra'}}]}]}] in query.
+2026-12-17 13:04:29,585 | ERROR | retrieval.hybrid.retrieval | Hybrid retrieval pipeline failed | query=Student loan and financial assistance schemes for SC category in Maharashtra
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\retrieval\hybrid\retrieval.py", line 43, in retrieve_hybrid_schemes
+    dense_result = retrieve_dense_schemes(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\retrieval\dense\dense.py", line 33, in retrieve_dense_schemes
+    results = discovery_db.similarity_search_with_score(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 849, in similarity_search_with_score
+    results = self.__query_collection(
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\utils\utils.py", line 51, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 477, in __query_collection
+    return self._collection.query(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\Collection.py", line 253, in query
+    query_request = self._validate_and_prepare_query_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 103, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 329, in _validate_and_prepare_query_request
+    validate_filter_set(filter_set=filters)
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\types.py", line 555, in validate_filter_set
+    validate_where(filter_set["where"])
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\types.py", line 1215, in validate_where
+    raise ValueError(
+ValueError: Expected where value for $and or $or to be a list with at least two where expressions, got [{'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Maharashtra'}}]}]}] in query.
+2026-12-17 13:04:29,590 | ERROR | agents.tools.scheme_tool | Scheme search tool failed | state=Maharashtra | query=Student loan and financial assistance schemes for SC category in Maharashtra
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\tools\scheme_tool.py", line 386, in search_schemes
+    result = retrieve_hybrid_schemes(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\retrieval\hybrid\retrieval.py", line 43, in retrieve_hybrid_schemes
+    dense_result = retrieve_dense_schemes(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\retrieval\dense\dense.py", line 33, in retrieve_dense_schemes
+    results = discovery_db.similarity_search_with_score(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 849, in similarity_search_with_score
+    results = self.__query_collection(
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\utils\utils.py", line 51, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 477, in __query_collection
+    return self._collection.query(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\Collection.py", line 253, in query
+    query_request = self._validate_and_prepare_query_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 103, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 329, in _validate_and_prepare_query_request
+    validate_filter_set(filter_set=filters)
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\types.py", line 555, in validate_filter_set
+    validate_where(filter_set["where"])
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\types.py", line 1215, in validate_where
+    raise ValueError(
+ValueError: Expected where value for $and or $or to be a list with at least two where expressions, got [{'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Maharashtra'}}]}]}] in query.
+2026-12-17 13:04:29,591 | ERROR | agents.nodes.nodes | Scheme search failed.
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 292, in scheme_search_node
+    search_schemes.invoke({
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\tools\base.py", line 764, in invoke
+    return self.run(tool_input, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\tools\base.py", line 1132, in run
+    raise error_to_raise
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\tools\base.py", line 1098, in run
+    response = context.run(self._run, *tool_args, **tool_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\tools\structured.py", line 152, in _run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\tools\scheme_tool.py", line 386, in search_schemes
+    result = retrieve_hybrid_schemes(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\retrieval\hybrid\retrieval.py", line 43, in retrieve_hybrid_schemes
+    dense_result = retrieve_dense_schemes(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\retrieval\dense\dense.py", line 33, in retrieve_dense_schemes
+    results = discovery_db.similarity_search_with_score(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 849, in similarity_search_with_score
+    results = self.__query_collection(
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\utils\utils.py", line 51, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 477, in __query_collection
+    return self._collection.query(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\Collection.py", line 253, in query
+    query_request = self._validate_and_prepare_query_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 103, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 329, in _validate_and_prepare_query_request
+    validate_filter_set(filter_set=filters)
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\types.py", line 555, in validate_filter_set
+    validate_where(filter_set["where"])
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\types.py", line 1215, in validate_where
+    raise ValueError(
+ValueError: Expected where value for $and or $or to be a list with at least two where expressions, got [{'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Maharashtra'}}]}]}] in query.
+2026-12-17 13:04:30,308 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 3.5741, 'process_cpu_seconds': 1.0156, 'process_cpu_percent': 28.42, 'memory_before_mb': 1145.08, 'memory_after_mb': 1151.29, 'memory_delta_mb': 6.21}
+2026-12-17 13:04:30,360 | ERROR | agents.graphs.graph | Agent execution failed.
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\graphs\graph.py", line 183, in run_agent
+    result = await _agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4177, in ainvoke
+    async for chunk in self.astream(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3528, in astream
+    async for _ in runner.atick(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 395, in atick
+    await arun_with_retry(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 738, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 836, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 554, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 707, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 698, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 292, in scheme_search_node
+    search_schemes.invoke({
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\tools\base.py", line 764, in invoke
+    return self.run(tool_input, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\tools\base.py", line 1132, in run
+    raise error_to_raise
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\tools\base.py", line 1098, in run
+    response = context.run(self._run, *tool_args, **tool_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\tools\structured.py", line 152, in _run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\tools\scheme_tool.py", line 386, in search_schemes
+    result = retrieve_hybrid_schemes(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\retrieval\hybrid\retrieval.py", line 43, in retrieve_hybrid_schemes
+    dense_result = retrieve_dense_schemes(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\retrieval\dense\dense.py", line 33, in retrieve_dense_schemes
+    results = discovery_db.similarity_search_with_score(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 849, in similarity_search_with_score
+    results = self.__query_collection(
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\utils\utils.py", line 51, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 477, in __query_collection
+    return self._collection.query(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\Collection.py", line 253, in query
+    query_request = self._validate_and_prepare_query_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 103, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 329, in _validate_and_prepare_query_request
+    validate_filter_set(filter_set=filters)
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\types.py", line 555, in validate_filter_set
+    validate_where(filter_set["where"])
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\types.py", line 1215, in validate_where
+    raise ValueError(
+ValueError: Expected where value for $and or $or to be a list with at least two where expressions, got [{'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Maharashtra'}}]}]}] in query.
+During task with name 'scheme_search' and id 'b30b9053-fccf-2d8d-2ed8-e90e3e69ef60'
+2026-12-17 13:04:30,903 | ERROR | api.routes.chat | Chat request failed | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\api\routes\chat.py", line 53, in chat
+    result = await run_agent(
+             ^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\graphs\graph.py", line 183, in run_agent
+    result = await _agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4177, in ainvoke
+    async for chunk in self.astream(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3528, in astream
+    async for _ in runner.atick(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 395, in atick
+    await arun_with_retry(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 738, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 836, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 554, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 707, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 698, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 292, in scheme_search_node
+    search_schemes.invoke({
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\tools\base.py", line 764, in invoke
+    return self.run(tool_input, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\tools\base.py", line 1132, in run
+    raise error_to_raise
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\tools\base.py", line 1098, in run
+    response = context.run(self._run, *tool_args, **tool_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\tools\structured.py", line 152, in _run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\tools\scheme_tool.py", line 386, in search_schemes
+    result = retrieve_hybrid_schemes(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\retrieval\hybrid\retrieval.py", line 43, in retrieve_hybrid_schemes
+    dense_result = retrieve_dense_schemes(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\retrieval\dense\dense.py", line 33, in retrieve_dense_schemes
+    results = discovery_db.similarity_search_with_score(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 849, in similarity_search_with_score
+    results = self.__query_collection(
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\utils\utils.py", line 51, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 477, in __query_collection
+    return self._collection.query(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\Collection.py", line 253, in query
+    query_request = self._validate_and_prepare_query_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 103, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 329, in _validate_and_prepare_query_request
+    validate_filter_set(filter_set=filters)
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\types.py", line 555, in validate_filter_set
+    validate_where(filter_set["where"])
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\chromadb\api\types.py", line 1215, in validate_where
+    raise ValueError(
+ValueError: Expected where value for $and or $or to be a list with at least two where expressions, got [{'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Maharashtra'}}]}]}] in query.
+During task with name 'scheme_search' and id 'b30b9053-fccf-2d8d-2ed8-e90e3e69ef60'
+2026-12-17 13:09:25,201 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 13:09:25,201 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 13:09:38,495 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 13:09:38,495 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:09:39,927 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:09:42,171 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:09:43,445 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 13:09:43,451 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 13:10:00,517 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 13:10:00,517 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 13:10:01,728 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 13:10:01,729 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 13:10:09,336 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=7.6072s
+2026-12-17 13:10:09,414 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 13:10:09,451 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=30.96s
+2026-12-17 13:10:09,451 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:10:10,792 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:10:12,337 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:10:13,434 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 13:10:32,147 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:10:34,962 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:10:36,645 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:10:37,288 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 13:10:38,560 | INFO | api.routes.chat | Chat request received | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78 | profile_available=True
+2026-12-17 13:10:38,563 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 13:10:38,563 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:10:40,008 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:10:41,417 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:10:42,530 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 13:10:42,551 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 13:10:44,078 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 141, 'output_tokens': 112, 'total_tokens': 253, 'output_token_details': {'reasoning': 95}}
+2026-12-17 13:10:44,078 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 13:10:45,005 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 442, 'output_tokens': 332, 'total_tokens': 774, 'output_token_details': {'reasoning': 266}}
+2026-12-17 13:10:45,020 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=SC student loan and financial assistance schemes in Maharashtra
+2026-12-17 13:10:45,020 | INFO | agents.nodes.nodes | Scheme retrieval started | intent=scheme_discovery | profile_applied=True | original_query=i want loan | rewritten_query=SC student loan and financial assistance schemes in Maharashtra
+2026-12-17 13:10:45,020 | INFO | agents.tools.scheme_tool | Scheme search started | state=Maharashtra | query=SC student loan and financial assistance schemes in Maharashtra
+2026-12-17 13:10:45,020 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Maharashtra | query=SC student loan and financial assistance schemes in Maharashtra | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Maharashtra'}}]}]}
+2026-12-17 13:10:45,439 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Maharashtra | category=None | occupation=None | chunks=30 | schemes=18 | latency=0.4201s
+2026-12-17 13:10:46,074 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Maharashtra | category=None | occupation=None | filtered_chunks=5484 | retrieved_chunks=100 | schemes=73 | latency=0.6327s
+2026-12-17 13:10:46,104 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=18 | bm25=73 | fused=81
+2026-12-17 13:10:46,364 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=81 | profiles=81 | latency=0.2554s
+2026-12-17 13:10:47,499 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=81 | returned=10 | api_latency=1.1404s | total_latency=1.1405s | retries=0
+2026-12-17 13:10:47,499 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=18 | bm25=73 | rrf=81 | profiles=81 | cohere=10 | final=10 | method=cohere
+2026-12-17 13:10:47,499 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Maharashtra | candidates=10 | method=cohere
+2026-12-17 13:10:47,499 | INFO | agents.nodes.nodes | Scheme search started | state=Maharashtra | query=i want loan
+2026-12-17 13:10:47,499 | INFO | agents.nodes.nodes | Scheme deduplication | retrieved=5 | unique=10 | displayed=5
+2026-12-17 13:10:53,063 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 2932, 'output_tokens': 2325, 'total_tokens': 5257, 'output_token_details': {'reasoning': 922}}
+2026-12-17 13:10:53,064 | INFO | agents.nodes.nodes | Structured scheme discovery generated | count=5
+2026-12-17 13:10:53,632 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 11.0871, 'process_cpu_seconds': 2.2344, 'process_cpu_percent': 20.15, 'memory_before_mb': 1145.18, 'memory_after_mb': 1159.94, 'memory_delta_mb': 14.76}
+2026-12-17 13:10:54,193 | INFO | api.routes.chat | Chat request completed | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78
+2026-12-17 13:12:42,407 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 13:12:42,407 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 13:12:54,584 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 13:12:54,584 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:12:56,257 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:12:59,681 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:13:00,885 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 13:13:00,892 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 13:13:19,323 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 13:13:19,323 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 13:13:20,493 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 13:13:20,493 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 13:13:27,605 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=7.1198s
+2026-12-17 13:13:27,696 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 13:13:27,733 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=33.15s
+2026-12-17 13:13:27,734 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:13:27,850 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 13:13:27,850 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 13:13:40,423 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 13:13:40,423 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:13:41,899 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:13:43,317 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:13:44,408 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 13:13:44,416 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 13:14:01,483 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 13:14:01,484 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 13:14:02,948 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 13:14:02,948 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 13:14:11,262 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=8.3138s
+2026-12-17 13:14:11,363 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 13:14:11,410 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=30.99s
+2026-12-17 13:14:11,411 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:14:13,172 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:14:14,670 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:14:15,814 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 13:23:19,017 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 13:23:19,018 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 13:23:30,836 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 13:23:30,836 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:23:33,691 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:23:57,659 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:23:58,999 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 13:23:59,004 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 13:24:18,010 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 13:24:18,010 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 13:24:19,359 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 13:24:19,359 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 13:24:28,075 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=8.7190s
+2026-12-17 13:24:28,173 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 13:24:28,224 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=57.38s
+2026-12-17 13:24:28,224 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:24:29,668 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:24:31,444 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:24:32,811 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:24:34,225 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:24:35,708 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:24:36,794 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 13:24:38,300 | INFO | cloud.aws.postgres_ttl | Expired thread deleted | thread_id=7a52c6e1-68b4-4d05-ac37-74fbd62a4652
+2026-12-17 13:24:38,872 | INFO | cloud.aws.postgres_ttl | PostgreSQL TTL cleanup completed | deleted=1 | found=1
+2026-12-17 13:29:29,465 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 13:29:29,465 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 13:29:40,342 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 13:29:40,342 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:29:41,966 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:29:43,734 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:29:44,855 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 13:29:44,861 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 13:30:02,423 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 13:30:02,424 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 13:30:03,745 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 13:30:03,746 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 13:30:11,002 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=7.2649s
+2026-12-17 13:30:11,090 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 13:30:11,122 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=30.78s
+2026-12-17 13:30:11,122 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:30:12,542 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:30:14,039 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:30:15,162 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 13:32:56,331 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 13:32:56,332 | INFO | seva_ai | SEVA_Ai application shutdown completed
