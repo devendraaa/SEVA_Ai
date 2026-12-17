@@ -1194,3 +1194,19 @@ During task with name 'scheme_search' and id 'b30b9053-fccf-2d8d-2ed8-e90e3e69ef
 2026-12-17 13:51:45,433 | INFO | seva_ai | Starting SEVA_Ai application...
 2026-12-17 13:51:45,433 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
 2026-12-17 13:51:46,964 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:51:48,496 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:51:49,674 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 13:51:49,690 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 13:52:05,950 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 13:52:05,950 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 13:52:07,100 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 13:52:07,100 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 13:52:14,488 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=7.3968s
+2026-12-17 13:52:14,584 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 13:52:14,621 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=29.18s
+2026-12-17 13:52:14,622 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 13:52:15,964 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 13:52:17,464 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 13:52:18,530 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 13:56:27,241 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 13:56:27,241 | INFO | seva_ai | SEVA_Ai application shutdown completed
