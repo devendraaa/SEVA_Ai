@@ -17,6 +17,7 @@ from agents.nodes.nodes import (
     route_intent,
     scheme_search_node,
     selected_scheme_retrieval_node,
+    scheme_classification_node,
     selected_scheme_answer_node,
     general_help_node,
 )
@@ -55,17 +56,9 @@ async def build_agent():
         workflow.add_node("classify_intent", classify_intent)
         workflow.add_node("understand_query", understand_query)
         workflow.add_node("scheme_search", scheme_search_node)
-
-        workflow.add_node(
-            "selected_scheme_retrieval",
-            selected_scheme_retrieval_node,
-        )
-
-        workflow.add_node(
-            "selected_scheme_answer",
-            selected_scheme_answer_node,
-        )
-
+        workflow.add_node("selected_scheme_retrieval",selected_scheme_retrieval_node)
+        workflow.add_node("scheme_classification",scheme_classification_node)
+        workflow.add_node("selected_scheme_answer",selected_scheme_answer_node)
         workflow.add_node("general_help", general_help_node)
 
         # Entry point
@@ -96,7 +89,9 @@ async def build_agent():
         )
 
         # Scheme discovery
-        workflow.add_edge("scheme_search", END)
+        workflow.add_edge("scheme_search","scheme_classification")
+
+        workflow.add_edge("scheme_classification", END)
 
         # Selected scheme: retrieve -> verify -> answer
         workflow.add_edge(

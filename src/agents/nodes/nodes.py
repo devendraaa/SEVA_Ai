@@ -264,28 +264,20 @@ def route_intent(state: AgentState) -> str:
         raise
 
 def scheme_search_node(state: AgentState) -> dict:
-    """Retrieve, deduplicate and summarize the top 5 schemes."""
+    """Retrieve and deduplicate scheme candidates for classification."""
 
     try:
-
         query = state["query"]
         retrieval_query = state.get("rewritten_query") or query
+        user_state = state["user_state"]
 
         logger.info(
-            "Scheme retrieval started | intent=%s | profile_applied=%s | "
-            "original_query=%s | rewritten_query=%s",
-            state.get("intent"),
-            any(state.get(key) for key in (
-                "user_state",
-                "user_category",
-                "user_occupation",
-            )),
-            query,
+            "Scheme retrieval started | state=%s | query=%s",
+            user_state,
             retrieval_query,
         )
 
-        user_state = state["user_state"]
-
+        # 1. Retrieve schemes using the existing search tool.
         result = json.loads(
             search_schemes.invoke({
                 "query": retrieval_query,
@@ -295,95 +287,43 @@ def scheme_search_node(state: AgentState) -> dict:
             })
         )
 
-        logger.info(
-            "Scheme search started | state=%s | query=%s",
-            user_state,
-            query,
-        )
-        # 1. Remove duplicate scheme IDs from retrieved candidates.
+        # 2. Deduplicate by scheme_id while preserving retrieval order.
         unique_schemes = []
         seen_ids = set()
 
-        for scheme in result["results"]:
-            scheme_id = scheme["scheme_id"]
+        for scheme in result.get("results", []):
+            scheme_id = scheme.get("scheme_id")
 
-            if scheme_id not in seen_ids:
-                seen_ids.add(scheme_id)
-                unique_schemes.append(scheme)
+            if not scheme_id or scheme_id in seen_ids:
+                continue
 
-        # 2. Keep top 10 unique schemes and update ranks.
-        schemes = unique_schemes[:10]
+            seen_ids.add(scheme_id)
+            unique_schemes.append(scheme)
 
-        for rank, scheme in enumerate(schemes, start=1):
+        # 3. Keep top 10 candidates.
+        candidates = unique_schemes[:10]
+
+        # 4. Assign consistent ranks.
+        for rank, scheme in enumerate(candidates, start=1):
             scheme["rank"] = rank
 
-        result["results"] = schemes
-
-        retrieved_count = len(result["results"])
-
         logger.info(
-            "Scheme deduplication | retrieved=%d | unique=%d | displayed=%d",
-            retrieved_count,
+            "Scheme retrieval completed | retrieved=%d | "
+            "unique=%d | candidates=%d",
+            len(result.get("results", [])),
             len(unique_schemes),
-            len(schemes),
+            len(candidates),
         )
 
-        if not schemes:
-            response_data = SchemeDiscoveryResponse(
-                query=query,
-                title="No matching schemes found",
-                schemes=[],
-                selection_instruction="Try another search query.",
-            )
-        else:
-            scheme_context = "\n\n".join(
-                (
-                    f"Rank: {scheme['rank']}\n"
-                    f"Scheme ID: {scheme['scheme_id']}\n"
-                    f"Profile:\n{scheme['profile']}"
-                )
-                for scheme in schemes
-            )
+        # 5. Preserve the complete candidate data for numeric selection.
+        result["results"] = candidates
 
-            prompt = load_prompt("scheme_summarization_v1.txt")
-            prompt = prompt.replace("{query}", query)
-            prompt = prompt.replace("{scheme_context}", scheme_context)
-
-            raw_response = invoke_llm(prompt).content
-            response_data = SchemeDiscoveryResponse.model_validate_json(
-                raw_response
-            )
-
-            # Preserve original retrieval IDs and ranks.
-            original = {
-                item["rank"]: item for item in schemes
-            }
-
-            for card in response_data.schemes:
-                source = original.get(card.rank)
-                if not source or card.scheme_id != source["scheme_id"]:
-                    raise ValueError(
-                        f"Invalid scheme mapping for rank {card.rank}"
-                    )
-
-                card.name = (
-                    source["profile"].split("\n")[0]
-                    .replace("Scheme: ", "")
-                )
-
-        answer_data = response_data.model_dump()
-        answer = json.dumps(answer_data, ensure_ascii=False)
-
-        logger.info(
-            "Structured scheme discovery generated | count=%d",
-            len(response_data.schemes),
-        )
-
+        # 6. Return candidates for the classification node.
         return {
+            "scheme_candidates": candidates,
             "tool_result": json.dumps(result, ensure_ascii=False),
-            "answer": answer,
-            "answer_data": answer_data,
-            "messages": [AIMessage(content=answer)],
+            "classification_status": "pending",
+            "classification_error": "",
         }
 
     except Exception:
@@ -825,6 +765,190 @@ def scheme_classification_node(state: AgentState) -> dict:
             "classification_status": "failed",
             "classification_error": str(exc),
         }
+
+def scheme_response_node(state: AgentState) -> dict:
+    """Generate the user-facing discovery response from classified schemes."""
+
+    try:
+        query = state["query"]
+        candidates = state.get("scheme_candidates", [])
+
+        # Do not generate a response from failed classification.
+        if state.get("classification_status") != "success":
+            logger.error(
+                "Scheme response skipped | classification_status=%s | error=%s",
+                state.get("classification_status"),
+                state.get("classification_error"),
+            )
+
+            answer = (
+                "I couldn't reliably classify the matching schemes. "
+                "Please try your search again."
+            )
+
+            return {
+                "answer": answer,
+                "answer_data": {},
+                "messages": [AIMessage(content=answer)],
+            }
+
+        direct_matches = state.get("direct_matches", [])
+        related_matches = state.get("related_alternatives", [])
+
+        # 1. Build a lookup of classification reasons.
+        classification_map = {}
+
+        for item in direct_matches:
+            classification_map[item["scheme_id"]] = {
+                "category": "Direct match",
+                "reason": item["reason"],
+            }
+
+        for item in related_matches:
+            classification_map[item["scheme_id"]] = {
+                "category": "Related alternative",
+                "reason": item["reason"],
+            }
+
+        # 2. Keep only relevant candidates, preserving retrieval order.
+        relevant_candidates = [
+            scheme
+            for scheme in candidates
+            if scheme.get("scheme_id") in classification_map
+        ]
+
+        # 3. Handle the case where no relevant schemes were found.
+        if not relevant_candidates:
+            response_data = SchemeDiscoveryResponse(
+                query=query,
+                title="No relevant schemes found",
+                schemes=[],
+                selection_instruction=(
+                    "Try changing your query or providing more details."
+                ),
+            )
+
+            answer_data = response_data.model_dump()
+            answer = json.dumps(answer_data, ensure_ascii=False)
+
+            return {
+                "answer": answer,
+                "answer_data": answer_data,
+                "messages": [AIMessage(content=answer)],
+            }
+
+        # 4. Prepare context for the existing summarization prompt.
+        scheme_context_parts = []
+        original = {}
+
+        for rank, scheme in enumerate(
+            relevant_candidates,
+            start=1,
+        ):
+            scheme["rank"] = rank
+            original[rank] = scheme
+
+            classification = classification_map[
+                scheme["scheme_id"]
+            ]
+
+            scheme_context_parts.append(
+                f"Rank: {rank}\n"
+                f"Scheme ID: {scheme['scheme_id']}\n"
+                f"Classification: {classification['category']}\n"
+                f"Classification reason: {classification['reason']}\n"
+                f"Profile:\n{scheme.get('profile', '')}"
+            )
+
+        scheme_context = "\n\n".join(scheme_context_parts)
+
+        # 5. Generate the structured discovery response.
+        prompt = load_prompt("scheme_summarization_v1.txt")
+        prompt = prompt.replace("{query}", query)
+        prompt = prompt.replace(
+            "{scheme_context}",
+            scheme_context,
+        )
+
+        with trace_span(
+            name="scheme-response-generation",
+            input_data={
+                "query": query,
+                "candidate_count": len(relevant_candidates),
+                "direct_matches": len(direct_matches),
+                "related_alternatives": len(related_matches),
+            },
+            metadata={
+                "generation_method": "llm",
+                "prompt_version": "scheme_summarization_v1",
+            },
+        ) as span:
+
+            raw_response = invoke_llm(prompt).content
+
+            response_data = SchemeDiscoveryResponse.model_validate_json(
+                raw_response
+            )
+
+            # 6. Validate LLM ranks and restore original scheme metadata.
+            for card in response_data.schemes:
+                source = original.get(card.rank)
+
+                if (
+                    not source
+                    or card.scheme_id != source["scheme_id"]
+                ):
+                    raise ValueError(
+                        f"Invalid scheme mapping for rank {card.rank}"
+                    )
+
+                card.name = (
+                    source.get("scheme_name")
+                    or source.get("profile", "")
+                    .split("\n")[0]
+                    .replace("Scheme: ", "")
+                )
+
+                application_urls = source.get("application_urls") or []
+
+                card.application_url = next(
+                    (
+                        url for url in application_urls
+                        if isinstance(url, str)
+                        and url.startswith("https://")
+                    ),
+                    "",
+                )
+
+            if span:
+                span.update(
+                    output={
+                        "generated_schemes": len(response_data.schemes),
+                        "status": "success",
+                    }
+                )
+
+        # 7. Return the existing response structure.
+        answer_data = response_data.model_dump()
+        answer = json.dumps(answer_data, ensure_ascii=False)
+
+        logger.info(
+            "Scheme response generated | direct=%d | related=%d | "
+            "displayed=%d",
+            len(direct_matches),
+            len(related_matches),
+            len(response_data.schemes),
+        )
+
+        return {
+            "answer": answer,
+            "answer_data": answer_data,
+            "messages": [AIMessage(content=answer)],
+        }
+
+    except Exception:
+        logger.exception("Scheme response generation failed.")
+        raise
 
 def general_help_node(state: AgentState) -> dict:
     try:
