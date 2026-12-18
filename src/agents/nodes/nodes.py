@@ -11,6 +11,7 @@ from agents.tools.scheme_tool import search_schemes
 from generation.llm.llm import invoke_llm
 from agents.tools.scheme_tool import search_schemes, get_detail_db
 from retrieval.details_ret.metadata_filter import retrieve_scheme_details
+from src.agents.constants.assistance_categories import ASSISTANCE_CATEGORIES
 from observability.tracing import trace_span
 import os
 
@@ -543,7 +544,7 @@ def _extract_scheme_information(scheme: dict) -> dict:
     }
 
 def _parse_classification_response(content: str) -> dict:
-    """Parse JSON returned by the classification LLM."""
+    """Parse and validate JSON returned by the classification LLM."""
 
     if not content or not content.strip():
         raise ValueError("LLM returned an empty classification response.")
@@ -556,7 +557,12 @@ def _parse_classification_response(content: str) -> dict:
         if content.endswith("```"):
             content = content[:-3].strip()
 
-    result = json.loads(content)
+    try:
+        result = json.loads(content)
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"Invalid JSON in classification response: {exc}"
+        ) from exc
 
     if not isinstance(result, dict):
         raise ValueError("Classification response must be a JSON object.")
@@ -572,6 +578,63 @@ def _parse_classification_response(content: str) -> dict:
             raise ValueError(
                 f"Invalid or missing classification group: {group}"
             )
+
+        # Every group entry must be a dictionary.
+        for scheme in result[group]:
+            if not isinstance(scheme, dict):
+                raise ValueError(
+                    f"Invalid scheme entry in classification group: {group}"
+                )
+
+            if not scheme.get("scheme_id"):
+                raise ValueError(
+                    f"Missing scheme_id in classification group: {group}"
+                )
+
+            if not isinstance(scheme.get("reason"), str):
+                raise ValueError(
+                    f"Missing or invalid reason for scheme: "
+                    f"{scheme.get('scheme_id')}"
+                )
+
+    valid_categories = set(ASSISTANCE_CATEGORIES)
+
+    # Sanitize categories for relevant schemes.
+    for group in ("direct_matches", "related_alternatives"):
+        for scheme in result[group]:
+            categories = scheme.get("assistance_categories", [])
+
+            if not isinstance(categories, list):
+                logger.warning(
+                    "Invalid assistance_categories format for scheme %s. "
+                    "Using empty list.",
+                    scheme["scheme_id"],
+                )
+                scheme["assistance_categories"] = []
+                continue
+
+            sanitized_categories = []
+
+            for category in categories:
+                if (
+                    isinstance(category, str)
+                    and category in valid_categories
+                ):
+                    if category not in sanitized_categories:
+                        sanitized_categories.append(category)
+                else:
+                    logger.warning(
+                        "Ignoring invalid assistance category '%s' "
+                        "for scheme %s",
+                        category,
+                        scheme["scheme_id"],
+                    )
+
+            scheme["assistance_categories"] = sanitized_categories
+
+    # Categories are not required for irrelevant schemes.
+    for scheme in result["not_relevant"]:
+        scheme.pop("assistance_categories", None)
 
     return {
         group: result[group]
@@ -625,7 +688,6 @@ def _validate_classification(
         )
 
     return result
-
 
 def scheme_classification_node(state: AgentState) -> dict:
     """
@@ -728,6 +790,11 @@ def scheme_classification_node(state: AgentState) -> dict:
             ),
         )
 
+        prompt = prompt.replace(
+            "{assistance_categories}",
+            ", ".join(ASSISTANCE_CATEGORIES)
+        )
+
         with trace_span(
             name="scheme-classification",
             input_data={
@@ -803,6 +870,73 @@ def scheme_classification_node(state: AgentState) -> dict:
             "not_relevant": [],
             "classification_status": "failed",
             "classification_error": str(exc),
+        }
+
+def scheme_assistance_grouping_node(state: AgentState) -> dict:
+    """
+    Group direct and related schemes by their assistance categories.
+
+    Only schemes with valid assistance categories are included.
+    A scheme can appear in multiple categories.
+    """
+
+    try:
+        direct_matches = state.get("direct_matches", [])
+        related_alternatives = state.get("related_alternatives", [])
+
+        relevant_schemes = direct_matches + related_alternatives
+
+        assistance_groups = {}
+
+        for scheme in relevant_schemes:
+            categories = scheme.get("assistance_categories", [])
+
+            if not isinstance(categories, list):
+                continue
+
+            for category in categories:
+                if category not in ASSISTANCE_CATEGORIES:
+                    continue
+
+                if category not in assistance_groups:
+                    assistance_groups[category] = []
+
+                # Prevent duplicate scheme entries within a category.
+                existing_ids = {
+                    item.get("scheme_id")
+                    for item in assistance_groups[category]
+                }
+
+                if scheme.get("scheme_id") not in existing_ids:
+                    assistance_groups[category].append(scheme)
+
+        available_categories = list(assistance_groups.keys())
+
+        logger.info(
+            "Assistance grouping completed | Categories: %s | Schemes: %s",
+            len(available_categories),
+            len({
+                scheme.get("scheme_id")
+                for schemes in assistance_groups.values()
+                for scheme in schemes
+            }),
+        )
+
+        return {
+            "assistance_groups": assistance_groups,
+            "available_assistance_categories": available_categories,
+            "selection_stage": "category",
+            "selected_assistance_category": "",
+        }
+
+    except Exception:
+        logger.exception("Failed to group schemes by assistance category")
+
+        return {
+            "assistance_groups": {},
+            "available_assistance_categories": [],
+            "selection_stage": "",
+            "selected_assistance_category": "",
         }
 
 

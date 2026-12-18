@@ -47,3 +47,11 @@ class AgentState(TypedDict, total=False):
     user_state: str
     user_category: str
     user_occupation: str
+
+    # Assistance categorization
+    assistance_groups: dict[str, list[dict]]
+    available_assistance_categories: list[str]
+
+    # Discovery selection workflow
+    selection_stage: str
+    selected_assistance_category: str

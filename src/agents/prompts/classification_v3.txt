@@ -33,44 +33,30 @@ Classify every candidate scheme into exactly one of these groups.
 ### not_relevant
 - Schemes unrelated to the user's objective or clearly incompatible with their profile.
 
-## 2. ASSISTANCE CATEGORY CLASSIFICATION
+ASSISTANCE CATEGORY CLASSIFICATION
 
-For every scheme in direct_matches and related_alternatives, assign one or more assistance_categories.
+For every scheme in direct_matches and related_alternatives,
+assign one or more assistance_categories based on the actual assistance
+mechanism explicitly supported by the candidate's name and overview.
 
-Use ONLY the following approved categories:
+Use ONLY these category identifiers:
 
-- cash_assistance
-- pension_social_security
-- loan_credit
-- subsidy
-- grant_incentive_award
-- compensation_disaster_relief
-- scholarship_education_support
-- reimbursement_refund
-- fee_tax_concession
-- insurance_risk_protection
-- training_skill_development
-- employment_wage_support
-- goods_equipment_input_support
-- food_nutrition_support
-- healthcare_medical_services
-- housing_accommodation
-- transport_mobility_support
+{assistance_categories}
 
-### Category classification rules
+Rules:
+1. A scheme may have multiple assistance categories.
+2. Assign categories based on the type of assistance provided,
+   not the beneficiary group, department, or subject.
+3. Do not infer a loan from financial assistance wording unless
+   the candidate explicitly supports a loan or credit mechanism.
+4. Do not classify a scholarship as a loan.
+5. Do not classify a reimbursement as a subsidy unless the
+   candidate supports both mechanisms.
+6. If the available candidate information does not support
+   a category confidently, return an empty list.
+7. Do not assign assistance_categories to not_relevant schemes.
+8. Do not invent benefits or assistance mechanisms.
 
-1. Classify the actual assistance provided, not the scheme's subject, target beneficiary or department.
-2. Assign multiple categories only when the scheme provides multiple distinct types of assistance.
-3. Use the scheme's benefit information as the primary evidence.
-4. Do not infer assistance categories from scheme names alone.
-5. Do not classify a loan as a grant, subsidy or scholarship.
-6. Classify recurring social security payments under pension_social_security.
-7. Classify education-specific financial support under scholarship_education_support.
-8. Classify compensation for death, disability, accidents, disasters or losses under compensation_disaster_relief.
-9. Classify supplied physical goods, equipment and agricultural inputs under goods_equipment_input_support.
-10. Use an empty array if the available information does not establish an assistance category.
-11. Use only the exact approved category identifiers.
-12. Do not assign categories to schemes in not_relevant.
 
 ## 3. IMPORTANT VALIDATION RULES
 
