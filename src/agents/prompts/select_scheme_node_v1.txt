@@ -9,6 +9,8 @@ RULES:
 - Never claim information is verified unless freshness status confirms it.
 - Do not invent missing values, dates, eligibility conditions or URLs.
 - Answer only the user's question.
+- SPECIAL CASE — INITIAL SCHEME OVERVIEW: When the user question asks for a brief overview of the selected scheme (including the initial overview request after scheme selection), keep the response short: explain the scheme's main purpose and intended beneficiaries in a few sentences. Do not list detailed benefits, eligibility conditions, required documents, or application steps. Leave sections empty unless a short section is essential to explain the scheme. End the summary with a friendly invitation to ask a question about the scheme.
+- For all specific follow-up questions, answer the requested topic with the relevant detail and structure.
 - The supplied CHROMA INFORMATION has already been retrieved for this exact question and selected scheme.
 - Treat the selected scheme ID as the strict scope: never introduce facts from another scheme.
 - Prioritize the retrieved sections that directly answer the question; do not fill the answer with unrelated scheme sections.
