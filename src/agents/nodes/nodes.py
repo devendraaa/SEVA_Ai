@@ -326,9 +326,10 @@ def check_scheme_selection(state: AgentState) -> dict:
                 "selected_scheme_name": name,
                 "selected_scheme_apply_url": selected_scheme_apply_url,
                 "selected_scheme_question": (
-                    "Provide a comprehensive overview of this selected government scheme, "
-                    "including its purpose, benefits, eligibility, and application process "
-                    "where information is available."
+                    "Give a brief overview of this selected government scheme. "
+                    "Explain its main purpose and intended beneficiaries in a few sentences. "
+                    "Do not provide detailed benefits, eligibility conditions, required documents, "
+                    "or application steps. End by inviting the user to ask a question about the scheme."
                 ),
                 "answer": answer,
                 "messages": [AIMessage(content=answer)],
@@ -526,6 +527,60 @@ def selected_scheme_retrieval_node(state: AgentState) -> dict:
         raise
 
 
+def format_scheme_answer(answer_data: dict) -> str:
+    """Render the structured scheme answer as readable Markdown for chat."""
+
+    answer = answer_data.get("answer") or {}
+    if not isinstance(answer, dict):
+        return str(answer)
+
+    lines = [f"## {answer.get('title') or 'Scheme information'}"]
+
+    intro = (answer.get("intro") or "").strip()
+    if intro:
+        lines.extend(["", intro])
+
+    for section in answer.get("sections") or []:
+        if not isinstance(section, dict):
+            continue
+
+        section_title = (section.get("title") or "").strip()
+        if section_title:
+            lines.extend(["", f"### {section_title}"])
+
+        section_type = section.get("type", "list")
+        for item in section.get("items") or []:
+            if not isinstance(item, dict):
+                continue
+
+            label = (item.get("label") or "").strip()
+            value = (item.get("value") or "").strip()
+            details = (item.get("details") or "").strip()
+
+            if section_type == "steps":
+                text = " ".join(part for part in (label, value) if part)
+                if details:
+                    text = f"{text} — {details}" if text else details
+                if text:
+                    lines.append(f"1. {text}")
+            else:
+                text = f"**{label}:** {value}" if label and value else (label or value)
+                if details:
+                    text = f"{text} — {details}" if text else details
+                if text:
+                    lines.append(f"- {text}")
+
+        section_content = (section.get("content") or "").strip()
+        if section_content:
+            lines.extend(["", section_content])
+
+    summary = (answer.get("summary") or "").strip()
+    if summary:
+        lines.extend(["", f"**Summary:** {summary}"])
+
+    return "\n".join(lines).strip()
+
+
 def selected_scheme_answer_node(state: AgentState) -> dict:
     """Generate a structured scheme answer for frontend rendering."""
     try:
@@ -618,7 +673,7 @@ def selected_scheme_answer_node(state: AgentState) -> dict:
             )
 
         answer_data = response_data.model_dump()
-        answer_json = json.dumps(answer_data, ensure_ascii=False)
+        formatted_answer = format_scheme_answer(answer_data)
 
         logger.info(
             "Structured scheme answer generated | scheme_id=%s | type=%s",
@@ -627,9 +682,9 @@ def selected_scheme_answer_node(state: AgentState) -> dict:
         )
 
         return {
-            "answer": answer_json,
+            "answer": formatted_answer,
             "answer_data": answer_data,
-            "messages": [AIMessage(content=answer_json)],
+            "messages": [AIMessage(content=formatted_answer)],
         }
 
     except Exception:
