@@ -485,10 +485,10 @@ def selected_scheme_retrieval_node(state: AgentState) -> dict:
 
             detail_documents = result["documents"]
 
-            context = "\\n\\n".join(
+            context = "\n\n".join(
                 (
                     f"Section: "
-                    f"{doc['metadata'].get('source_field') or doc['metadata'].get('child_type') or doc['metadata'].get('section') or 'General'}\\n"
+                    f"{doc['metadata'].get('source_field') or doc['metadata'].get('child_type') or doc['metadata'].get('section') or 'General'}\n"
                     f"{doc['page_content']}"
                 )
                 for doc in detail_documents
@@ -531,7 +531,10 @@ def selected_scheme_answer_node(state: AgentState) -> dict:
     try:
         scheme_name = state["selected_scheme_name"]
         scheme_id = state["selected_scheme_id"]
-        query = state["query"]
+        query = (
+            state.get("selected_scheme_question")
+            or state["query"]
+        )
         context = state.get("detail_context", "")
 
         detail_documents = state.get("detail_documents", [])
