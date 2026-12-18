@@ -191,8 +191,16 @@ def check_scheme_selection(state: AgentState) -> dict:
     try:
         query = str(state.get("query", "")).strip()
 
-        # Only handle numeric selections here.
+        # Once a scheme is selected, treat every non-numeric message
+        # as a question about that scheme. This bypasses discovery LLMs.
         if not query.isdigit():
+            if state.get("scheme_selected") and state.get("selected_scheme_id"):
+                return {
+                    "selection_confirmed": False,
+                    "selection_error": False,
+                    "selected_scheme_question": query,
+                }
+
             return {"selection_confirmed": False, "selection_error": False}
 
         rank = int(query)
@@ -317,6 +325,11 @@ def check_scheme_selection(state: AgentState) -> dict:
                 "selected_scheme_id": scheme["scheme_id"],
                 "selected_scheme_name": name,
                 "selected_scheme_apply_url": selected_scheme_apply_url,
+                "selected_scheme_question": (
+                    "Provide a comprehensive overview of this selected government scheme, "
+                    "including its purpose, benefits, eligibility, and application process "
+                    "where information is available."
+                ),
                 "answer": answer,
                 "messages": [AIMessage(content=answer)],
                 "tool_result": "",
@@ -430,23 +443,33 @@ def scheme_search_node(state: AgentState) -> dict:
         raise
 
 def selected_scheme_retrieval_node(state: AgentState) -> dict:
-    """Retrieve selected scheme details from the existing Chroma collection."""
+    """Retrieve question-relevant chunks, restricted to the selected scheme."""
 
     scheme_id = state["selected_scheme_id"]
+    query = (
+        state.get("selected_scheme_question")
+        or state.get("query", "").strip()
+        or f"Overview and details of {state.get('selected_scheme_name', 'the selected scheme')}"
+    )
 
     try:
         logger.info(
-            "Scheme detail retrieval started | scheme_id=%s",
+            "Selected scheme query retrieval started | scheme_id=%s | query=%s",
             scheme_id,
+            query,
         )
 
         detail_db = get_detail_db()
 
         with trace_span(
             name="scheme-detail-retrieval",
-            input_data={"scheme_id": scheme_id},
+            input_data={
+                "scheme_id": scheme_id,
+                "query": query,
+                "top_k": 8,
+            },
             metadata={
-                "retrieval_method": "chroma_get",
+                "retrieval_method": "chroma_similarity_search_with_scheme_filter",
                 "experiment_version": os.getenv(
                     "SEVA_EXPERIMENT_VERSION", "baseline"
                 ),
@@ -456,22 +479,16 @@ def selected_scheme_retrieval_node(state: AgentState) -> dict:
             result = retrieve_scheme_details(
                 scheme_id=scheme_id,
                 detail_db=detail_db,
+                query=query,
+                k=8,
             )
 
-            documents = result["documents"]
+            detail_documents = result["documents"]
 
-            detail_documents = [
-                {
-                    "page_content": doc["page_content"],
-                    "metadata": doc["metadata"],
-                }
-                for doc in documents
-            ]
-
-            context = "\n\n".join(
+            context = "\\n\\n".join(
                 (
                     f"Section: "
-                    f"{doc['metadata'].get('source_field') or doc['metadata'].get('child_type') or doc['metadata'].get('section') or 'General'}\n"
+                    f"{doc['metadata'].get('source_field') or doc['metadata'].get('child_type') or doc['metadata'].get('section') or 'General'}\\n"
                     f"{doc['page_content']}"
                 )
                 for doc in detail_documents
@@ -482,26 +499,32 @@ def selected_scheme_retrieval_node(state: AgentState) -> dict:
                     output={
                         "chunk_count": len(detail_documents),
                         "retrieval_latency_seconds": result["latency"],
+                        "scheme_id_filter": scheme_id,
                     }
                 )
 
         logger.info(
-            "Scheme detail retrieval completed | scheme_id=%s | chunks=%d",
+            "Selected scheme query retrieval completed | "
+            "scheme_id=%s | chunks=%d | latency=%.4fs",
             scheme_id,
             len(detail_documents),
+            result["latency"],
         )
 
         return {
+            "selected_scheme_question": query,
+            "detail_retrieval_query": query,
             "detail_context": context,
             "detail_documents": detail_documents,
         }
 
     except Exception:
         logger.exception(
-            "Scheme detail retrieval failed | scheme_id=%s",
+            "Selected scheme query retrieval failed | scheme_id=%s",
             scheme_id,
         )
         raise
+
 
 def selected_scheme_answer_node(state: AgentState) -> dict:
     """Generate a structured scheme answer for frontend rendering."""
