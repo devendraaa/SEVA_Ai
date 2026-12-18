@@ -18,6 +18,7 @@ from agents.nodes.nodes import (
     scheme_search_node,
     selected_scheme_retrieval_node,
     scheme_classification_node,
+    scheme_classification_error_node,
     scheme_assistance_grouping_node,
     scheme_response_node,
     selected_scheme_answer_node,
@@ -55,6 +56,15 @@ def route_selection(state: AgentState) -> str:
     return "classify_intent"
 
 
+def route_classification_result(state: AgentState) -> str:
+    """Do not run grouping when classification failed."""
+
+    if state.get("classification_status") == "failed":
+        return "classification_error"
+
+    return "grouping"
+
+
 async def build_agent():
     try:
         workflow = StateGraph(AgentState)
@@ -65,8 +75,9 @@ async def build_agent():
         workflow.add_node("understand_query", understand_query)
         workflow.add_node("scheme_search", scheme_search_node)
         workflow.add_node("selected_scheme_retrieval",selected_scheme_retrieval_node)
-        workflow.add_node("scheme_classification",scheme_classification_node)
-        workflow.add_node("scheme_assistance_grouping",scheme_assistance_grouping_node)
+        workflow.add_node("scheme_classification", scheme_classification_node)
+        workflow.add_node("scheme_classification_error", scheme_classification_error_node)
+        workflow.add_node("scheme_assistance_grouping", scheme_assistance_grouping_node)
         workflow.add_node("scheme_response",scheme_response_node)
         workflow.add_node("selected_scheme_answer",selected_scheme_answer_node)
         workflow.add_node("general_help", general_help_node)
@@ -103,9 +114,17 @@ async def build_agent():
         # Scheme discovery
         workflow.add_edge("scheme_search","scheme_classification")
 
-        workflow.add_edge("scheme_classification","scheme_assistance_grouping")
+        workflow.add_conditional_edges(
+            "scheme_classification",
+            route_classification_result,
+            {
+                "grouping": "scheme_assistance_grouping",
+                "classification_error": "scheme_classification_error",
+            },
+        )
 
-        workflow.add_edge("scheme_assistance_grouping","scheme_response")
+        workflow.add_edge("scheme_classification_error", END)
+        workflow.add_edge("scheme_assistance_grouping", "scheme_response")
 
         workflow.add_edge("scheme_response", END)
 
