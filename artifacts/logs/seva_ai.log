@@ -1533,3 +1533,760 @@ During task with name 'scheme_response' and id 'd6ab0bf9-b5a0-cac3-5064-2e4b8b98
 2026-12-17 15:17:54,951 | INFO | agents.nodes.nodes | Structured scheme answer generated | scheme_id=VqJ_cp4BXu-iUKXq6lca | type=financial_details
 2026-12-17 15:17:55,826 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 3.8924, 'process_cpu_seconds': 0.125, 'process_cpu_percent': 3.21, 'memory_before_mb': 1147.25, 'memory_after_mb': 1147.3, 'memory_delta_mb': 0.05}
 2026-12-17 15:17:56,500 | INFO | api.routes.chat | Chat request completed | thread_id=04b627c1-616d-40d2-a2e4-67a39dd26e78
+2026-12-17 19:17:31,192 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 19:17:31,192 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 19:17:35,393 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 19:18:01,276 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 19:18:02,406 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 19:18:02,413 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 19:19:02,908 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 19:19:02,908 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 19:19:06,695 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 19:19:06,696 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 19:19:15,824 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=9.1278s
+2026-12-17 19:19:15,915 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 19:19:15,951 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=104.75s
+2026-12-17 19:19:15,951 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 19:19:17,528 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 19:19:19,442 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 19:19:20,576 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 19:20:03,934 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 19:20:05,287 | INFO | database.repositories.aws.thread_preferences | Thread preferences saved successfully.
+2026-12-17 19:20:05,288 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 19:20:06,789 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 19:20:08,239 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 19:20:08,798 | INFO | cloud.aws.postgres_ttl | Thread TTL registered | thread_id=be6d9379-7242-4fba-9720-4270033b1289 | ttl_hours=24
+2026-12-17 19:20:08,799 | INFO | api.routes.session | Anonymous session created | thread_id=be6d9379-7242-4fba-9720-4270033b1289
+2026-12-17 19:20:46,480 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 19:20:48,166 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 19:20:49,705 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 19:20:50,584 | INFO | api.routes.chat | Chat request received | thread_id=be6d9379-7242-4fba-9720-4270033b1289 | profile_available=True
+2026-12-17 19:20:50,590 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 19:20:50,590 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 19:20:51,946 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 19:20:53,369 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 19:20:54,470 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 19:20:54,487 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 19:20:55,930 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 142, 'output_tokens': 138, 'total_tokens': 280, 'output_token_details': {'reasoning': 118}}
+2026-12-17 19:20:55,930 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 19:20:56,881 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 445, 'output_tokens': 335, 'total_tokens': 780, 'output_token_details': {'reasoning': 270}}
+2026-12-17 19:20:56,881 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=financial support schemes for SC farmers in Gujarat
+2026-12-17 19:20:56,884 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Gujrat | query=financial support schemes for SC farmers in Gujarat
+2026-12-17 19:20:56,885 | INFO | agents.tools.scheme_tool | Scheme search started | state=Gujrat | query=financial support schemes for SC farmers in Gujarat
+2026-12-17 19:20:56,887 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Gujrat | query=financial support schemes for SC farmers in Gujarat | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Gujrat'}}]}]}
+2026-12-17 19:20:58,575 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Gujrat | category=None | occupation=None | chunks=30 | schemes=26 | latency=1.6871s
+2026-12-17 19:20:59,080 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Gujrat | category=None | occupation=None | filtered_chunks=5123 | retrieved_chunks=100 | schemes=73 | latency=0.5040s
+2026-12-17 19:20:59,107 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=26 | bm25=73 | fused=91
+2026-12-17 19:20:59,273 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=91 | profiles=91 | latency=0.1628s
+2026-12-17 19:21:00,404 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=91 | returned=10 | api_latency=1.1254s | total_latency=1.1255s | retries=0
+2026-12-17 19:21:00,405 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=26 | bm25=73 | rrf=91 | profiles=91 | cohere=10 | final=10 | method=cohere
+2026-12-17 19:21:00,406 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Gujrat | candidates=10 | method=cohere
+2026-12-17 19:21:00,407 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-17 19:21:00,410 | INFO | agents.nodes.nodes | Scheme classification started | query=i want financial support | candidates=10
+2026-12-17 19:21:06,702 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1651, 'output_tokens': 2755, 'total_tokens': 4406, 'output_token_details': {'reasoning': 2221}}
+2026-12-17 19:21:06,703 | INFO | agents.nodes.nodes | Scheme classification completed | direct=5 | related=3 | not_relevant=2
+2026-12-17 19:21:06,868 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 5.000000 seconds
+2026-12-17 19:21:11,916 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 1.000000 seconds
+2026-12-17 19:21:21,742 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 4474, 'output_tokens': 3921, 'total_tokens': 8395, 'output_token_details': {'reasoning': 1802}}
+2026-12-17 19:21:21,743 | INFO | agents.nodes.nodes | Scheme response generated | direct=5 | related=3 | displayed=8
+2026-12-17 19:21:22,301 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 27.812, 'process_cpu_seconds': 2.5156, 'process_cpu_percent': 9.05, 'memory_before_mb': 1144.88, 'memory_after_mb': 1161.43, 'memory_delta_mb': 16.55}
+2026-12-17 19:21:22,838 | INFO | api.routes.chat | Chat request completed | thread_id=be6d9379-7242-4fba-9720-4270033b1289
+2026-12-17 19:25:40,799 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 19:25:42,496 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 19:25:44,244 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 19:25:45,810 | INFO | api.routes.chat | Chat request received | thread_id=be6d9379-7242-4fba-9720-4270033b1289 | profile_available=True
+2026-12-17 19:25:47,346 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 147, 'output_tokens': 112, 'total_tokens': 259, 'output_token_details': {'reasoning': 95}}
+2026-12-17 19:25:47,346 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 19:25:48,460 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 450, 'output_tokens': 338, 'total_tokens': 788, 'output_token_details': {'reasoning': 271}}
+2026-12-17 19:25:48,461 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=financial assistance schemes for SC farmers in Gujarat
+2026-12-17 19:25:48,463 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Gujrat | query=financial assistance schemes for SC farmers in Gujarat
+2026-12-17 19:25:48,465 | INFO | agents.tools.scheme_tool | Scheme search started | state=Gujrat | query=financial assistance schemes for SC farmers in Gujarat
+2026-12-17 19:25:48,465 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Gujrat | query=financial assistance schemes for SC farmers in Gujarat | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Gujrat'}}]}]}
+2026-12-17 19:25:48,727 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Gujrat | category=None | occupation=None | chunks=30 | schemes=26 | latency=0.2614s
+2026-12-17 19:25:49,282 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Gujrat | category=None | occupation=None | filtered_chunks=5123 | retrieved_chunks=100 | schemes=71 | latency=0.5535s
+2026-12-17 19:25:49,312 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=26 | bm25=71 | fused=86
+2026-12-17 19:25:49,461 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=86 | profiles=86 | latency=0.1461s
+2026-12-17 19:25:50,539 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=86 | returned=10 | api_latency=1.0717s | total_latency=1.0718s | retries=0
+2026-12-17 19:25:50,540 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=26 | bm25=71 | rrf=86 | profiles=86 | cohere=10 | final=10 | method=cohere
+2026-12-17 19:25:50,540 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Gujrat | candidates=10 | method=cohere
+2026-12-17 19:25:50,541 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-17 19:25:50,544 | INFO | agents.nodes.nodes | Scheme classification started | query=i am a farmer, i want financial support | candidates=10
+2026-12-17 19:25:54,602 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1598, 'output_tokens': 1676, 'total_tokens': 3274, 'output_token_details': {'reasoning': 1097}}
+2026-12-17 19:25:54,602 | INFO | agents.nodes.nodes | Scheme classification completed | direct=1 | related=3 | not_relevant=6
+2026-12-17 19:25:54,773 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 14.000000 seconds
+2026-12-17 19:26:12,889 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 2610, 'output_tokens': 1685, 'total_tokens': 4295, 'output_token_details': {'reasoning': 749}}
+2026-12-17 19:26:12,890 | INFO | agents.nodes.nodes | Scheme response generated | direct=1 | related=3 | displayed=4
+2026-12-17 19:26:14,160 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 28.3483, 'process_cpu_seconds': 2.1562, 'process_cpu_percent': 7.61, 'memory_before_mb': 1161.38, 'memory_after_mb': 1163.18, 'memory_delta_mb': 1.8}
+2026-12-17 19:26:15,113 | INFO | api.routes.chat | Chat request completed | thread_id=be6d9379-7242-4fba-9720-4270033b1289
+2026-12-17 20:19:21,135 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 20:19:23,779 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 20:19:32,496 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 20:19:36,119 | INFO | cloud.aws.postgres_ttl | Expired thread deleted | thread_id=9c61df39-0847-41af-bf79-4dbfc31e731f
+2026-12-17 20:19:37,598 | INFO | cloud.aws.postgres_ttl | Expired thread deleted | thread_id=af1f71d7-fb0a-4a2d-a57a-2a63dbef4fdf
+2026-12-17 20:19:38,003 | INFO | cloud.aws.postgres_ttl | PostgreSQL TTL cleanup completed | deleted=2 | found=2
+2026-12-17 20:50:43,885 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 20:50:43,885 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 20:50:58,233 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 20:50:58,233 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 20:51:01,141 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 20:51:07,770 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 20:51:08,959 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 20:51:08,959 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 20:51:26,522 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 20:51:26,523 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 20:51:27,635 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 20:51:27,635 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 20:51:36,433 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=8.7912s
+2026-12-17 20:51:36,540 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 20:51:36,584 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=38.35s
+2026-12-17 20:51:36,584 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 20:51:38,266 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 20:51:41,040 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 20:51:42,433 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 21:05:16,463 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 21:05:16,463 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 21:05:30,275 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 21:05:30,275 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:05:32,699 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:05:57,591 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:05:58,737 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 21:05:58,737 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 21:06:14,651 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 21:06:14,651 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 21:06:15,807 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 21:06:15,807 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 21:06:22,525 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=6.7151s
+2026-12-17 21:06:22,595 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 21:06:22,634 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=52.35s
+2026-12-17 21:06:22,634 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:06:23,893 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:06:25,773 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:06:27,098 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 21:09:23,735 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 21:09:25,061 | INFO | database.repositories.aws.thread_preferences | Thread preferences saved successfully.
+2026-12-17 21:09:25,061 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:09:26,516 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:09:28,139 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:09:28,726 | INFO | cloud.aws.postgres_ttl | Thread TTL registered | thread_id=a1e1e514-c4b7-4783-a22b-b37e336d9815 | ttl_hours=24
+2026-12-17 21:09:28,727 | INFO | api.routes.session | Anonymous session created | thread_id=a1e1e514-c4b7-4783-a22b-b37e336d9815
+2026-12-17 21:13:14,391 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:13:16,120 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:13:18,039 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:13:19,490 | INFO | api.routes.chat | Chat request received | thread_id=a1e1e514-c4b7-4783-a22b-b37e336d9815 | profile_available=True
+2026-12-17 21:13:19,490 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 21:13:19,490 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:13:21,234 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:13:22,777 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:13:23,913 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 21:13:23,931 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 21:13:25,580 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 142, 'output_tokens': 138, 'total_tokens': 280, 'output_token_details': {'reasoning': 118}}
+2026-12-17 21:13:25,580 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 21:13:26,752 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 443, 'output_tokens': 308, 'total_tokens': 751, 'output_token_details': {'reasoning': 243}}
+2026-12-17 21:13:26,753 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:13:26,756 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Gujarat | query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:13:26,758 | INFO | agents.tools.scheme_tool | Scheme search started | state=Gujarat | query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:13:26,759 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Gujarat | query=financial support schemes for SC farmer in Gujarat | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Gujarat'}}]}]}
+2026-12-17 21:13:27,206 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Gujarat | category=SC | occupation=farmer | chunks=30 | schemes=25 | latency=0.4474s
+2026-12-17 21:13:28,148 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Gujarat | category_context=SC | occupation_context=farmer | indexed=25017 | geographically_filtered=7869 | retrieved_chunks=100 | schemes=77 | latency=0.9405s
+2026-12-17 21:13:28,196 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=25 | bm25=77 | fused=95
+2026-12-17 21:13:28,323 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=95 | profiles=95 | latency=0.1290s
+2026-12-17 21:13:31,261 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=95 | returned=10 | api_latency=2.9202s | total_latency=2.9203s | retries=0
+2026-12-17 21:13:31,261 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=25 | bm25=77 | rrf=95 | profiles=95 | cohere=10 | final=10 | method=cohere
+2026-12-17 21:13:31,261 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Gujarat | candidates=10 | method=cohere
+2026-12-17 21:13:31,261 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-17 21:13:31,265 | INFO | agents.nodes.nodes | Scheme classification started | query=i want financial support | candidates=10
+2026-12-17 21:13:35,555 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1650, 'output_tokens': 1592, 'total_tokens': 3242, 'output_token_details': {'reasoning': 1060}}
+2026-12-17 21:13:35,555 | INFO | agents.nodes.nodes | Scheme classification completed | direct=10 | related=0 | not_relevant=0
+2026-12-17 21:13:45,645 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 4404, 'output_tokens': 4436, 'total_tokens': 8840, 'output_token_details': {'reasoning': 2083}}
+2026-12-17 21:13:45,647 | INFO | agents.nodes.nodes | Scheme response generated | direct=10 | related=0 | displayed=10
+2026-12-17 21:13:46,523 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 22.5913, 'process_cpu_seconds': 2.7969, 'process_cpu_percent': 12.38, 'memory_before_mb': 1145.1, 'memory_after_mb': 1165.2, 'memory_delta_mb': 20.1}
+2026-12-17 21:13:47,100 | INFO | api.routes.chat | Chat request completed | thread_id=a1e1e514-c4b7-4783-a22b-b37e336d9815
+2026-12-17 21:32:58,680 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 21:32:58,680 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 21:33:12,204 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 21:33:12,207 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:33:14,760 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:33:20,364 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:33:21,490 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 21:33:21,496 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 21:33:38,871 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 21:33:38,872 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 21:33:40,153 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 21:33:40,153 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 21:33:47,340 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=7.1865s
+2026-12-17 21:33:47,417 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 21:33:47,451 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=35.24s
+2026-12-17 21:33:47,452 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:33:48,828 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:33:50,848 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:33:52,157 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 21:38:41,527 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 21:38:42,814 | INFO | database.repositories.aws.thread_preferences | Thread preferences saved successfully.
+2026-12-17 21:38:42,814 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:38:44,278 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:38:47,362 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:38:47,936 | INFO | cloud.aws.postgres_ttl | Thread TTL registered | thread_id=7c764039-612a-44bc-bf47-3da1bd540d37 | ttl_hours=24
+2026-12-17 21:38:47,937 | INFO | api.routes.session | Anonymous session created | thread_id=7c764039-612a-44bc-bf47-3da1bd540d37
+2026-12-17 21:39:33,826 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:39:35,287 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:39:37,150 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:39:37,989 | INFO | api.routes.chat | Chat request received | thread_id=7c764039-612a-44bc-bf47-3da1bd540d37 | profile_available=True
+2026-12-17 21:39:37,994 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 21:39:37,995 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:39:39,457 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:39:41,344 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:39:42,488 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 21:39:42,503 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 21:39:44,122 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 142, 'output_tokens': 138, 'total_tokens': 280, 'output_token_details': {'reasoning': 118}}
+2026-12-17 21:39:44,123 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 21:39:44,965 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 443, 'output_tokens': 308, 'total_tokens': 751, 'output_token_details': {'reasoning': 243}}
+2026-12-17 21:39:44,966 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:39:44,969 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Gujarat | query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:39:44,970 | INFO | agents.tools.scheme_tool | Scheme search started | state=Gujarat | query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:39:44,971 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Gujarat | query=financial support schemes for SC farmer in Gujarat | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Gujarat'}}]}]}
+2026-12-17 21:39:45,251 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Gujarat | category=SC | occupation=farmer | chunks=30 | schemes=25 | latency=0.2803s
+2026-12-17 21:39:46,021 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Gujarat | category_context=SC | occupation_context=farmer | indexed=25017 | geographically_filtered=7869 | retrieved_chunks=100 | schemes=77 | latency=0.7689s
+2026-12-17 21:39:46,063 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=25 | bm25=77 | fused=95
+2026-12-17 21:39:46,178 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=95 | profiles=95 | latency=0.1133s
+2026-12-17 21:39:47,146 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=95 | returned=10 | api_latency=0.9636s | total_latency=0.9636s | retries=0
+2026-12-17 21:39:47,147 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=25 | bm25=77 | rrf=95 | profiles=95 | cohere=10 | final=10 | method=cohere
+2026-12-17 21:39:47,148 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Gujarat | candidates=10 | method=cohere
+2026-12-17 21:39:47,149 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-17 21:39:47,151 | INFO | agents.nodes.nodes | Scheme classification started | original_query=i want financial support | rewritten_query=financial support schemes for SC farmer in Gujarat | state=Gujarat | category=SC | occupation=farmer | candidates=10
+2026-12-17 21:39:50,477 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1687, 'output_tokens': 1200, 'total_tokens': 2887, 'output_token_details': {'reasoning': 702}}
+2026-12-17 21:39:50,477 | INFO | agents.nodes.nodes | Scheme classification completed | direct=10 | related=0 | not_relevant=0
+2026-12-17 21:39:59,827 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 4372, 'output_tokens': 4147, 'total_tokens': 8519, 'output_token_details': {'reasoning': 1921}}
+2026-12-17 21:39:59,828 | INFO | agents.nodes.nodes | Scheme response generated | direct=10 | related=0 | displayed=10
+2026-12-17 21:40:00,466 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 17.9625, 'process_cpu_seconds': 2.5, 'process_cpu_percent': 13.92, 'memory_before_mb': 1148.19, 'memory_after_mb': 1165.54, 'memory_delta_mb': 17.36}
+2026-12-17 21:40:01,014 | INFO | api.routes.chat | Chat request completed | thread_id=7c764039-612a-44bc-bf47-3da1bd540d37
+2026-12-17 21:42:35,436 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 21:42:35,436 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 21:42:47,344 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 21:42:47,345 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:42:48,680 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:42:52,258 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:42:53,355 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 21:42:53,363 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 21:43:12,012 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 21:43:12,013 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 21:43:13,168 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 21:43:13,168 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 21:43:20,460 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=7.2918s
+2026-12-17 21:43:20,529 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 21:43:20,579 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=33.23s
+2026-12-17 21:43:20,579 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:43:23,579 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:43:25,563 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:43:26,654 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 21:44:07,072 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:44:08,632 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:44:10,185 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:44:10,860 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 21:44:12,200 | INFO | api.routes.chat | Chat request received | thread_id=7c764039-612a-44bc-bf47-3da1bd540d37 | profile_available=True
+2026-12-17 21:44:12,207 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 21:44:12,208 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:44:13,698 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:44:15,188 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:44:16,332 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 21:44:16,351 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 21:44:18,961 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 142, 'output_tokens': 138, 'total_tokens': 280, 'output_token_details': {'reasoning': 118}}
+2026-12-17 21:44:18,961 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 21:44:19,881 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 443, 'output_tokens': 308, 'total_tokens': 751, 'output_token_details': {'reasoning': 243}}
+2026-12-17 21:44:19,882 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:44:19,884 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Gujarat | query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:44:19,887 | INFO | agents.tools.scheme_tool | Scheme search started | state=Gujarat | query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:44:19,888 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Gujarat | query=financial support schemes for SC farmer in Gujarat | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Gujarat'}}]}]}
+2026-12-17 21:44:20,174 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Gujarat | category=SC | occupation=farmer | chunks=30 | schemes=25 | latency=0.2860s
+2026-12-17 21:44:20,963 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Gujarat | category_context=SC | occupation_context=farmer | indexed=25017 | geographically_filtered=7869 | retrieved_chunks=100 | schemes=77 | latency=0.7868s
+2026-12-17 21:44:21,026 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=25 | bm25=77 | fused=95
+2026-12-17 21:44:21,164 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=95 | profiles=95 | latency=0.1208s
+2026-12-17 21:44:21,846 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=95 | returned=10 | api_latency=0.6739s | total_latency=0.6740s | retries=0
+2026-12-17 21:44:21,847 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=25 | bm25=77 | rrf=95 | profiles=95 | cohere=10 | final=10 | method=cohere
+2026-12-17 21:44:21,847 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Gujarat | candidates=10 | method=cohere
+2026-12-17 21:44:21,848 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-17 21:44:21,851 | INFO | agents.nodes.nodes | Scheme classification started | original_query=i want financial support | rewritten_query=financial support schemes for SC farmer in Gujarat | state=Gujarat | category=SC | occupation=farmer | candidates=10
+2026-12-17 21:44:25,949 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1677, 'output_tokens': 1562, 'total_tokens': 3239, 'output_token_details': {'reasoning': 1065}}
+2026-12-17 21:44:25,950 | INFO | agents.nodes.nodes | Scheme classification completed | direct=6 | related=4 | not_relevant=0
+2026-12-17 21:44:26,072 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 6.000000 seconds
+2026-12-17 21:44:32,190 | WARNING | generation.llm.llm | LLM provider failed: groq: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01jvs1s1wvf6dascjvb1hnywth` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8516, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-12-17 21:44:32,194 | WARNING | google_genai._api_client | Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-12-17 21:44:32,348 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-12-17 21:44:46,261 | INFO | google_genai._api_client | Retrying google.genai._api_client.BaseApiClient._request_once in 1.37 seconds as it raised ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}.
+2026-12-17 21:44:49,632 | INFO | google_genai._api_client | Retrying google.genai._api_client.BaseApiClient._request_once in 2.94 seconds as it raised ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}.
+2026-12-17 21:44:56,035 | INFO | google_genai._api_client | Retrying google.genai._api_client.BaseApiClient._request_once in 4.4 seconds as it raised ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}.
+2026-12-17 21:45:10,297 | INFO | google_genai._api_client | Retrying google.genai._api_client.BaseApiClient._request_once in 8.75 seconds as it raised ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}.
+2026-12-17 21:45:21,746 | INFO | google_genai._api_client | Retrying google.genai._api_client.BaseApiClient._request_once in 16.4 seconds as it raised ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}.
+2026-12-17 21:45:49,924 | WARNING | generation.llm.llm | LLM provider failed: gemini: GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-12-17 21:45:49,989 | ERROR | agents.nodes.nodes | Scheme response generation failed.
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 938, in scheme_response_node
+    raw_response = invoke_llm(prompt).content
+                   ^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\generation\llm\llm.py", line 128, in invoke_llm
+    raise RuntimeError(
+RuntimeError: All configured LLM providers failed: groq: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01jvs1s1wvf6dascjvb1hnywth` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8516, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}} | gemini: GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+2026-12-17 21:45:50,271 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 93.9199, 'process_cpu_seconds': 2.6406, 'process_cpu_percent': 2.81, 'memory_before_mb': 1143.56, 'memory_after_mb': 1162.22, 'memory_delta_mb': 18.66}
+2026-12-17 21:45:50,343 | ERROR | agents.graphs.graph | Agent execution failed.
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\graphs\graph.py", line 182, in run_agent
+    result = await _agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4177, in ainvoke
+    async for chunk in self.astream(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3528, in astream
+    async for _ in runner.atick(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 395, in atick
+    await arun_with_retry(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 738, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 836, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 554, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 707, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 698, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 938, in scheme_response_node
+    raw_response = invoke_llm(prompt).content
+                   ^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\generation\llm\llm.py", line 128, in invoke_llm
+    raise RuntimeError(
+RuntimeError: All configured LLM providers failed: groq: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01jvs1s1wvf6dascjvb1hnywth` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8516, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}} | gemini: GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+During task with name 'scheme_response' and id 'd007da9e-77be-2720-8820-0923700902a8'
+2026-12-17 21:45:50,895 | ERROR | api.routes.chat | Chat request failed | thread_id=7c764039-612a-44bc-bf47-3da1bd540d37
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\api\routes\chat.py", line 53, in chat
+    result = await run_agent(
+             ^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\graphs\graph.py", line 182, in run_agent
+    result = await _agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4177, in ainvoke
+    async for chunk in self.astream(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3528, in astream
+    async for _ in runner.atick(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 395, in atick
+    await arun_with_retry(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 738, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 836, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 554, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 707, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 698, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 938, in scheme_response_node
+    raw_response = invoke_llm(prompt).content
+                   ^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\generation\llm\llm.py", line 128, in invoke_llm
+    raise RuntimeError(
+RuntimeError: All configured LLM providers failed: groq: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01jvs1s1wvf6dascjvb1hnywth` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8516, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}} | gemini: GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+During task with name 'scheme_response' and id 'd007da9e-77be-2720-8820-0923700902a8'
+2026-12-17 21:46:12,968 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 21:46:12,968 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 21:46:26,767 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 21:46:26,767 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:46:28,023 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:46:31,136 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:46:32,229 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 21:46:32,229 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 21:46:47,800 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 21:46:47,800 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 21:46:48,959 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 21:46:48,959 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 21:46:55,825 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=6.8616s
+2026-12-17 21:46:55,919 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 21:46:55,972 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=29.20s
+2026-12-17 21:46:55,972 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:46:57,473 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:46:58,978 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:47:00,106 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 21:48:35,453 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:48:36,914 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:48:38,823 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:48:39,438 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 21:48:40,682 | INFO | api.routes.chat | Chat request received | thread_id=7c764039-612a-44bc-bf47-3da1bd540d37 | profile_available=True
+2026-12-17 21:48:40,682 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 21:48:40,682 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:48:42,080 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:48:43,695 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:48:44,795 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 21:48:44,810 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 21:48:46,918 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 142, 'output_tokens': 138, 'total_tokens': 280, 'output_token_details': {'reasoning': 118}}
+2026-12-17 21:48:46,919 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 21:48:47,715 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 443, 'output_tokens': 296, 'total_tokens': 739, 'output_token_details': {'reasoning': 231}}
+2026-12-17 21:48:47,715 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=financial support schemes for SC farmers in Gujarat
+2026-12-17 21:48:47,718 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Gujarat | query=financial support schemes for SC farmers in Gujarat
+2026-12-17 21:48:47,719 | INFO | agents.tools.scheme_tool | Scheme search started | state=Gujarat | query=financial support schemes for SC farmers in Gujarat
+2026-12-17 21:48:47,720 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Gujarat | query=financial support schemes for SC farmers in Gujarat | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Gujarat'}}]}]}
+2026-12-17 21:48:47,997 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Gujarat | category=SC | occupation=farmer | chunks=30 | schemes=25 | latency=0.2799s
+2026-12-17 21:48:48,722 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Gujarat | category_context=SC | occupation_context=farmer | indexed=25017 | geographically_filtered=7869 | retrieved_chunks=100 | schemes=80 | latency=0.7285s
+2026-12-17 21:48:48,775 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=25 | bm25=80 | fused=95
+2026-12-17 21:48:48,906 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=95 | profiles=95 | latency=0.1295s
+2026-12-17 21:48:49,997 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=95 | returned=10 | api_latency=1.0827s | total_latency=1.0828s | retries=0
+2026-12-17 21:48:49,998 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=25 | bm25=80 | rrf=95 | profiles=95 | cohere=10 | final=10 | method=cohere
+2026-12-17 21:48:49,998 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Gujarat | candidates=10 | method=cohere
+2026-12-17 21:48:49,999 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-17 21:48:50,001 | INFO | agents.nodes.nodes | Scheme classification started | original_query=i want financial support | rewritten_query=financial support schemes for SC farmers in Gujarat | state=Gujarat | category=SC | occupation=farmer | candidates=10
+2026-12-17 21:48:53,137 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1679, 'output_tokens': 1644, 'total_tokens': 3323, 'output_token_details': {'reasoning': 1143}}
+2026-12-17 21:48:53,137 | INFO | agents.nodes.nodes | Scheme classification completed | direct=6 | related=2 | not_relevant=2
+2026-12-17 21:48:53,297 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 21.000000 seconds
+2026-12-17 21:49:19,464 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 3215, 'output_tokens': 3060, 'total_tokens': 6275, 'output_token_details': {'reasoning': 1333}}
+2026-12-17 21:49:19,464 | INFO | agents.nodes.nodes | Scheme response generated | direct=6 | related=2 | displayed=8
+2026-12-17 21:49:20,103 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 35.2926, 'process_cpu_seconds': 2.4062, 'process_cpu_percent': 6.82, 'memory_before_mb': 1145.48, 'memory_after_mb': 1165.52, 'memory_delta_mb': 20.04}
+2026-12-17 21:49:20,649 | INFO | api.routes.chat | Chat request completed | thread_id=7c764039-612a-44bc-bf47-3da1bd540d37
+2026-12-17 21:53:19,280 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 21:53:19,280 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 21:53:32,750 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 21:53:32,750 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:53:35,153 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:53:39,532 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:53:40,592 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 21:53:40,597 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 21:53:56,914 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 21:53:56,914 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 21:53:58,074 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 21:53:58,074 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 21:54:05,191 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=7.1303s
+2026-12-17 21:54:05,286 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 21:54:05,319 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=32.57s
+2026-12-17 21:54:05,320 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:54:06,589 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:54:08,350 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:54:09,482 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 21:54:19,968 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:54:21,862 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:54:23,415 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:54:24,012 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 21:54:25,238 | INFO | api.routes.chat | Chat request received | thread_id=7c764039-612a-44bc-bf47-3da1bd540d37 | profile_available=True
+2026-12-17 21:54:25,245 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 21:54:25,246 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:54:26,619 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:54:28,035 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:54:29,110 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 21:54:29,130 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 21:54:31,232 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 142, 'output_tokens': 138, 'total_tokens': 280, 'output_token_details': {'reasoning': 118}}
+2026-12-17 21:54:31,232 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 21:54:32,181 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 443, 'output_tokens': 320, 'total_tokens': 763, 'output_token_details': {'reasoning': 255}}
+2026-12-17 21:54:32,181 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:54:32,184 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Gujarat | query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:54:32,186 | INFO | agents.tools.scheme_tool | Scheme search started | state=Gujarat | query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:54:32,187 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Gujarat | query=financial support schemes for SC farmer in Gujarat | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Gujarat'}}]}]}
+2026-12-17 21:54:32,471 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Gujarat | category=SC | occupation=farmer | chunks=30 | schemes=25 | latency=0.2839s
+2026-12-17 21:54:33,221 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Gujarat | category_context=SC | occupation_context=farmer | indexed=25017 | geographically_filtered=7869 | retrieved_chunks=100 | schemes=77 | latency=0.7482s
+2026-12-17 21:54:33,260 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=25 | bm25=77 | fused=95
+2026-12-17 21:54:33,373 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=95 | profiles=95 | latency=0.1114s
+2026-12-17 21:54:33,982 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=95 | returned=10 | api_latency=0.6045s | total_latency=0.6045s | retries=0
+2026-12-17 21:54:33,983 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=25 | bm25=77 | rrf=95 | profiles=95 | cohere=10 | final=10 | method=cohere
+2026-12-17 21:54:33,984 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Gujarat | candidates=10 | method=cohere
+2026-12-17 21:54:33,985 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-17 21:54:33,987 | INFO | agents.nodes.nodes | Scheme classification started | original_query=i want financial support | rewritten_query=financial support schemes for SC farmer in Gujarat | state=Gujarat | category=SC | occupation=farmer | candidates=10
+2026-12-17 21:54:38,342 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1793, 'output_tokens': 1829, 'total_tokens': 3622, 'output_token_details': {'reasoning': 1316}}
+2026-12-17 21:54:38,343 | INFO | agents.nodes.nodes | Scheme classification completed | direct=10 | related=0 | not_relevant=0
+2026-12-17 21:54:38,450 | WARNING | generation.llm.llm | LLM provider failed: groq: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01jvs1s1wvf6dascjvb1hnywth` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8534, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-12-17 21:54:38,457 | WARNING | google_genai._api_client | Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-12-17 21:54:38,599 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-12-17 21:54:39,579 | INFO | google_genai._api_client | Retrying google.genai._api_client.BaseApiClient._request_once in 1.48 seconds as it raised ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}.
+2026-12-17 21:55:53,606 | WARNING | generation.llm.llm | LLM provider failed: gemini: AttributeError: 'list' object has no attribute 'strip'
+2026-12-17 21:55:53,610 | ERROR | agents.nodes.nodes | Scheme response generation failed.
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 938, in scheme_response_node
+    raw_response = invoke_llm(prompt).content
+                   ^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\generation\llm\llm.py", line 128, in invoke_llm
+    raise RuntimeError(
+RuntimeError: All configured LLM providers failed: groq: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01jvs1s1wvf6dascjvb1hnywth` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8534, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}} | gemini: AttributeError: 'list' object has no attribute 'strip'
+2026-12-17 21:55:53,882 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 84.7519, 'process_cpu_seconds': 2.6719, 'process_cpu_percent': 3.15, 'memory_before_mb': 1146.26, 'memory_after_mb': 1166.4, 'memory_delta_mb': 20.14}
+2026-12-17 21:55:53,889 | ERROR | agents.graphs.graph | Agent execution failed.
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\graphs\graph.py", line 182, in run_agent
+    result = await _agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4177, in ainvoke
+    async for chunk in self.astream(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3528, in astream
+    async for _ in runner.atick(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 395, in atick
+    await arun_with_retry(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 738, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 836, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 554, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 707, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 698, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 938, in scheme_response_node
+    raw_response = invoke_llm(prompt).content
+                   ^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\generation\llm\llm.py", line 128, in invoke_llm
+    raise RuntimeError(
+RuntimeError: All configured LLM providers failed: groq: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01jvs1s1wvf6dascjvb1hnywth` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8534, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}} | gemini: AttributeError: 'list' object has no attribute 'strip'
+During task with name 'scheme_response' and id '3910f2d3-1a28-2b62-d9fe-e2439aedb006'
+2026-12-17 21:55:54,446 | ERROR | api.routes.chat | Chat request failed | thread_id=7c764039-612a-44bc-bf47-3da1bd540d37
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\api\routes\chat.py", line 53, in chat
+    result = await run_agent(
+             ^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\graphs\graph.py", line 182, in run_agent
+    result = await _agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4177, in ainvoke
+    async for chunk in self.astream(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3528, in astream
+    async for _ in runner.atick(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 395, in atick
+    await arun_with_retry(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 738, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 836, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 554, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 707, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 698, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 938, in scheme_response_node
+    raw_response = invoke_llm(prompt).content
+                   ^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\generation\llm\llm.py", line 128, in invoke_llm
+    raise RuntimeError(
+RuntimeError: All configured LLM providers failed: groq: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01jvs1s1wvf6dascjvb1hnywth` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8534, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}} | gemini: AttributeError: 'list' object has no attribute 'strip'
+During task with name 'scheme_response' and id '3910f2d3-1a28-2b62-d9fe-e2439aedb006'
+2026-12-17 21:56:00,808 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-17 21:56:00,808 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-17 21:56:14,994 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-17 21:56:15,010 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:56:16,472 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:56:18,277 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:56:19,385 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-17 21:56:19,385 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-17 21:56:35,141 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-17 21:56:35,141 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-17 21:56:36,259 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-17 21:56:36,259 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-17 21:56:42,955 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=6.6953s
+2026-12-17 21:56:43,036 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-17 21:56:43,068 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=28.06s
+2026-12-17 21:56:43,068 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:56:44,335 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:56:46,302 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:56:47,426 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-17 21:56:58,630 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:57:00,214 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:57:02,317 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:57:02,933 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-17 21:57:04,232 | INFO | api.routes.chat | Chat request received | thread_id=7c764039-612a-44bc-bf47-3da1bd540d37 | profile_available=True
+2026-12-17 21:57:04,232 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 21:57:04,232 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-17 21:57:05,488 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-17 21:57:06,973 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-17 21:57:08,073 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-17 21:57:08,106 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-17 21:57:10,452 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 142, 'output_tokens': 138, 'total_tokens': 280, 'output_token_details': {'reasoning': 118}}
+2026-12-17 21:57:10,452 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-17 21:57:11,511 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 443, 'output_tokens': 320, 'total_tokens': 763, 'input_token_details': {'cache_read': 256}, 'output_token_details': {'reasoning': 255}}
+2026-12-17 21:57:11,511 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:57:11,511 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Gujarat | query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:57:11,511 | INFO | agents.tools.scheme_tool | Scheme search started | state=Gujarat | query=financial support schemes for SC farmer in Gujarat
+2026-12-17 21:57:11,511 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Gujarat | query=financial support schemes for SC farmer in Gujarat | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Gujarat'}}]}]}
+2026-12-17 21:57:11,813 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Gujarat | category=SC | occupation=farmer | chunks=30 | schemes=25 | latency=0.3011s
+2026-12-17 21:57:12,558 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Gujarat | category_context=SC | occupation_context=farmer | indexed=25017 | geographically_filtered=7869 | retrieved_chunks=100 | schemes=77 | latency=0.7377s
+2026-12-17 21:57:12,607 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=25 | bm25=77 | fused=95
+2026-12-17 21:57:12,722 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=95 | profiles=95 | latency=0.1214s
+2026-12-17 21:57:13,417 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=95 | returned=10 | api_latency=0.6931s | total_latency=0.6931s | retries=0
+2026-12-17 21:57:13,417 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=25 | bm25=77 | rrf=95 | profiles=95 | cohere=10 | final=10 | method=cohere
+2026-12-17 21:57:13,417 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Gujarat | candidates=10 | method=cohere
+2026-12-17 21:57:13,433 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-17 21:57:13,433 | INFO | agents.nodes.nodes | Scheme classification started | original_query=i want financial support | rewritten_query=financial support schemes for SC farmer in Gujarat | state=Gujarat | category=SC | occupation=farmer | candidates=10
+2026-12-17 21:57:16,892 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1793, 'output_tokens': 1554, 'total_tokens': 3347, 'output_token_details': {'reasoning': 989}}
+2026-12-17 21:57:16,908 | INFO | agents.nodes.nodes | Scheme classification completed | direct=10 | related=0 | not_relevant=0
+2026-12-17 21:57:17,094 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 11.000000 seconds
+2026-12-17 21:57:28,444 | WARNING | generation.llm.llm | LLM provider failed: groq: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01jvs1s1wvf6dascjvb1hnywth` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8585, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-12-17 21:57:28,460 | WARNING | google_genai._api_client | Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-12-17 21:57:28,580 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-12-17 21:58:01,754 | WARNING | generation.llm.llm | LLM provider failed: gemini: AttributeError: 'list' object has no attribute 'strip'
+2026-12-17 21:58:01,770 | ERROR | agents.nodes.nodes | Scheme response generation failed.
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 938, in scheme_response_node
+    raw_response = invoke_llm(prompt).content
+                   ^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\generation\llm\llm.py", line 128, in invoke_llm
+    raise RuntimeError(
+RuntimeError: All configured LLM providers failed: groq: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01jvs1s1wvf6dascjvb1hnywth` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8585, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}} | gemini: AttributeError: 'list' object has no attribute 'strip'
+2026-12-17 21:58:02,069 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 53.9723, 'process_cpu_seconds': 2.6719, 'process_cpu_percent': 4.95, 'memory_before_mb': 1145.23, 'memory_after_mb': 1155.5, 'memory_delta_mb': 10.27}
+2026-12-17 21:58:02,086 | ERROR | agents.graphs.graph | Agent execution failed.
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\graphs\graph.py", line 182, in run_agent
+    result = await _agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4177, in ainvoke
+    async for chunk in self.astream(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3528, in astream
+    async for _ in runner.atick(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 395, in atick
+    await arun_with_retry(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 738, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 836, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 554, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 707, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 698, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 938, in scheme_response_node
+    raw_response = invoke_llm(prompt).content
+                   ^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\generation\llm\llm.py", line 128, in invoke_llm
+    raise RuntimeError(
+RuntimeError: All configured LLM providers failed: groq: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01jvs1s1wvf6dascjvb1hnywth` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8585, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}} | gemini: AttributeError: 'list' object has no attribute 'strip'
+During task with name 'scheme_response' and id '60c4d305-3137-c415-824a-34c31a18f37f'
+2026-12-17 21:58:02,663 | ERROR | api.routes.chat | Chat request failed | thread_id=7c764039-612a-44bc-bf47-3da1bd540d37
+Traceback (most recent call last):
+  File "G:\SEVA_Ai\SEVA_Ai\src\api\routes\chat.py", line 53, in chat
+    result = await run_agent(
+             ^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\graphs\graph.py", line 182, in run_agent
+    result = await _agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4177, in ainvoke
+    async for chunk in self.astream(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3528, in astream
+    async for _ in runner.atick(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 395, in atick
+    await arun_with_retry(
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 738, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 836, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 554, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 707, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\devendra\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 698, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\agents\nodes\nodes.py", line 938, in scheme_response_node
+    raw_response = invoke_llm(prompt).content
+                   ^^^^^^^^^^^^^^^^^^
+  File "G:\SEVA_Ai\SEVA_Ai\src\generation\llm\llm.py", line 128, in invoke_llm
+    raise RuntimeError(
+RuntimeError: All configured LLM providers failed: groq: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01jvs1s1wvf6dascjvb1hnywth` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8585, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}} | gemini: AttributeError: 'list' object has no attribute 'strip'
+During task with name 'scheme_response' and id '60c4d305-3137-c415-824a-34c31a18f37f'
+2026-12-18 10:19:41,597 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-18 10:19:41,597 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-18 10:19:42,974 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-18 10:20:08,892 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-18 10:20:10,277 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-18 10:20:10,290 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-18 10:21:05,430 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-18 10:21:05,431 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-18 10:21:09,338 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-18 10:21:09,338 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-18 10:21:18,096 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=8.7527s
+2026-12-18 10:21:18,179 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-18 10:21:18,211 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=96.60s
+2026-12-18 10:21:18,211 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-18 10:21:19,495 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-18 10:21:21,494 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-18 10:21:22,650 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-18 10:22:50,069 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-18 10:22:51,503 | INFO | database.repositories.aws.thread_preferences | Thread preferences saved successfully.
+2026-12-18 10:22:51,503 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-18 10:22:53,051 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-18 10:22:54,586 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-18 10:22:55,157 | INFO | cloud.aws.postgres_ttl | Thread TTL registered | thread_id=3621e657-504c-4ccf-8b0b-7b92dcd55402 | ttl_hours=24
+2026-12-18 10:22:55,158 | INFO | api.routes.session | Anonymous session created | thread_id=3621e657-504c-4ccf-8b0b-7b92dcd55402
+2026-12-18 10:26:25,953 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-18 10:26:28,529 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-18 10:26:30,128 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-18 10:26:31,631 | INFO | api.routes.chat | Chat request received | thread_id=3621e657-504c-4ccf-8b0b-7b92dcd55402 | profile_available=True
+2026-12-18 10:26:31,648 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-18 10:26:31,648 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-18 10:26:33,135 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-18 10:26:34,612 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-18 10:26:35,680 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-18 10:26:35,698 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-18 10:26:37,214 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 146, 'output_tokens': 129, 'total_tokens': 275, 'output_token_details': {'reasoning': 112}}
+2026-12-18 10:26:37,214 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-18 10:26:38,169 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 448, 'output_tokens': 243, 'total_tokens': 691, 'output_token_details': {'reasoning': 176}}
+2026-12-18 10:26:38,171 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=government financial assistance schemes for OBC farmers in Delhi
+2026-12-18 10:26:38,174 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Delhi | query=government financial assistance schemes for OBC farmers in Delhi
+2026-12-18 10:26:38,176 | INFO | agents.tools.scheme_tool | Scheme search started | state=Delhi | query=government financial assistance schemes for OBC farmers in Delhi
+2026-12-18 10:26:38,177 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Delhi | query=government financial assistance schemes for OBC farmers in Delhi | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Delhi'}}]}]}
+2026-12-18 10:26:39,867 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Delhi | category=OBC | occupation=farmer | chunks=30 | schemes=25 | latency=1.6895s
+2026-12-18 10:26:40,492 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Delhi | category_context=OBC | occupation_context=farmer | indexed=25017 | geographically_filtered=5385 | retrieved_chunks=100 | schemes=61 | latency=0.6237s
+2026-12-18 10:26:40,524 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=25 | bm25=61 | fused=73
+2026-12-18 10:26:40,670 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=73 | profiles=73 | latency=0.1432s
+2026-12-18 10:26:41,507 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=73 | returned=10 | api_latency=0.8292s | total_latency=0.8292s | retries=0
+2026-12-18 10:26:41,508 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=25 | bm25=61 | rrf=73 | profiles=73 | cohere=10 | final=10 | method=cohere
+2026-12-18 10:26:41,508 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Delhi | candidates=10 | method=cohere
+2026-12-18 10:26:41,509 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-18 10:26:41,513 | INFO | agents.nodes.nodes | Scheme classification started | original_query=is there any government scheme for financial help | rewritten_query=government financial assistance schemes for OBC farmers in Delhi | state=Delhi | category=OBC | occupation=farmer | candidates=10
+2026-12-18 10:26:45,258 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1926, 'output_tokens': 1525, 'total_tokens': 3451, 'output_token_details': {'reasoning': 984}}
+2026-12-18 10:26:45,259 | INFO | agents.nodes.nodes | Scheme classification completed | direct=0 | related=2 | not_relevant=8
+2026-12-18 10:26:47,916 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 1430, 'output_tokens': 1023, 'total_tokens': 2453, 'output_token_details': {'reasoning': 453}}
+2026-12-18 10:26:47,932 | INFO | agents.nodes.nodes | Scheme response generated | direct=0 | related=2 | displayed=2
+2026-12-18 10:26:48,493 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 12.7931, 'process_cpu_seconds': 2.6406, 'process_cpu_percent': 20.64, 'memory_before_mb': 1144.58, 'memory_after_mb': 1160.82, 'memory_delta_mb': 16.25}
+2026-12-18 10:26:49,076 | INFO | api.routes.chat | Chat request completed | thread_id=3621e657-504c-4ccf-8b0b-7b92dcd55402
+2026-12-18 11:21:24,983 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-18 11:21:28,038 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-18 11:21:35,026 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-18 11:21:36,136 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-18 11:55:03,415 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-18 11:55:03,416 | INFO | seva_ai | SEVA_Ai application shutdown completed

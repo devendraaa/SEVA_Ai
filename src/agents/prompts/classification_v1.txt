@@ -4,8 +4,13 @@ TASK:
 Classify retrieved government schemes according to their relevance
 to the user's original query.
 
-USER QUERY:
-{user_query}
+REWRITTEN QUERY:
+{rewritten_query}
+
+USER PROFILE:
+- State: {user_state}
+- Social Category: {user_category}
+- Occupation: {user_occupation}
 
 CANDIDATE SCHEMES:
 {candidates}

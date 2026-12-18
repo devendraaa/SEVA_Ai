@@ -626,16 +626,24 @@ def _validate_classification(
 
     return result
 
+
 def scheme_classification_node(state: AgentState) -> dict:
     """
-    Classify retrieved schemes into direct, related and irrelevant groups.
+    Classify retrieved schemes using the original query,
+    rewritten query and saved user profile.
     """
 
-    query = state.get("query", "")
+    original_query = state.get("query", "")
+    rewritten_query = state.get("rewritten_query", "")
+
+    user_state = state.get("user_state")
+    user_category = state.get("user_category")
+    user_occupation = state.get("user_occupation")
+
     candidates = state.get("scheme_candidates", [])
 
     try:
-        if not query.strip():
+        if not isinstance(original_query, str) or not original_query.strip():
             raise ValueError("Original user query is missing.")
 
         if not isinstance(candidates, list):
@@ -681,14 +689,36 @@ def scheme_classification_node(state: AgentState) -> dict:
             )
 
         logger.info(
-            "Scheme classification started | query=%s | candidates=%d",
-            query,
+            "Scheme classification started | original_query=%s | "
+            "rewritten_query=%s | state=%s | category=%s | "
+            "occupation=%s | candidates=%d",
+            original_query,
+            rewritten_query,
+            user_state,
+            user_category,
+            user_occupation,
             len(classification_inputs),
         )
 
-        prompt = load_prompt("classification_v1.txt")
+        # Load classification prompt.
+        prompt = load_prompt("classification_v3.txt")
 
-        prompt = prompt.replace("{user_query}", query)
+        prompt = prompt.replace(
+            "{rewritten_query}",
+            rewritten_query or original_query,
+        )
+        prompt = prompt.replace(
+            "{user_state}",
+            user_state or "Not provided",
+        )
+        prompt = prompt.replace(
+            "{user_category}",
+            user_category or "Not provided",
+        )
+        prompt = prompt.replace(
+            "{user_occupation}",
+            user_occupation or "Not provided",
+        )
         prompt = prompt.replace(
             "{candidates}",
             json.dumps(
@@ -701,13 +731,19 @@ def scheme_classification_node(state: AgentState) -> dict:
         with trace_span(
             name="scheme-classification",
             input_data={
-                "user_query": query,
+                "original_query": original_query,
+                "rewritten_query": rewritten_query,
+                "user_profile": {
+                    "state": user_state,
+                    "category": user_category,
+                    "occupation": user_occupation,
+                },
                 "candidates": classification_inputs,
             },
             metadata={
                 "classification_method": "llm",
                 "candidate_count": len(classification_inputs),
-                "experiment_version": "scheme-classification-v1",
+                "experiment_version": "scheme-classification-v2",
             },
         ) as span:
 
@@ -995,7 +1031,6 @@ def scheme_response_node(state: AgentState) -> dict:
     except Exception:
         logger.exception("Scheme response generation failed.")
         raise
-
 
 def general_help_node(state: AgentState) -> dict:
     try:

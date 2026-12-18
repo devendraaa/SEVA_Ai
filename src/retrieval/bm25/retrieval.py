@@ -1,4 +1,5 @@
 
+import json
 import logging
 import re
 import time
@@ -21,77 +22,93 @@ def build_bm25_retriever(discovery_db) -> BM25Retriever:
 
     start_time = time.perf_counter()
 
-    data = discovery_db.get(
-        include=["documents", "metadatas"],
-    )
-
-    documents = [
-        Document(
-            page_content=content,
-            metadata=metadata or {},
+    try:
+        data = discovery_db.get(
+            include=["documents", "metadatas"],
         )
-        for content, metadata in zip(
-            data["documents"],
-            data["metadatas"],
+
+        documents = [
+            Document(
+                page_content=content,
+                metadata=metadata or {},
+            )
+            for content, metadata in zip(
+                data["documents"],
+                data["metadatas"],
+            )
+            if content
+        ]
+
+        if not documents:
+            raise ValueError(
+                "Discovery collection contains no documents."
+            )
+
+        retriever = BM25Retriever.from_documents(
+            documents,
+            k=min(BM25_K, len(documents)),
+            preprocess_func=bm25_tokenize,
         )
-        if content
-    ]
 
-    if not documents:
-        raise ValueError("Discovery collection contains no documents.")
+        logger.info(
+            "BM25 index built | documents=%d | latency=%.4fs",
+            len(documents),
+            time.perf_counter() - start_time,
+        )
 
-    retriever = BM25Retriever.from_documents(
-        documents,
-        k=min(BM25_K, len(documents)),
-        preprocess_func=bm25_tokenize,
-    )
+        return retriever
 
-    logger.info(
-        "BM25 index built | documents=%d | latency=%.4fs",
-        len(documents),
-        time.perf_counter() - start_time,
-    )
-
-    return retriever
+    except Exception:
+        logger.exception("BM25 index initialization failed.")
+        raise
 
 
-def _matches_profile(
+def _normalize_states(value) -> list[str]:
+    """Normalize Chroma state metadata into a list."""
+
+    if isinstance(value, list):
+        return [str(item).strip() for item in value]
+
+    if isinstance(value, str):
+        value = value.strip()
+
+        if not value:
+            return []
+
+        try:
+            parsed = json.loads(value)
+
+            if isinstance(parsed, list):
+                return [str(item).strip() for item in parsed]
+
+        except json.JSONDecodeError:
+            pass
+
+        return [value]
+
+    return []
+
+
+def _matches_geography(
     metadata: dict,
     user_state: str,
-    user_category: str | None = None,
-    user_occupation: str | None = None,
 ) -> bool:
-    """Check whether a document matches the user's compact metadata."""
+    """Allow Central schemes and schemes from the user's state."""
 
-    level = metadata.get("level")
+    level = str(metadata.get("level") or "").strip().lower()
 
-    # Geographic eligibility: Central + user's State
-    geographic_match = (
-        level == "Central"
-        or (
-            level == "State"
-            and user_state in (metadata.get("states") or [])
-        )
-    )
+    if level == "central":
+        return True
 
-    if not geographic_match:
+    if level != "state":
         return False
 
-    # Social category eligibility
-    if user_category:
-        categories = metadata.get("social_categories") or []
+    states = _normalize_states(metadata.get("states"))
 
-        if user_category.upper() not in categories:
-            return False
-
-    # Occupation eligibility
-    if user_occupation:
-        occupations = metadata.get("occupation") or []
-
-        if user_occupation.lower() not in occupations:
-            return False
-
-    return True
+    return any(
+        state.casefold() == user_state.strip().casefold()
+        for state in states
+    )
 
 
 def retrieve_bm25_schemes(
@@ -102,33 +119,35 @@ def retrieve_bm25_schemes(
     user_occupation: str | None = None,
     k: int = BM25_K,
 ) -> dict:
-    """Retrieve profile-filtered schemes from the BM25 index."""
+    """Retrieve geographically eligible schemes using BM25."""
 
     start_time = time.perf_counter()
 
     try:
-        if not user_state or not user_state.strip():
-            raise ValueError("user_state is required for BM25 retrieval.")
+        if not query or not query.strip():
+            raise ValueError("BM25 query cannot be empty.")
 
-        # Filter the already indexed documents for this user profile.
+        if not user_state or not user_state.strip():
+            raise ValueError("User state is required for BM25 retrieval.")
+
+        # Only geographic filtering is applied here.
+        # Category and occupation remain relevance context,
+        # not strict metadata eligibility filters.
         filtered_documents = [
             doc
             for doc in bm25_retriever.docs
-            if _matches_profile(
+            if _matches_geography(
                 metadata=doc.metadata,
-                user_state=user_state.strip(),
-                user_category=user_category,
-                user_occupation=user_occupation,
+                user_state=user_state,
             )
         ]
 
         if not filtered_documents:
-            logger.info(
-                "BM25 retrieval found no profile matches | "
-                "state=%s | category=%s | occupation=%s",
+            logger.warning(
+                "BM25 found no geographically eligible documents | "
+                "state=%s | indexed_documents=%d",
                 user_state,
-                user_category,
-                user_occupation,
+                len(bm25_retriever.docs),
             )
 
             return {
@@ -138,7 +157,6 @@ def retrieve_bm25_schemes(
                 "latency": time.perf_counter() - start_time,
             }
 
-        # Create a temporary profile-specific retriever.
         profile_retriever = BM25Retriever.from_documents(
             filtered_documents,
             k=min(k, len(filtered_documents)),
@@ -166,12 +184,13 @@ def retrieve_bm25_schemes(
         latency = time.perf_counter() - start_time
 
         logger.info(
-            "BM25 retrieval completed | state=%s | category=%s | "
-            "occupation=%s | filtered_chunks=%d | retrieved_chunks=%d | "
-            "schemes=%d | latency=%.4fs",
+            "BM25 retrieval completed | state=%s | category_context=%s | "
+            "occupation_context=%s | indexed=%d | geographically_filtered=%d | "
+            "retrieved_chunks=%d | schemes=%d | latency=%.4fs",
             user_state,
             user_category,
             user_occupation,
+            len(bm25_retriever.docs),
             len(filtered_documents),
             len(results),
             len(retrieved_schemes),
@@ -186,5 +205,8 @@ def retrieve_bm25_schemes(
         }
 
     except Exception:
-        logger.exception("BM25 retrieval failed | query=%s", query)
+        logger.exception(
+            "BM25 retrieval failed | query=%s",
+            query,
+        )
         raise

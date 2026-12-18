@@ -389,8 +389,8 @@ def search_schemes(
                     discovery_db=discovery_db,
                     bm25_retriever=bm25_retriever,
                     cohere_client=cohere_client,
-                    user_category=None,
-                    user_occupation=None,
+                    user_category=user_category or None,
+                    user_occupation=user_occupation or None,
                 )
 
                 profile_map = {
