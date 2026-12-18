@@ -18,6 +18,8 @@ class AgentState(TypedDict, total=False):
     selected_scheme_id: str
     selected_scheme_name: str
     selected_scheme_state: str
+    selected_scheme_question: str
+    detail_retrieval_query: str
     selection_confirmed: bool
 
     # Existing Chroma retrieval
