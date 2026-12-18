@@ -71,13 +71,24 @@ class SchemeCard(BaseModel):
 
     classification: str = ""
     classification_reason: str = ""
+    assistance_categories: list[str] = Field(default_factory=list)
+
+class AssistanceCategoryCard(BaseModel):
+    rank: int
+    category_id: str
+    name: str
+    scheme_count: int
 
 class SchemeDiscoveryResponse(BaseModel):
     schema_version: str = "1.0"
     query: str
     title: str = "Government Schemes"
+    categories: list[AssistanceCategoryCard] = Field(default_factory=list)
     schemes: list[SchemeCard] = Field(default_factory=list)
-    selection_instruction: str = "Reply with a scheme number to select it."
+    selection_stage: str = "category"
+    selection_instruction: str = (
+        "Reply with a category number to view schemes."
+    )
 
 def load_prompt(filename: str) -> str:
     try:
@@ -175,70 +186,154 @@ def understand_query(state: AgentState) -> dict:
         raise
 
 def check_scheme_selection(state: AgentState) -> dict:
-    """Check whether the user selected a scheme by its result number."""
+    """Handle category selection followed by scheme selection."""
 
     try:
-        if not state.get("tool_result"):
-            return {"selection_confirmed": False}
+        query = str(state.get("query", "")).strip()
 
-        rank = int(state["query"].strip())
+        # Only handle numeric selections here.
+        if not query.isdigit():
+            return {"selection_confirmed": False, "selection_error": False}
 
-        data = json.loads(state["tool_result"])
+        rank = int(query)
+        selection_stage = state.get("selection_stage", "")
 
-        scheme = next(
-            (
-                item for item in data["results"]
-                if item["rank"] == rank
-            ),
-            None,
-        )
+        # --------------------------------------------------
+        # STAGE 1: CATEGORY SELECTION
+        # --------------------------------------------------
+        if selection_stage == "category":
 
-        if not scheme:
-            return {"selection_confirmed": False}
+            categories = state.get(
+                "available_assistance_categories", []
+            )
 
-        name = (
-            scheme["profile"]
-            .split("\n")[0]
-            .replace("Scheme: ", "")
-        )
+            if not categories or rank < 1 or rank > len(categories):
+                answer = (
+                    f"Please select a valid category number "
+                    f"between 1 and {len(categories)}."
+                )
 
-        application_urls = scheme.get("application_urls") or []
+                return {
+                    "selection_confirmed": False,
+                    "selection_error": True,
+                    "answer": answer,
+                    "messages": [AIMessage(content=answer)],
+                }
 
-        selected_scheme_apply_url = next(
-            (
-                url for url in application_urls
-                if isinstance(url, str)
-                and url.startswith("https://")
-            ),
-            "",
-        )
+            selected_category = categories[rank - 1]
 
-        logger.info(
-            "Selected scheme application URL | scheme_id=%s | found=%s",
-            scheme["scheme_id"],
-            bool(selected_scheme_apply_url),
-        )
+            category_name = selected_category.replace(
+                "_", " "
+            ).title()
 
-        answer = (
-            f"You selected **{name}**.\n"
-            "You can now ask questions about this scheme."
-        )
+            schemes = state.get("assistance_groups", {}).get(
+                selected_category, []
+            )
 
-        logger.info("Scheme selected: %s", scheme["scheme_id"])
+            logger.info(
+                "Assistance category selected | category=%s | schemes=%d",
+                selected_category,
+                len(schemes),
+            )
+
+            answer = (
+                f"You selected **{category_name}**.\n"
+                f"Found {len(schemes)} relevant schemes.\n\n"
+                "Here are the schemes available in this category:"
+            )
+
+            return {
+                "selection_stage": "scheme",
+                "selected_assistance_category": selected_category,
+                "selection_confirmed": False,
+                "selection_error": False,
+                "answer": answer,
+                "messages": [AIMessage(content=answer)],
+            }
+
+        # --------------------------------------------------
+        # STAGE 2: SCHEME SELECTION
+        # --------------------------------------------------
+        if selection_stage == "scheme":
+
+            data = json.loads(state.get("tool_result") or "{}")
+            results = data.get("results", [])
+
+            scheme = next(
+                (
+                    item for item in results
+                    if item.get("rank") == rank
+                ),
+                None,
+            )
+
+            if not scheme:
+                answer = (
+                    f"Please select a valid scheme number "
+                    f"between 1 and {len(results)}."
+                )
+
+                return {
+                    "selection_confirmed": False,
+                    "selection_error": True,
+                    "answer": answer,
+                    "messages": [AIMessage(content=answer)],
+                }
+
+            profile = scheme.get("profile", "")
+            name = (
+                scheme.get("scheme_name")
+                or profile.split("\n")[0]
+                .replace("Scheme: ", "")
+            )
+
+            application_urls = scheme.get("application_urls") or []
+
+            selected_scheme_apply_url = next(
+                (
+                    url for url in application_urls
+                    if isinstance(url, str)
+                    and url.startswith("https://")
+                ),
+                "",
+            )
+
+            answer = (
+                f"You selected **{name}**.\n"
+                "You can now ask questions about this scheme."
+            )
+
+            logger.info(
+                "Scheme selected | scheme_id=%s | category=%s",
+                scheme["scheme_id"],
+                state.get("selected_assistance_category"),
+            )
+
+            return {
+                "selection_confirmed": True,
+                "selection_error": False,
+                "scheme_selected": True,
+                "selection_stage": "details",
+                "selected_scheme_id": scheme["scheme_id"],
+                "selected_scheme_name": name,
+                "selected_scheme_apply_url": selected_scheme_apply_url,
+                "answer": answer,
+                "messages": [AIMessage(content=answer)],
+                "tool_result": "",
+            }
 
         return {
-            "selection_confirmed": True,
-            "scheme_selected": True,
-            "selected_scheme_id": scheme["scheme_id"],
-            "selected_scheme_name": name,
-            "selected_scheme_apply_url": selected_scheme_apply_url,
-            "answer": answer,
-            "messages": [AIMessage(content=answer)],
-            "tool_result": "",
+            "selection_confirmed": False,
+            "selection_error": False,
         }
 
-    except ValueError:
-        return {"selection_confirmed": False}
+    except (ValueError, TypeError, KeyError) as exc:
+        logger.warning("Invalid scheme selection: %s", exc)
+
+        return {
+            "selection_confirmed": False,
+            "selection_error": False,
+        }
 
     except Exception:
         logger.exception("Scheme selection failed.")
@@ -938,7 +1033,6 @@ def scheme_assistance_grouping_node(state: AgentState) -> dict:
             "selection_stage": "",
             "selected_assistance_category": "",
         }
-
 
 def scheme_response_node(state: AgentState) -> dict:
     """Generate a structured response using classified schemes."""

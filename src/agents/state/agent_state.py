@@ -55,3 +55,5 @@ class AgentState(TypedDict, total=False):
     # Discovery selection workflow
     selection_stage: str
     selected_assistance_category: str
+
+    selection_error: bool

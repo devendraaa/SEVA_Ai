@@ -38,13 +38,19 @@ class UserInput(BaseModel):
 
 
 def route_selection(state: AgentState) -> str:
-    """Route based on the current scheme-selection state."""
+    """Route category and scheme selection."""
+
+    if state.get("selection_error"):
+        return "selection_prompt"
 
     if state.get("selection_confirmed"):
         return "selected_scheme_retrieval"
 
-    if state.get("scheme_selected"):
-        return "selected_scheme_retrieval"
+    if (
+        state.get("selection_stage") == "scheme"
+        and state.get("selected_assistance_category")
+    ):
+        return "scheme_response"
 
     return "classify_intent"
 
@@ -75,6 +81,8 @@ async def build_agent():
             {
                 # "selection_complete": END,
                 "selected_scheme_retrieval": "selected_scheme_retrieval",
+                "scheme_response": "scheme_response",
+                "selection_prompt": END,
                 "classify_intent": "classify_intent",
             },
         )
