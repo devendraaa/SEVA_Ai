@@ -977,7 +977,7 @@ def scheme_classification_node(state: AgentState) -> dict:
                 "experiment_version": "scheme-classification-v3",
             },
         ) as span:
-            response = invoke_llm(prompt, max_tokens=4096)
+            response = invoke_llm(prompt, max_tokens=6144)
             classification_result = _parse_classification_response(
                 response.content
             )
