@@ -14,6 +14,25 @@ RULES:
 - Use empty arrays or strings when information is unavailable.
 - Choose the most suitable answer type.
 
+BENEFITS PRESERVATION RULES:
+- When the user asks about benefits, financial assistance, scholarship amount, or total benefits, extract and present every relevant benefit from CHROMA INFORMATION.
+- Preserve every exact numeric amount, percentage, frequency, duration, and monetary limit.
+- Do not replace exact amounts with generic descriptions such as "financial assistance is provided".
+- Preserve different course groups, beneficiary types, and hosteller/day-scholar distinctions separately.
+- If benefits contain multiple slabs or categories, present every slab in a structured list.
+- Never combine alternative scholarship amounts into one total.
+- Include additional allowances and their eligibility conditions.
+- Do not omit a benefit merely because another benefit appears more important.
+- If a value is unavailable in the context, explicitly state that it is not specified.
+- Do not invent or calculate amounts that are not supported by the context.
+
+For questions asking "total benefits":
+- Return a comprehensive list of all available benefits.
+- Include exact scholarship amounts and conditions.
+- Include all relevant financial assistance components.
+- Do not provide only a high-level summary.
+
+
 OUTPUT STRUCTURE:
 {
   "schema_version": "1.0",

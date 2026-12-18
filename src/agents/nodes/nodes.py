@@ -118,6 +118,95 @@ class QueryUnderstanding(BaseModel):
     entities: QueryEntities
     missing_information: list[str] = Field(default_factory=list)
 
+def _recover_scheme_ids(
+    classification_result: dict,
+    candidates: list[dict],
+) -> dict:
+    """
+    Recover minor LLM-generated scheme ID typos.
+
+    Only recover when exactly one candidate ID is an
+    unambiguous edit-distance-one match.
+    """
+    from copy import deepcopy
+
+    result = deepcopy(classification_result)
+
+    valid_ids = {
+        str(candidate["scheme_id"])
+        for candidate in candidates
+        if candidate.get("scheme_id")
+    }
+
+    def edit_distance_one(a: str, b: str) -> bool:
+        if abs(len(a) - len(b)) > 1:
+            return False
+
+        i = j = differences = 0
+
+        while i < len(a) and j < len(b):
+            if a[i] == b[j]:
+                i += 1
+                j += 1
+                continue
+
+            differences += 1
+
+            if differences > 1:
+                return False
+
+            if len(a) > len(b):
+                i += 1
+            elif len(b) > len(a):
+                j += 1
+            else:
+                i += 1
+                j += 1
+
+        if i < len(a) or j < len(b):
+            differences += 1
+
+        return differences == 1
+
+    recovered = []
+
+    for group in (
+        "direct_matches",
+        "related_alternatives",
+        "not_relevant",
+    ):
+        for item in result.get(group, []):
+            supplied_id = str(item.get("scheme_id", ""))
+
+            if supplied_id in valid_ids:
+                continue
+
+            matches = [
+                valid_id
+                for valid_id in valid_ids
+                if edit_distance_one(supplied_id, valid_id)
+            ]
+
+            if len(matches) != 1:
+                raise ValueError(
+                    "Cannot safely recover scheme ID | "
+                    f"supplied_id={supplied_id} | "
+                    f"possible_matches={matches}"
+                )
+
+            corrected_id = matches[0]
+
+            logger.warning(
+                "Recovered LLM scheme ID | supplied=%s | corrected=%s",
+                supplied_id,
+                corrected_id,
+            )
+
+            item["scheme_id"] = corrected_id
+            recovered.append(corrected_id)
+
+    return result
+
 def classify_intent(state: AgentState) -> dict:
     try:
         prompt = load_prompt("intent_classification_v1.txt")
@@ -510,6 +599,33 @@ def selected_scheme_answer_node(state: AgentState) -> dict:
         scheme_id = state["selected_scheme_id"]
         query = state["query"]
         context = state.get("detail_context", "")
+
+        detail_documents = state.get("detail_documents", [])
+
+        source_field_counts = {}
+
+        for doc in detail_documents:
+            metadata = doc.get("metadata", {})
+            source_field = (
+                metadata.get("source_field")
+                or metadata.get("child_type")
+                or "unknown"
+            )
+
+            source_field_counts[source_field] = (
+                source_field_counts.get(source_field, 0) + 1
+            )
+
+        logger.info(
+            "Selected scheme context diagnostics | "
+            "scheme_id=%s | chunks=%d | context_chars=%d | "
+            "source_fields=%s",
+            scheme_id,
+            len(detail_documents),
+            len(context),
+            source_field_counts,
+        )
+
         verified_facts = state.get("verified_facts", [])
         verified_updates = state.get("verified_updates", [])
         verification_result = state.get("verification_result", {})
@@ -738,14 +854,99 @@ def _parse_classification_response(content: str) -> dict:
 
 def _validate_classification(
     result: dict,
-    candidate_ids: list[str],
+    candidates: list,
 ) -> dict:
-    """Ensure every candidate ID appears exactly once."""
+    """
+    Validate LLM classification output.
+
+    Supports candidates as either:
+        1. list[str] containing scheme IDs
+        2. list[dict] containing scheme profiles with scheme_id
+
+    Ensures every candidate scheme ID appears exactly once.
+    """
+
+    import logging
+
+    logger = logging.getLogger(__name__)
+
+    # --------------------------------------------------
+    # 1. Validate candidate input and extract canonical IDs
+    # --------------------------------------------------
+    if not isinstance(candidates, list):
+        raise ValueError(
+            "Invalid candidates: expected a list."
+        )
+
+    candidate_ids = []
+
+    for index, candidate in enumerate(candidates):
+
+        if isinstance(candidate, str):
+            scheme_id = candidate
+
+        elif isinstance(candidate, dict):
+            scheme_id = candidate.get("scheme_id")
+
+        else:
+            raise ValueError(
+                f"Invalid candidate at index {index}: "
+                f"expected str or dict, got {type(candidate).__name__}"
+            )
+
+        if not isinstance(scheme_id, str) or not scheme_id.strip():
+            raise ValueError(
+                f"Missing or invalid scheme_id in candidate at index {index}"
+            )
+
+        candidate_ids.append(scheme_id.strip())
+
+    # Candidate IDs themselves must be unique.
+    if len(candidate_ids) != len(set(candidate_ids)):
+        raise ValueError(
+            "Duplicate scheme IDs found in retrieval candidates."
+        )
+
+    candidate_set = set(candidate_ids)
+
+    # --------------------------------------------------
+    # 2. Validate classification result structure
+    # --------------------------------------------------
+    if not isinstance(result, dict):
+        raise ValueError(
+            "Invalid classification result: expected a dictionary."
+        )
+
+    required_groups = {
+        "direct_matches",
+        "related_alternatives",
+        "not_relevant",
+    }
+
+    if set(result.keys()) != required_groups:
+        raise ValueError(
+            "Invalid classification groups | "
+            f"expected={sorted(required_groups)} | "
+            f"received={sorted(result.keys())}"
+        )
 
     classified_ids = []
 
-    for group, items in result.items():
+    # --------------------------------------------------
+    # 3. Validate each classified scheme
+    # --------------------------------------------------
+    for group in required_groups:
+
+        items = result.get(group)
+
+        if not isinstance(items, list):
+            raise ValueError(
+                f"Invalid classification group: {group}. "
+                "Expected a list."
+            )
+
         for item in items:
+
             if not isinstance(item, dict):
                 raise ValueError(
                     f"Invalid item in classification group: {group}"
@@ -759,6 +960,8 @@ def _validate_classification(
                     f"Missing or invalid scheme_id in group: {group}"
                 )
 
+            scheme_id = scheme_id.strip()
+
             if not isinstance(reason, str) or not reason.strip():
                 raise ValueError(
                     f"Missing classification reason for scheme: {scheme_id}"
@@ -766,23 +969,49 @@ def _validate_classification(
 
             classified_ids.append(scheme_id)
 
+    # --------------------------------------------------
+    # 4. Check duplicate IDs
+    # --------------------------------------------------
     if len(classified_ids) != len(set(classified_ids)):
-        raise ValueError("Duplicate scheme IDs found in classification.")
+        raise ValueError(
+            "Duplicate scheme IDs found in classification."
+        )
 
-    candidate_set = set(candidate_ids)
     classified_set = set(classified_ids)
 
+    # --------------------------------------------------
+    # 5. Check missing and unexpected IDs
+    # --------------------------------------------------
     missing_ids = candidate_set - classified_set
     unexpected_ids = classified_set - candidate_set
 
     if missing_ids or unexpected_ids:
+
+        logger.error(
+            "Classification ID validation failed | "
+            "missing=%s | unexpected=%s",
+            sorted(missing_ids),
+            sorted(unexpected_ids),
+        )
+
         raise ValueError(
             "Classification validation failed | "
             f"missing_ids={sorted(missing_ids)} | "
             f"unexpected_ids={sorted(unexpected_ids)}"
         )
 
+    # --------------------------------------------------
+    # 6. Validation successful
+    # --------------------------------------------------
+    logger.info(
+        "Classification validation successful | "
+        "candidates=%d | classified=%d",
+        len(candidate_ids),
+        len(classified_ids),
+    )
+
     return result
+
 
 def scheme_classification_node(state: AgentState) -> dict:
     """
@@ -915,9 +1144,14 @@ def scheme_classification_node(state: AgentState) -> dict:
                 response.content
             )
 
+            classification_result = _recover_scheme_ids(
+                classification_result,
+                candidates,
+            )
+
             classification_result = _validate_classification(
                 classification_result,
-                candidate_ids,
+                candidates,
             )
 
             if span:
