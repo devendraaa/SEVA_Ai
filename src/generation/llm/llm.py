@@ -15,8 +15,11 @@ load_dotenv()
 logger = logging.getLogger(__name__)
 
 
-def invoke_llm(prompt: str) -> AIMessage:
-    """Invoke Groq, then Gemini, then OpenAI if enabled."""
+def invoke_llm(prompt: str, max_tokens: int | None = None) -> AIMessage:
+    """Invoke Groq, then Gemini, then OpenAI if enabled.
+
+    max_tokens optionally caps output for tasks with compact structured responses.
+    """
 
     providers = [
         {
@@ -76,9 +79,18 @@ def invoke_llm(prompt: str) -> AIMessage:
                         f"{provider['api_key']} is not configured."
                     )
 
+                parameters = dict(provider.get("parameters", {}))
+                if max_tokens is not None:
+                    if name == "groq":
+                        parameters["max_tokens"] = max_tokens
+                    elif name == "gemini":
+                        parameters["max_output_tokens"] = max_tokens
+                    elif name == "openai":
+                        parameters["max_completion_tokens"] = max_tokens
+
                 llm = provider["client"](
                     model=model_name,
-                    **provider["parameters"]
+                    **parameters
                 )
 
                 response = llm.invoke(prompt)
