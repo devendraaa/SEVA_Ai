@@ -47,6 +47,11 @@ def route_selection(state: AgentState) -> str:
     if state.get("selection_confirmed"):
         return "selected_scheme_retrieval"
 
+    # A selected scheme owns the follow-up conversation. Do not run
+    # intent classification or query understanding again.
+    if state.get("scheme_selected") and state.get("selected_scheme_id"):
+        return "selected_scheme_retrieval"
+
     if (
         state.get("selection_stage") == "scheme"
         and state.get("selected_assistance_category")
