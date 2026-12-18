@@ -1035,66 +1035,119 @@ def scheme_assistance_grouping_node(state: AgentState) -> dict:
         }
 
 def scheme_response_node(state: AgentState) -> dict:
-    """Generate a structured response using classified schemes."""
+    """
+    Generate a category-first scheme discovery response.
 
+    Stage 1: Display assistance categories.
+    Stage 2: Display schemes belonging to the selected category.
+    """
     try:
-        query = state["query"]
-        candidates = state.get("scheme_candidates", [])
+        query = state.get("query", "").strip()
+        selection_stage = state.get("selection_stage", "")
 
-        if state.get("classification_status") != "success":
-            raise ValueError(
-                "Scheme classification failed: "
-                f"{state.get('classification_error', 'Unknown error')}"
+        # --------------------------------------------------
+        # STAGE 1: DISPLAY ASSISTANCE CATEGORIES
+        # --------------------------------------------------
+        if selection_stage == "category":
+
+            assistance_groups = state.get("assistance_groups", {})
+            available_categories = state.get(
+                "available_assistance_categories", []
             )
 
-        direct_matches = state.get("direct_matches", [])
-        related_matches = state.get("related_alternatives", [])
+            category_cards = []
 
-        # Build classification lookup.
-        classification_map = {}
+            for rank, category_id in enumerate(
+                available_categories, start=1
+            ):
+                schemes = assistance_groups.get(category_id, [])
 
-        for item in direct_matches:
-            classification_map[item["scheme_id"]] = {
-                "classification": "Direct match",
-                "reason": item["reason"],
+                if not schemes:
+                    continue
+
+                category_cards.append(
+                    AssistanceCategoryCard(
+                        rank=rank,
+                        category_id=category_id,
+                        name=category_id.replace("_", " ").title(),
+                        scheme_count=len(schemes),
+                    )
+                )
+
+            if not category_cards:
+                response_data = SchemeDiscoveryResponse(
+                    query=query,
+                    title="No assistance categories found",
+                    categories=[],
+                    schemes=[],
+                    selection_stage="none",
+                    selection_instruction=(
+                        "No assistance categories could be identified "
+                        "for the retrieved schemes. Try refining your query."
+                    ),
+                )
+            else:
+                response_data = SchemeDiscoveryResponse(
+                    query=query,
+                    title="Choose an Assistance Category",
+                    categories=category_cards,
+                    schemes=[],
+                    selection_stage="category",
+                    selection_instruction=(
+                        "Reply with a category number to view schemes."
+                    ),
+                )
+
+            answer_data = response_data.model_dump()
+            answer = json.dumps(answer_data, ensure_ascii=False)
+
+            logger.info(
+                "Category response generated | categories=%d",
+                len(category_cards),
+            )
+
+            return {
+                "answer": answer,
+                "answer_data": answer_data,
+                "messages": [AIMessage(content=answer)],
+                "tool_result": json.dumps(
+                    {"results": []},
+                    ensure_ascii=False,
+                ),
             }
 
-        for item in related_matches:
-            classification_map[item["scheme_id"]] = {
-                "classification": "Related alternative",
-                "reason": item["reason"],
-            }
+        # --------------------------------------------------
+        # STAGE 2: DISPLAY SCHEMES FOR SELECTED CATEGORY
+        # --------------------------------------------------
+        if selection_stage != "scheme":
+            raise ValueError(
+                f"Unsupported selection stage: {selection_stage}"
+            )
 
-        # Create a lookup of original candidates.
-        candidate_map = {
-            scheme["scheme_id"]: scheme
-            for scheme in candidates
-            if scheme.get("scheme_id")
-        }
+        selected_category = state.get(
+            "selected_assistance_category", ""
+        )
 
-        # Preserve retrieval order within each group.
-        ordered_ids = [
-            item["scheme_id"] for item in direct_matches
-        ] + [
-            item["scheme_id"] for item in related_matches
-        ]
+        assistance_groups = state.get("assistance_groups", {})
 
-        # Build independent copies; do not mutate original state.
-        relevant_candidates = []
+        selected_group = assistance_groups.get(
+            selected_category, []
+        )
 
-        for scheme_id in ordered_ids:
-            scheme = candidate_map.get(scheme_id)
+        if not selected_category or not selected_group:
+            logger.warning(
+                "No schemes found for selected category | category=%s",
+                selected_category,
+            )
 
-            if scheme:
-                relevant_candidates.append(dict(scheme))
-
-        if not relevant_candidates:
             response_data = SchemeDiscoveryResponse(
                 query=query,
-                title="No relevant schemes found",
+                title="No schemes found",
+                categories=[],
                 schemes=[],
+                selection_stage="none",
                 selection_instruction=(
-                    "Try changing your query or providing more details."
+                    "No schemes are available in this category."
                 ),
             )
 
@@ -1111,63 +1164,193 @@ def scheme_response_node(state: AgentState) -> dict:
                 ),
             }
 
-        # Prepare context and final displayed scheme mapping.
+        # --------------------------------------------------
+        # VALIDATE CLASSIFICATION
+        # --------------------------------------------------
+        if state.get("classification_status") != "success":
+            raise ValueError(
+                "Scheme classification failed: "
+                f"{state.get('classification_error', 'Unknown error')}"
+            )
+
+        direct_matches = state.get("direct_matches", [])
+        related_matches = state.get("related_alternatives", [])
+
+        classification_map = {}
+
+        for item in direct_matches:
+            scheme_id = item.get("scheme_id")
+            if scheme_id:
+                classification_map[scheme_id] = {
+                    "classification": "Direct match",
+                    "reason": item.get("reason", ""),
+                    "assistance_categories": item.get(
+                        "assistance_categories", []
+                    ),
+                }
+
+        for item in related_matches:
+            scheme_id = item.get("scheme_id")
+            if scheme_id:
+                classification_map[scheme_id] = {
+                    "classification": "Related alternative",
+                    "reason": item.get("reason", ""),
+                    "assistance_categories": item.get(
+                        "assistance_categories", []
+                    ),
+                }
+
+        # --------------------------------------------------
+        # RESTORE FULL SCHEME PROFILES
+        # --------------------------------------------------
+        candidates = state.get("scheme_candidates", [])
+
+        candidate_map = {
+            scheme.get("scheme_id"): scheme
+            for scheme in candidates
+            if scheme.get("scheme_id")
+        }
+
+        relevant_candidates = []
+
+        # Preserve the order from the selected assistance group.
+        for grouped_scheme in selected_group:
+
+            scheme_id = grouped_scheme.get("scheme_id")
+
+            if not scheme_id:
+                continue
+
+            source = candidate_map.get(scheme_id)
+
+            if not source:
+                logger.warning(
+                    "Scheme profile missing | scheme_id=%s",
+                    scheme_id,
+                )
+                continue
+
+            classification = classification_map.get(scheme_id)
+
+            if not classification:
+                logger.warning(
+                    "Classification missing | scheme_id=%s",
+                    scheme_id,
+                )
+                continue
+
+            scheme = dict(source)
+
+            # Use trusted classification output.
+            scheme["classification"] = classification["classification"]
+            scheme["reason"] = (
+                classification["reason"]
+                or grouped_scheme.get("reason", "")
+            )
+            scheme["assistance_categories"] = (
+                classification["assistance_categories"]
+                or grouped_scheme.get("assistance_categories", [])
+            )
+
+            relevant_candidates.append(scheme)
+
+        if not relevant_candidates:
+            logger.warning(
+                "No valid candidate profiles for category | category=%s",
+                selected_category,
+            )
+
+            response_data = SchemeDiscoveryResponse(
+                query=query,
+                title="No schemes available",
+                categories=[],
+                schemes=[],
+                selection_stage="none",
+                selection_instruction=(
+                    "Scheme details could not be loaded for this category."
+                ),
+            )
+
+            answer_data = response_data.model_dump()
+            answer = json.dumps(answer_data, ensure_ascii=False)
+
+            return {
+                "answer": answer,
+                "answer_data": answer_data,
+                "messages": [AIMessage(content=answer)],
+                "tool_result": json.dumps(
+                    {"results": []},
+                    ensure_ascii=False,
+                ),
+            }
+
+        # --------------------------------------------------
+        # PREPARE LLM CONTEXT
+        # --------------------------------------------------
         scheme_context_parts = []
         original = {}
 
         for rank, scheme in enumerate(
-            relevant_candidates,
-            start=1,
+            relevant_candidates, start=1
         ):
             scheme["rank"] = rank
             original[rank] = scheme
 
-            classification = classification_map[
-                scheme["scheme_id"]
-            ]
-
             scheme_context_parts.append(
                 f"Rank: {rank}\n"
                 f"Scheme ID: {scheme['scheme_id']}\n"
-                f"Classification: {classification['classification']}\n"
-                f"Classification reason: {classification['reason']}\n"
+                f"Classification: {scheme['classification']}\n"
+                f"Classification reason: {scheme['reason']}\n"
+                f"Assistance categories: "
+                f"{', '.join(scheme['assistance_categories'])}\n"
                 f"Profile:\n{scheme.get('profile', '')}"
             )
 
         scheme_context = "\n\n".join(scheme_context_parts)
 
-        # Generate structured response.
         prompt = load_prompt("scheme_summarization_v1.txt")
         prompt = prompt.replace("{query}", query)
         prompt = prompt.replace(
-            "{scheme_context}",
-            scheme_context,
+            "{scheme_context}", scheme_context
         )
 
+        # --------------------------------------------------
+        # LLM RESPONSE + LANGFUSE TRACE
+        # --------------------------------------------------
         with trace_span(
             name="scheme-response-generation",
             input_data={
                 "query": query,
+                "selected_category": selected_category,
                 "candidate_count": len(relevant_candidates),
-                "direct_matches": len(direct_matches),
-                "related_alternatives": len(related_matches),
             },
             metadata={
                 "generation_method": "llm",
                 "prompt_version": "scheme_summarization_v1",
+                "selection_stage": "scheme",
             },
         ) as span:
 
             raw_response = invoke_llm(prompt).content
 
-            response_data = SchemeDiscoveryResponse.model_validate_json(
-                raw_response
+            response_data = (
+                SchemeDiscoveryResponse.model_validate_json(
+                    raw_response
+                )
             )
 
-            # Validate complete scheme coverage and restore trusted data.
             generated_ids = []
 
+            expected_ids = {
+                scheme["scheme_id"]
+                for scheme in relevant_candidates
+            }
+
+            # --------------------------------------------------
+            # VALIDATE AND ENRICH LLM OUTPUT
+            # --------------------------------------------------
             for card in response_data.schemes:
+
                 source = original.get(card.rank)
 
                 if (
@@ -1185,8 +1368,6 @@ def scheme_response_node(state: AgentState) -> dict:
 
                 generated_ids.append(card.scheme_id)
 
-                classification = classification_map[card.scheme_id]
-
                 card.name = (
                     source.get("scheme_name")
                     or source.get("profile", "")
@@ -1194,25 +1375,29 @@ def scheme_response_node(state: AgentState) -> dict:
                     .replace("Scheme: ", "")
                 )
 
-                card.classification = classification["classification"]
-                card.classification_reason = classification["reason"]
+                card.classification = source["classification"]
+                card.classification_reason = source["reason"]
 
-                application_urls = source.get("application_urls") or []
+                # Always use trusted classification categories.
+                card.assistance_categories = source[
+                    "assistance_categories"
+                ]
+
+                application_urls = (
+                    source.get("application_urls") or []
+                )
 
                 card.application_url = next(
                     (
-                        url for url in application_urls
+                        url
+                        for url in application_urls
                         if isinstance(url, str)
                         and url.startswith("https://")
                     ),
                     "",
                 )
 
-                expected_ids = {
-                    scheme["scheme_id"]
-                    for scheme in relevant_candidates
-                }
-
+            # Validate complete scheme coverage.
             if set(generated_ids) != expected_ids:
                 raise ValueError(
                     "Response scheme coverage mismatch."
@@ -1223,15 +1408,31 @@ def scheme_response_node(state: AgentState) -> dict:
                     "Response contains duplicate or missing schemes."
                 )
 
+            # Enforce the selected-category response.
+            response_data.categories = []
+            response_data.selection_stage = "scheme"
+            response_data.selection_instruction = (
+                "Reply with a scheme number to view its details."
+            )
+            response_data.title = (
+                selected_category.replace("_", " ").title()
+                + " Schemes"
+            )
+
             if span:
                 span.update(
                     output={
-                        "generated_schemes": len(response_data.schemes),
+                        "generated_schemes": len(
+                            response_data.schemes
+                        ),
+                        "selected_category": selected_category,
                         "status": "success",
                     }
                 )
 
-        # Synchronize numeric selection with displayed cards.
+        # --------------------------------------------------
+        # PREPARE FINAL RESPONSE
+        # --------------------------------------------------
         tool_result = {
             "results": relevant_candidates
         }
@@ -1240,9 +1441,9 @@ def scheme_response_node(state: AgentState) -> dict:
         answer = json.dumps(answer_data, ensure_ascii=False)
 
         logger.info(
-            "Scheme response generated | direct=%d | related=%d | displayed=%d",
-            len(direct_matches),
-            len(related_matches),
+            "Category scheme response generated | "
+            "category=%s | schemes=%d",
+            selected_category,
             len(response_data.schemes),
         )
 
@@ -1257,7 +1458,9 @@ def scheme_response_node(state: AgentState) -> dict:
         }
 
     except Exception:
-        logger.exception("Scheme response generation failed.")
+        logger.exception(
+            "Scheme response generation failed."
+        )
         raise
 
 def general_help_node(state: AgentState) -> dict:

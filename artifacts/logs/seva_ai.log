@@ -2613,3 +2613,56 @@ During task with name 'scheme_response' and id '60c4d305-3137-c415-824a-34c31a18
 2026-12-18 12:57:56,956 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
 2026-12-18 12:58:39,362 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
 2026-12-18 12:58:39,362 | INFO | seva_ai | SEVA_Ai application shutdown completed
+2026-12-18 12:58:53,572 | INFO | seva_ai | Starting SEVA_Ai application...
+2026-12-18 12:58:53,572 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-18 12:58:54,995 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-18 12:58:56,604 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-18 12:58:57,713 | INFO | cloud.aws.postgres_ttl | PostgreSQL thread TTL registry initialized.
+2026-12-18 12:58:57,713 | INFO | indexing.stores.chroma_store | Loading local embedding model: G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2
+2026-12-18 12:59:13,784 | INFO | sentence_transformers.base.model | No device provided, using cpu
+2026-12-18 12:59:13,784 | INFO | sentence_transformers.base.model | Loading SentenceTransformer model from G:\SEVA_Ai\SEVA_Ai\models\all-MiniLM-L6-v2.
+2026-12-18 12:59:14,904 | INFO | indexing.stores.chroma_store | Vector stores loaded | Discovery: 25017 | Detail: 72977
+2026-12-18 12:59:14,905 | INFO | agents.tools.scheme_tool | Building BM25 index from Discovery collection...
+2026-12-18 12:59:22,159 | INFO | retrieval.bm25.retrieval | BM25 index built | documents=25017 | latency=7.2543s
+2026-12-18 12:59:22,250 | INFO | agents.tools.scheme_tool | Retrieval resources initialized | BM25 documents=25017
+2026-12-18 12:59:22,301 | INFO | seva_ai | SEVA_Ai startup completed | Discovery=25017 | Detail=72977 | Time=28.73s
+2026-12-18 12:59:22,301 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-18 12:59:23,992 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-18 12:59:25,612 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-18 12:59:26,712 | INFO | cloud.aws.postgres_ttl | No expired PostgreSQL threads found.
+2026-12-18 12:59:40,652 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-18 12:59:42,250 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-18 12:59:43,751 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-18 12:59:44,355 | INFO | observability.langfuse_client | Langfuse client initialized successfully.
+2026-12-18 12:59:45,618 | INFO | api.routes.chat | Chat request received | thread_id=3621e657-504c-4ccf-8b0b-7b92dcd55402 | profile_available=True
+2026-12-18 12:59:45,625 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-18 12:59:45,626 | INFO | cloud.aws.aws_db_connection | Generating AWS IAM authentication token...
+2026-12-18 12:59:47,298 | INFO | cloud.aws.aws_db_connection | IAM token generated. Connecting to PostgreSQL...
+2026-12-18 12:59:48,745 | INFO | cloud.aws.aws_db_connection | Async PostgreSQL connection successful.
+2026-12-18 12:59:49,828 | INFO | cloud.aws.aws_db_connection | Async LangGraph PostgreSQL checkpointer initialized.
+2026-12-18 12:59:49,866 | INFO | agents.graphs.graph | SEVA agent graph compiled successfully.
+2026-12-18 12:59:51,896 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 146, 'output_tokens': 129, 'total_tokens': 275, 'output_token_details': {'reasoning': 112}}
+2026-12-18 12:59:51,896 | INFO | agents.nodes.nodes | Intent classified: scheme_discovery
+2026-12-18 12:59:53,128 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 448, 'output_tokens': 257, 'total_tokens': 705, 'output_token_details': {'reasoning': 190}}
+2026-12-18 12:59:53,129 | INFO | agents.nodes.nodes | Query understanding completed | intent=scheme_discovery | profile_applied=True | rewritten_query=government financial assistance schemes for OBC farmers in Delhi
+2026-12-18 12:59:53,132 | INFO | agents.nodes.nodes | Scheme retrieval started | state=Delhi | query=government financial assistance schemes for OBC farmers in Delhi
+2026-12-18 12:59:53,134 | INFO | agents.tools.scheme_tool | Scheme search started | state=Delhi | query=government financial assistance schemes for OBC farmers in Delhi
+2026-12-18 12:59:53,135 | INFO | retrieval.metadata_filter | DISCOVERY_METADATA_FILTER | state=Delhi | query=government financial assistance schemes for OBC farmers in Delhi | filter={'$or': [{'level': {'$eq': 'Central'}}, {'$and': [{'level': {'$eq': 'State'}}, {'states': {'$contains': 'Delhi'}}]}]}
+2026-12-18 12:59:53,497 | INFO | retrieval.dense.dense | Dense retrieval completed | state=Delhi | category=OBC | occupation=farmer | chunks=30 | schemes=25 | latency=0.3608s
+2026-12-18 12:59:54,061 | INFO | retrieval.bm25.retrieval | BM25 retrieval completed | state=Delhi | category_context=OBC | occupation_context=farmer | indexed=25017 | geographically_filtered=5385 | retrieved_chunks=100 | schemes=61 | latency=0.5673s
+2026-12-18 12:59:54,095 | INFO | retrieval.fusion.rrf | RRF fusion completed | dense=25 | bm25=61 | fused=73
+2026-12-18 12:59:54,201 | INFO | retrieval.reranking.scheme_profile | Scheme profiles generated | candidates=73 | profiles=73 | latency=0.1110s
+2026-12-18 12:59:55,004 | INFO | retrieval.reranking.cohere_rerank | Cohere reranking completed | candidates=73 | returned=10 | api_latency=0.7970s | total_latency=0.7970s | retries=0
+2026-12-18 12:59:55,004 | INFO | retrieval.hybrid.retrieval | Hybrid retrieval completed | dense=25 | bm25=61 | rrf=73 | profiles=73 | cohere=10 | final=10 | method=cohere
+2026-12-18 12:59:55,004 | INFO | agents.tools.scheme_tool | Scheme search completed | state=Delhi | candidates=10 | method=cohere
+2026-12-18 12:59:55,004 | INFO | agents.nodes.nodes | Scheme retrieval completed | retrieved=10 | unique=10 | candidates=10
+2026-12-18 12:59:55,004 | INFO | agents.nodes.nodes | Scheme classification started | original_query=is there any government scheme for financial help | rewritten_query=government financial assistance schemes for OBC farmers in Delhi | state=Delhi | category=OBC | occupation=farmer | candidates=10
+2026-12-18 13:00:00,363 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 2357, 'output_tokens': 2380, 'total_tokens': 4737, 'output_token_details': {'reasoning': 1803}}
+2026-12-18 13:00:00,363 | INFO | agents.nodes.nodes | Scheme classification completed | direct=1 | related=2 | not_relevant=7
+2026-12-18 13:00:00,363 | INFO | agents.nodes.nodes | Assistance grouping completed | Categories: 2 | Schemes: 2
+2026-12-18 13:00:05,565 | INFO | generation.llm.llm | LLM generation successful | provider=groq | model=openai/gpt-oss-120b | tokens={'input_tokens': 2000, 'output_tokens': 2235, 'total_tokens': 4235, 'output_token_details': {'reasoning': 1218}}
+2026-12-18 13:00:05,565 | INFO | agents.nodes.nodes | Scheme response generated | direct=1 | related=2 | displayed=3
+2026-12-18 13:00:06,136 | INFO | agents.graphs.graph | Performance metrics: {'request_latency_seconds': 16.2697, 'process_cpu_seconds': 2.0781, 'process_cpu_percent': 12.77, 'memory_before_mb': 1146.14, 'memory_after_mb': 1162.28, 'memory_delta_mb': 16.14}
+2026-12-18 13:00:06,682 | INFO | api.routes.chat | Chat request completed | thread_id=3621e657-504c-4ccf-8b0b-7b92dcd55402
+2026-12-18 13:07:20,470 | INFO | cloud.aws.aws_db_connection | PostgreSQL checkpointer reset.
+2026-12-18 13:07:20,470 | INFO | seva_ai | SEVA_Ai application shutdown completed
