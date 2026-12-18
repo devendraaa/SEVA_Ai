@@ -118,95 +118,6 @@ class QueryUnderstanding(BaseModel):
     entities: QueryEntities
     missing_information: list[str] = Field(default_factory=list)
 
-def _recover_scheme_ids(
-    classification_result: dict,
-    candidates: list[dict],
-) -> dict:
-    """
-    Recover minor LLM-generated scheme ID typos.
-
-    Only recover when exactly one candidate ID is an
-    unambiguous edit-distance-one match.
-    """
-    from copy import deepcopy
-
-    result = deepcopy(classification_result)
-
-    valid_ids = {
-        str(candidate["scheme_id"])
-        for candidate in candidates
-        if candidate.get("scheme_id")
-    }
-
-    def edit_distance_one(a: str, b: str) -> bool:
-        if abs(len(a) - len(b)) > 1:
-            return False
-
-        i = j = differences = 0
-
-        while i < len(a) and j < len(b):
-            if a[i] == b[j]:
-                i += 1
-                j += 1
-                continue
-
-            differences += 1
-
-            if differences > 1:
-                return False
-
-            if len(a) > len(b):
-                i += 1
-            elif len(b) > len(a):
-                j += 1
-            else:
-                i += 1
-                j += 1
-
-        if i < len(a) or j < len(b):
-            differences += 1
-
-        return differences == 1
-
-    recovered = []
-
-    for group in (
-        "direct_matches",
-        "related_alternatives",
-        "not_relevant",
-    ):
-        for item in result.get(group, []):
-            supplied_id = str(item.get("scheme_id", ""))
-
-            if supplied_id in valid_ids:
-                continue
-
-            matches = [
-                valid_id
-                for valid_id in valid_ids
-                if edit_distance_one(supplied_id, valid_id)
-            ]
-
-            if len(matches) != 1:
-                raise ValueError(
-                    "Cannot safely recover scheme ID | "
-                    f"supplied_id={supplied_id} | "
-                    f"possible_matches={matches}"
-                )
-
-            corrected_id = matches[0]
-
-            logger.warning(
-                "Recovered LLM scheme ID | supplied=%s | corrected=%s",
-                supplied_id,
-                corrected_id,
-            )
-
-            item["scheme_id"] = corrected_id
-            recovered.append(corrected_id)
-
-    return result
-
 def classify_intent(state: AgentState) -> dict:
     try:
         prompt = load_prompt("intent_classification_v1.txt")
@@ -755,14 +666,13 @@ def _extract_scheme_information(scheme: dict) -> dict:
     }
 
 def _parse_classification_response(content: str) -> dict:
-    """Parse and validate JSON returned by the classification LLM."""
+    """Parse the classification JSON without trusting model-generated IDs."""
 
     if not content or not content.strip():
         raise ValueError("LLM returned an empty classification response.")
 
     content = content.strip()
 
-    # Handle Markdown code fences if a provider returns them.
     if content.startswith("```"):
         content = content.split("\n", 1)[-1]
         if content.endswith("```"):
@@ -784,248 +694,179 @@ def _parse_classification_response(content: str) -> dict:
         "not_relevant",
     )
 
-    for group in required_groups:
-        if not isinstance(result.get(group), list):
-            raise ValueError(
-                f"Invalid or missing classification group: {group}"
-            )
-
-        # Every group entry must be a dictionary.
-        for scheme in result[group]:
-            if not isinstance(scheme, dict):
-                raise ValueError(
-                    f"Invalid scheme entry in classification group: {group}"
-                )
-
-            if not scheme.get("scheme_id"):
-                raise ValueError(
-                    f"Missing scheme_id in classification group: {group}"
-                )
-
-            if not isinstance(scheme.get("reason"), str):
-                raise ValueError(
-                    f"Missing or invalid reason for scheme: "
-                    f"{scheme.get('scheme_id')}"
-                )
-
-    valid_categories = set(ASSISTANCE_CATEGORIES)
-
-    # Sanitize categories for relevant schemes.
-    for group in ("direct_matches", "related_alternatives"):
-        for scheme in result[group]:
-            categories = scheme.get("assistance_categories", [])
-
-            if not isinstance(categories, list):
-                logger.warning(
-                    "Invalid assistance_categories format for scheme %s. "
-                    "Using empty list.",
-                    scheme["scheme_id"],
-                )
-                scheme["assistance_categories"] = []
-                continue
-
-            sanitized_categories = []
-
-            for category in categories:
-                if (
-                    isinstance(category, str)
-                    and category in valid_categories
-                ):
-                    if category not in sanitized_categories:
-                        sanitized_categories.append(category)
-                else:
-                    logger.warning(
-                        "Ignoring invalid assistance category '%s' "
-                        "for scheme %s",
-                        category,
-                        scheme["scheme_id"],
-                    )
-
-            scheme["assistance_categories"] = sanitized_categories
-
-    # Categories are not required for irrelevant schemes.
-    for scheme in result["not_relevant"]:
-        scheme.pop("assistance_categories", None)
-
-    return {
-        group: result[group]
-        for group in required_groups
-    }
-
-def _validate_classification(
-    result: dict,
-    candidates: list,
-) -> dict:
-    """
-    Validate LLM classification output.
-
-    Supports candidates as either:
-        1. list[str] containing scheme IDs
-        2. list[dict] containing scheme profiles with scheme_id
-
-    Ensures every candidate scheme ID appears exactly once.
-    """
-
-    import logging
-
-    logger = logging.getLogger(__name__)
-
-    # --------------------------------------------------
-    # 1. Validate candidate input and extract canonical IDs
-    # --------------------------------------------------
-    if not isinstance(candidates, list):
-        raise ValueError(
-            "Invalid candidates: expected a list."
-        )
-
-    candidate_ids = []
-
-    for index, candidate in enumerate(candidates):
-
-        if isinstance(candidate, str):
-            scheme_id = candidate
-
-        elif isinstance(candidate, dict):
-            scheme_id = candidate.get("scheme_id")
-
-        else:
-            raise ValueError(
-                f"Invalid candidate at index {index}: "
-                f"expected str or dict, got {type(candidate).__name__}"
-            )
-
-        if not isinstance(scheme_id, str) or not scheme_id.strip():
-            raise ValueError(
-                f"Missing or invalid scheme_id in candidate at index {index}"
-            )
-
-        candidate_ids.append(scheme_id.strip())
-
-    # Candidate IDs themselves must be unique.
-    if len(candidate_ids) != len(set(candidate_ids)):
-        raise ValueError(
-            "Duplicate scheme IDs found in retrieval candidates."
-        )
-
-    candidate_set = set(candidate_ids)
-
-    # --------------------------------------------------
-    # 2. Validate classification result structure
-    # --------------------------------------------------
-    if not isinstance(result, dict):
-        raise ValueError(
-            "Invalid classification result: expected a dictionary."
-        )
-
-    required_groups = {
-        "direct_matches",
-        "related_alternatives",
-        "not_relevant",
-    }
-
-    if set(result.keys()) != required_groups:
+    if set(result) != set(required_groups):
         raise ValueError(
             "Invalid classification groups | "
             f"expected={sorted(required_groups)} | "
-            f"received={sorted(result.keys())}"
+            f"received={sorted(result)}"
         )
 
-    classified_ids = []
-
-    # --------------------------------------------------
-    # 3. Validate each classified scheme
-    # --------------------------------------------------
     for group in required_groups:
-
-        items = result.get(group)
-
-        if not isinstance(items, list):
+        if not isinstance(result[group], list):
             raise ValueError(
-                f"Invalid classification group: {group}. "
-                "Expected a list."
+                f"Invalid classification group: {group}; expected a list."
             )
 
-        for item in items:
-
+        for item in result[group]:
             if not isinstance(item, dict):
                 raise ValueError(
                     f"Invalid item in classification group: {group}"
                 )
 
-            scheme_id = item.get("scheme_id")
+            candidate_key = item.get("candidate_key")
             reason = item.get("reason")
 
-            if not isinstance(scheme_id, str) or not scheme_id.strip():
+            if not isinstance(candidate_key, str) or not candidate_key.strip():
                 raise ValueError(
-                    f"Missing or invalid scheme_id in group: {group}"
+                    f"Missing or invalid candidate_key in group: {group}"
                 )
-
-            scheme_id = scheme_id.strip()
 
             if not isinstance(reason, str) or not reason.strip():
                 raise ValueError(
-                    f"Missing classification reason for scheme: {scheme_id}"
+                    f"Missing or invalid reason for candidate: {candidate_key}"
                 )
-
-            classified_ids.append(scheme_id)
-
-    # --------------------------------------------------
-    # 4. Check duplicate IDs
-    # --------------------------------------------------
-    if len(classified_ids) != len(set(classified_ids)):
-        raise ValueError(
-            "Duplicate scheme IDs found in classification."
-        )
-
-    classified_set = set(classified_ids)
-
-    # --------------------------------------------------
-    # 5. Check missing and unexpected IDs
-    # --------------------------------------------------
-    missing_ids = candidate_set - classified_set
-    unexpected_ids = classified_set - candidate_set
-
-    if missing_ids or unexpected_ids:
-
-        logger.error(
-            "Classification ID validation failed | "
-            "missing=%s | unexpected=%s",
-            sorted(missing_ids),
-            sorted(unexpected_ids),
-        )
-
-        raise ValueError(
-            "Classification validation failed | "
-            f"missing_ids={sorted(missing_ids)} | "
-            f"unexpected_ids={sorted(unexpected_ids)}"
-        )
-
-    # --------------------------------------------------
-    # 6. Validation successful
-    # --------------------------------------------------
-    logger.info(
-        "Classification validation successful | "
-        "candidates=%d | classified=%d",
-        len(candidate_ids),
-        len(classified_ids),
-    )
 
     return result
 
 
+def _validate_classification(
+    result: dict,
+    candidate_map: dict[str, dict],
+) -> dict:
+    """
+    Validate candidate keys and map them to canonical scheme IDs.
+
+    The LLM never receives or returns database scheme IDs. Python owns
+    the candidate_key -> scheme profile -> scheme_id mapping.
+    """
+
+    if not isinstance(candidate_map, dict) or not candidate_map:
+        raise ValueError("Classification candidate map is empty or invalid.")
+
+    required_groups = (
+        "direct_matches",
+        "related_alternatives",
+        "not_relevant",
+    )
+
+    if not isinstance(result, dict) or set(result) != set(required_groups):
+        raise ValueError(
+            "Classification output has missing or unexpected groups."
+        )
+
+    valid_keys = set(candidate_map)
+    classified_keys = []
+
+    for group in required_groups:
+        items = result.get(group)
+
+        if not isinstance(items, list):
+            raise ValueError(
+                f"Invalid classification group: {group}; expected a list."
+            )
+
+        for item in items:
+            if not isinstance(item, dict):
+                raise ValueError(
+                    f"Invalid item in classification group: {group}"
+                )
+
+            candidate_key = item.get("candidate_key")
+            reason = item.get("reason")
+
+            if not isinstance(candidate_key, str) or not candidate_key.strip():
+                raise ValueError(
+                    f"Missing or invalid candidate_key in group: {group}"
+                )
+
+            candidate_key = candidate_key.strip()
+
+            if candidate_key not in valid_keys:
+                raise ValueError(
+                    f"Unexpected candidate_key returned by LLM: {candidate_key}"
+                )
+
+            if not isinstance(reason, str) or not reason.strip():
+                raise ValueError(
+                    f"Missing classification reason for candidate: {candidate_key}"
+                )
+
+            classified_keys.append(candidate_key)
+
+    if len(classified_keys) != len(set(classified_keys)):
+        raise ValueError("Duplicate candidate keys found in classification.")
+
+    classified_set = set(classified_keys)
+    missing_keys = valid_keys - classified_set
+    unexpected_keys = classified_set - valid_keys
+
+    if missing_keys or unexpected_keys:
+        raise ValueError(
+            "Classification coverage validation failed | "
+            f"missing_candidate_keys={sorted(missing_keys)} | "
+            f"unexpected_candidate_keys={sorted(unexpected_keys)}"
+        )
+
+    valid_categories = set(ASSISTANCE_CATEGORIES)
+    normalized = {}
+
+    for group in required_groups:
+        normalized[group] = []
+
+        for item in result[group]:
+            candidate_key = item["candidate_key"]
+            candidate = candidate_map[candidate_key]
+            scheme_id = candidate.get("scheme_id")
+
+            if not isinstance(scheme_id, str) or not scheme_id.strip():
+                raise ValueError(
+                    f"Canonical scheme_id missing for {candidate_key}"
+                )
+
+            normalized_item = {
+                "scheme_id": scheme_id,
+                "reason": item["reason"].strip(),
+            }
+
+            if group in ("direct_matches", "related_alternatives"):
+                categories = item.get("assistance_categories", [])
+
+                if not isinstance(categories, list):
+                    raise ValueError(
+                        "assistance_categories must be a list for "
+                        f"candidate {candidate_key}"
+                    )
+
+                normalized_item["assistance_categories"] = list(dict.fromkeys(
+                    category
+                    for category in categories
+                    if isinstance(category, str)
+                    and category in valid_categories
+                ))
+
+            normalized[group].append(normalized_item)
+
+    logger.info(
+        "Classification validation successful | candidates=%d | classified=%d",
+        len(valid_keys),
+        len(classified_keys),
+    )
+
+    return normalized
+
+
 def scheme_classification_node(state: AgentState) -> dict:
     """
-    Classify retrieved schemes using the original query,
-    rewritten query and saved user profile.
+    Classify retrieved schemes using opaque candidate keys.
+
+    Canonical scheme IDs remain in Python and are never generated by the LLM.
     """
 
     original_query = state.get("query", "")
     rewritten_query = state.get("rewritten_query", "")
-
     user_state = state.get("user_state")
     user_category = state.get("user_category")
     user_occupation = state.get("user_occupation")
-
     candidates = state.get("scheme_candidates", [])
 
     try:
@@ -1035,17 +876,15 @@ def scheme_classification_node(state: AgentState) -> dict:
         if not isinstance(candidates, list):
             raise ValueError("scheme_candidates must be a list.")
 
-        if not candidates:
-            logger.warning(
-                "Scheme classification skipped | no candidates found."
-            )
+        candidates = candidates[:10]
 
+        if not candidates:
+            logger.warning("Scheme classification skipped | no candidates found.")
             empty_result = {
                 "direct_matches": [],
                 "related_alternatives": [],
                 "not_relevant": [],
             }
-
             return {
                 "classification_result": empty_result,
                 **empty_result,
@@ -1053,22 +892,39 @@ def scheme_classification_node(state: AgentState) -> dict:
                 "classification_error": "",
             }
 
-        # Classification is performed on the top 10 retrieved candidates.
-        candidates = candidates[:10]
+        candidate_map = {}
+        classification_inputs = []
 
-        classification_inputs = [
-            _extract_scheme_information(scheme)
-            for scheme in candidates
-        ]
+        for index, scheme in enumerate(candidates, start=1):
+            if not isinstance(scheme, dict):
+                raise ValueError(
+                    f"Invalid retrieved candidate at index {index - 1}."
+                )
+
+            scheme_id = scheme.get("scheme_id")
+            if not isinstance(scheme_id, str) or not scheme_id.strip():
+                raise ValueError(
+                    f"Retrieved candidate {index} has no valid scheme_id."
+                )
+
+            candidate_key = f"C{index:02d}"
+            if candidate_key in candidate_map:
+                raise ValueError(f"Duplicate candidate key: {candidate_key}")
+
+            candidate_map[candidate_key] = scheme
+
+            extracted = _extract_scheme_information(scheme)
+            # Deliberately omit scheme_id from the LLM payload.
+            classification_inputs.append({
+                "candidate_key": candidate_key,
+                "scheme_name": extracted.get("scheme_name", ""),
+                "overview": extracted.get("overview", ""),
+            })
 
         candidate_ids = [
-            item["scheme_id"]
-            for item in classification_inputs
+            candidate.get("scheme_id")
+            for candidate in candidates
         ]
-
-        if any(not scheme_id for scheme_id in candidate_ids):
-            raise ValueError("A retrieved candidate has no scheme_id.")
-
         if len(candidate_ids) != len(set(candidate_ids)):
             raise ValueError(
                 "Duplicate scheme IDs found in retrieval candidates."
@@ -1086,38 +942,21 @@ def scheme_classification_node(state: AgentState) -> dict:
             len(classification_inputs),
         )
 
-        # Load classification prompt.
         prompt = load_prompt("classification_v3.txt")
-
-        prompt = prompt.replace(
-            "{rewritten_query}",
-            rewritten_query or original_query,
-        )
-        prompt = prompt.replace(
-            "{user_state}",
-            user_state or "Not provided",
-        )
-        prompt = prompt.replace(
-            "{user_category}",
-            user_category or "Not provided",
-        )
-        prompt = prompt.replace(
-            "{user_occupation}",
-            user_occupation or "Not provided",
-        )
-        prompt = prompt.replace(
-            "{candidates}",
-            json.dumps(
+        replacements = {
+            "{rewritten_query}": rewritten_query or original_query,
+            "{user_state}": user_state or "Not provided",
+            "{user_category}": user_category or "Not provided",
+            "{user_occupation}": user_occupation or "Not provided",
+            "{candidates}": json.dumps(
                 classification_inputs,
                 ensure_ascii=False,
-                indent=2,
+                separators=(",", ":"),
             ),
-        )
-
-        prompt = prompt.replace(
-            "{assistance_categories}",
-            ", ".join(ASSISTANCE_CATEGORIES)
-        )
+            "{assistance_categories}": ", ".join(ASSISTANCE_CATEGORIES),
+        }
+        for placeholder, value in replacements.items():
+            prompt = prompt.replace(placeholder, str(value))
 
         with trace_span(
             name="scheme-classification",
@@ -1129,43 +968,30 @@ def scheme_classification_node(state: AgentState) -> dict:
                     "category": user_category,
                     "occupation": user_occupation,
                 },
-                "candidates": classification_inputs,
+                "candidate_count": len(classification_inputs),
+                "candidate_keys": list(candidate_map),
             },
             metadata={
-                "classification_method": "llm",
+                "classification_method": "llm_candidate_key",
                 "candidate_count": len(classification_inputs),
-                "experiment_version": "scheme-classification-v2",
+                "experiment_version": "scheme-classification-v3",
             },
         ) as span:
-
-            response = invoke_llm(prompt)
-
+            response = invoke_llm(prompt, max_tokens=4096)
             classification_result = _parse_classification_response(
                 response.content
             )
-
-            classification_result = _recover_scheme_ids(
-                classification_result,
-                candidates,
-            )
-
             classification_result = _validate_classification(
                 classification_result,
-                candidates,
+                candidate_map,
             )
 
             if span:
                 span.update(
                     output={
-                        "direct_matches": len(
-                            classification_result["direct_matches"]
-                        ),
-                        "related_alternatives": len(
-                            classification_result["related_alternatives"]
-                        ),
-                        "not_relevant": len(
-                            classification_result["not_relevant"]
-                        ),
+                        "direct_matches": len(classification_result["direct_matches"]),
+                        "related_alternatives": len(classification_result["related_alternatives"]),
+                        "not_relevant": len(classification_result["not_relevant"]),
                         "validation": "passed",
                     }
                 )
@@ -1181,9 +1007,7 @@ def scheme_classification_node(state: AgentState) -> dict:
         return {
             "classification_result": classification_result,
             "direct_matches": classification_result["direct_matches"],
-            "related_alternatives": classification_result[
-                "related_alternatives"
-            ],
+            "related_alternatives": classification_result["related_alternatives"],
             "not_relevant": classification_result["not_relevant"],
             "classification_status": "success",
             "classification_error": "",
@@ -1191,7 +1015,6 @@ def scheme_classification_node(state: AgentState) -> dict:
 
     except Exception as exc:
         logger.exception("Scheme classification failed.")
-
         return {
             "classification_result": {},
             "direct_matches": [],
@@ -1201,72 +1024,86 @@ def scheme_classification_node(state: AgentState) -> dict:
             "classification_error": str(exc),
         }
 
+
+def scheme_classification_error_node(state: AgentState) -> dict:
+    """Return a clear response when scheme classification cannot be trusted."""
+
+    error = state.get("classification_error") or "Unknown classification error."
+    answer = (
+        "I retrieved relevant scheme candidates, but I couldn't reliably "
+        "classify them in this attempt. Please try the same question again."
+    )
+    answer_data = {
+        "status": "error",
+        "error_code": "scheme_classification_failed",
+        "message": answer,
+    }
+
+    logger.error("Returning classification error response | error=%s", error)
+
+    return {
+        "answer": answer,
+        "answer_data": answer_data,
+        "messages": [AIMessage(content=answer)],
+        "tool_result": json.dumps({"results": []}, ensure_ascii=False),
+    }
+
+
 def scheme_assistance_grouping_node(state: AgentState) -> dict:
     """
-    Group direct and related schemes by their assistance categories.
-
-    Only schemes with valid assistance categories are included.
-    A scheme can appear in multiple categories.
+    Group direct and related schemes by assistance category.
+    Classification failures must be routed away before this node runs.
     """
 
-    try:
-        direct_matches = state.get("direct_matches", [])
-        related_alternatives = state.get("related_alternatives", [])
-
-        relevant_schemes = direct_matches + related_alternatives
-
-        assistance_groups = {}
-
-        for scheme in relevant_schemes:
-            categories = scheme.get("assistance_categories", [])
-
-            if not isinstance(categories, list):
-                continue
-
-            for category in categories:
-                if category not in ASSISTANCE_CATEGORIES:
-                    continue
-
-                if category not in assistance_groups:
-                    assistance_groups[category] = []
-
-                # Prevent duplicate scheme entries within a category.
-                existing_ids = {
-                    item.get("scheme_id")
-                    for item in assistance_groups[category]
-                }
-
-                if scheme.get("scheme_id") not in existing_ids:
-                    assistance_groups[category].append(scheme)
-
-        available_categories = list(assistance_groups.keys())
-
-        logger.info(
-            "Assistance grouping completed | Categories: %s | Schemes: %s",
-            len(available_categories),
-            len({
-                scheme.get("scheme_id")
-                for schemes in assistance_groups.values()
-                for scheme in schemes
-            }),
+    if state.get("classification_status") != "success":
+        raise ValueError(
+            "Cannot group schemes because classification did not succeed: "
+            f"{state.get('classification_error', 'unknown error')}"
         )
 
-        return {
-            "assistance_groups": assistance_groups,
-            "available_assistance_categories": available_categories,
-            "selection_stage": "category",
-            "selected_assistance_category": "",
-        }
+    direct_matches = state.get("direct_matches", [])
+    related_alternatives = state.get("related_alternatives", [])
+    relevant_schemes = direct_matches + related_alternatives
+    assistance_groups = {}
 
-    except Exception:
-        logger.exception("Failed to group schemes by assistance category")
+    for scheme in relevant_schemes:
+        categories = scheme.get("assistance_categories", [])
+        if not isinstance(categories, list):
+            continue
 
-        return {
-            "assistance_groups": {},
-            "available_assistance_categories": [],
-            "selection_stage": "",
-            "selected_assistance_category": "",
-        }
+        for category in categories:
+            if category not in ASSISTANCE_CATEGORIES:
+                continue
+
+            group = assistance_groups.setdefault(category, [])
+            existing_ids = {
+                item.get("scheme_id")
+                for item in group
+            }
+            if scheme.get("scheme_id") not in existing_ids:
+                group.append(scheme)
+
+    available_categories = list(assistance_groups)
+
+    unique_scheme_count = len({
+        scheme.get("scheme_id")
+        for schemes in assistance_groups.values()
+        for scheme in schemes
+    })
+
+    logger.info(
+        "Assistance grouping completed | Categories: %d | Schemes: %d",
+        len(available_categories),
+        unique_scheme_count,
+    )
+
+    return {
+        "assistance_groups": assistance_groups,
+        "available_assistance_categories": available_categories,
+        "selection_stage": "category",
+        "selected_assistance_category": "",
+    }
+
 
 def scheme_response_node(state: AgentState) -> dict:
     """
