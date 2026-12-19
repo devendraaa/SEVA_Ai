@@ -40,4 +40,10 @@ dependencies = [
     "tavily-python>=0.8.5",
     "tiktoken>=0.14.0",
     "boto3>=1.35.0",
+    "presidio-analyzer>=2.2.366",
+    "presidio-anonymizer>=2.2.366",
+    "nemoguardrails>=0.25.0",
+    "deepeval>=4.3.7",
+    "slowapi>=0.1.10",
+    "pydantic>=2.14.2",
 ]
