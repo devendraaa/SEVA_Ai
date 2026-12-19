@@ -1,6 +1,4 @@
-
 from src.security.pii.pii_detector import PIIDetector
-
 
 def test_detect_indian_identifiers():
     detector = PIIDetector()

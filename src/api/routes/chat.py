@@ -3,6 +3,7 @@ import logging
 from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException
+from src.security.pii.pii_anonymizer import PIIAnonymizer
 
 from cloud.aws.postgres_ttl import (
     register_thread_ttl,
@@ -17,6 +18,8 @@ from observability.langfuse_client import get_langfuse_client
 
 logger = logging.getLogger(__name__)
 
+pii_anonymizer = PIIAnonymizer()
+
 router = APIRouter(tags=["Chat"])
 
 
@@ -24,7 +27,8 @@ router = APIRouter(tags=["Chat"])
 async def chat(request: ChatRequest):
     """Execute the SEVA LangGraph agent."""
 
-    query = request.query.strip()
+    # query = request.query.strip()
+    query = pii_anonymizer.anonymize(request.query.strip())
     thread_id = request.thread_id or str(uuid4())
 
     try:
