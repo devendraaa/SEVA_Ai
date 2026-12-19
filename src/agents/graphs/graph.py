@@ -12,6 +12,7 @@ from langgraph.graph import StateGraph, START, END
 from agents.state.agent_state import AgentState
 from agents.nodes.nodes import (
     check_scheme_selection,
+    decision_intent_node,
     classify_intent,
     understand_query,
     route_intent,
@@ -24,9 +25,11 @@ from agents.nodes.nodes import (
     selected_scheme_answer_node,
     general_help_node,
 )
-# from agents.nodes.freshness_node import scheme_freshness_node
 from observability.tracing import trace_span
-from cloud.aws.aws_db_connection import (get_checkpointer,reset_checkpointer)
+from cloud.aws.aws_db_connection import (
+    get_checkpointer,
+    reset_checkpointer,
+)
 from src.security.pii.pii_anonymizer import PIIAnonymizer
 
 logger = logging.getLogger(__name__)
@@ -46,13 +49,13 @@ def route_selection(state: AgentState) -> str:
     if state.get("selection_error"):
         return "selection_prompt"
 
+    # Explicit numeric scheme selection must bypass decision routing.
     if state.get("selection_confirmed"):
         return "selected_scheme_retrieval"
 
-    # A selected scheme owns the follow-up conversation. Do not run
-    # intent classification or query understanding again.
+    # Check acknowledgements before retrieving selected scheme details.
     if state.get("scheme_selected") and state.get("selected_scheme_id"):
-        return "selected_scheme_retrieval"
+        return "decision_intent"
 
     if (
         state.get("selection_stage") == "scheme"
@@ -60,6 +63,29 @@ def route_selection(state: AgentState) -> str:
     ):
         return "scheme_response"
 
+    return "decision_intent"
+
+
+def route_decision_intent(state: AgentState) -> str:
+    """Route based on Gemini Decision result."""
+
+    decision_route = state.get("decision_route")
+
+    if decision_route == "acknowledgement":
+        return "end"
+
+    # Preserve the selected-scheme conversation flow.
+    if state.get("scheme_selected") and state.get("selected_scheme_id"):
+        if decision_route == "continue":
+            return "selected_scheme_retrieval"
+
+        # Safe fallback if Gemini Decision fails or is uncertain.
+        return "selected_scheme_retrieval"
+
+    if decision_route == "continue":
+        return "understand_query"
+
+    # Fallback to existing intent classification.
     return "classify_intent"
 
 
@@ -78,34 +104,55 @@ async def build_agent():
 
         # Register nodes
         workflow.add_node("check_scheme_selection", check_scheme_selection)
+        workflow.add_node("decision_intent", decision_intent_node)
         workflow.add_node("classify_intent", classify_intent)
         workflow.add_node("understand_query", understand_query)
         workflow.add_node("scheme_search", scheme_search_node)
-        workflow.add_node("selected_scheme_retrieval",selected_scheme_retrieval_node)
+        workflow.add_node(
+            "selected_scheme_retrieval",
+            selected_scheme_retrieval_node,
+        )
         workflow.add_node("scheme_classification", scheme_classification_node)
-        workflow.add_node("scheme_classification_error", scheme_classification_error_node)
-        workflow.add_node("scheme_assistance_grouping", scheme_assistance_grouping_node)
-        workflow.add_node("scheme_response",scheme_response_node)
-        workflow.add_node("selected_scheme_answer",selected_scheme_answer_node)
+        workflow.add_node(
+            "scheme_classification_error",
+            scheme_classification_error_node,
+        )
+        workflow.add_node(
+            "scheme_assistance_grouping",
+            scheme_assistance_grouping_node,
+        )
+        workflow.add_node("scheme_response", scheme_response_node)
+        workflow.add_node("selected_scheme_answer", selected_scheme_answer_node)
         workflow.add_node("general_help", general_help_node)
 
         # Entry point
         workflow.add_edge(START, "check_scheme_selection")
 
-        # Existing selection routing
+        # Selection routing
         workflow.add_conditional_edges(
             "check_scheme_selection",
             route_selection,
             {
-                # "selection_complete": END,
                 "selected_scheme_retrieval": "selected_scheme_retrieval",
                 "scheme_response": "scheme_response",
                 "selection_prompt": END,
+                "decision_intent": "decision_intent",
+            },
+        )
+
+        # Gemini Decision routing
+        workflow.add_conditional_edges(
+            "decision_intent",
+            route_decision_intent,
+            {
+                "end": END,
+                "understand_query": "understand_query",
+                "selected_scheme_retrieval": "selected_scheme_retrieval",
                 "classify_intent": "classify_intent",
             },
         )
 
-        # Intent classification
+        # Existing intent classification fallback
         workflow.add_edge("classify_intent", "understand_query")
 
         workflow.add_conditional_edges(
@@ -119,7 +166,7 @@ async def build_agent():
         )
 
         # Scheme discovery
-        workflow.add_edge("scheme_search","scheme_classification")
+        workflow.add_edge("scheme_search", "scheme_classification")
 
         workflow.add_conditional_edges(
             "scheme_classification",
@@ -132,28 +179,23 @@ async def build_agent():
 
         workflow.add_edge("scheme_classification_error", END)
         workflow.add_edge("scheme_assistance_grouping", "scheme_response")
-
         workflow.add_edge("scheme_response", END)
 
-        # Selected scheme: retrieve -> verify -> answer
-        workflow.add_edge("selected_scheme_retrieval","selected_scheme_answer")
-
+        # Selected scheme: retrieve -> answer
+        workflow.add_edge(
+            "selected_scheme_retrieval",
+            "selected_scheme_answer",
+        )
         workflow.add_edge("selected_scheme_answer", END)
 
         # General questions
         workflow.add_edge("general_help", END)
 
-        logger.info("SEVA agent graph compiled successfully.")
-
-        # return workflow.compile(checkpointer=get_checkpointer())
         checkpointer = await get_checkpointer()
 
-        agent = workflow.compile(
-            checkpointer=checkpointer
-        )
+        agent = workflow.compile(checkpointer=checkpointer)
 
         logger.info("SEVA agent graph compiled successfully.")
-
         return agent
 
     except Exception:
@@ -178,8 +220,7 @@ async def run_agent(
             user_state=user_state,
         )
 
-        # Central privacy boundary: sanitize every caller before graph state,
-        # conversation history, logs, or Langfuse can receive the query.
+        # Central privacy boundary
         safe_query = _pii_anonymizer.anonymize(validated.query)
 
         if _agent is None:
@@ -224,7 +265,9 @@ async def run_agent(
                 )
 
             except psycopg.OperationalError:
-                logger.warning("Database connection lost. Rebuilding agent.")
+                logger.warning(
+                    "Database connection lost. Rebuilding agent."
+                )
 
                 _agent = None
                 await reset_checkpointer()
@@ -251,10 +294,15 @@ async def run_agent(
                     "process_cpu_percent": round(
                         (cpu_seconds / elapsed) * 100, 2
                     ) if elapsed else 0,
-                    "memory_before_mb": round(memory_before / (1024 ** 2), 2),
-                    "memory_after_mb": round(memory_after / (1024 ** 2), 2),
+                    "memory_before_mb": round(
+                        memory_before / (1024 ** 2), 2
+                    ),
+                    "memory_after_mb": round(
+                        memory_after / (1024 ** 2), 2
+                    ),
                     "memory_delta_mb": round(
-                        (memory_after - memory_before) / (1024 ** 2), 2
+                        (memory_after - memory_before) / (1024 ** 2),
+                        2,
                     ),
                 }
 

@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 from langchain_core.messages import AIMessage
+from functools import lru_cache
+from google import genai
 
 from agents.state.agent_state import AgentState
 from agents.tools.scheme_tool import search_schemes
@@ -117,6 +119,98 @@ class QueryUnderstanding(BaseModel):
     rewritten_query: str
     entities: QueryEntities
     missing_information: list[str] = Field(default_factory=list)
+
+# --------------------------------------------------
+# GEMINI DECISION 2
+# --------------------------------------------------
+
+DECISION_MODEL = "gemini-decision-2"
+
+DECISION_CRITERIA = {
+    "acknowledgement": (
+        "Simple standalone acknowledgement or thanks, "
+        "not an answer to a previous assistant question."
+    ),
+    "scheme_discovery": "User wants to discover government schemes.",
+    "scheme_details": "User asks about government scheme details.",
+    "eligibility_check": "User asks about scheme eligibility.",
+    "scheme_comparison": "User wants to compare schemes.",
+    "hospital_search": "User wants to find hospitals.",
+    "general": "General conversation or other questions.",
+}
+
+
+@lru_cache(maxsize=1)
+def get_decision_client():
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is missing")
+
+    return genai.Client(
+        api_key=api_key,
+        http_options={"api_version": "v1beta"},
+    )
+
+def decision_intent_node(state: AgentState) -> dict:
+    query = str(state.get("query", "")).strip()
+
+    try:
+        response = get_decision_client().decisions.create(
+            model=DECISION_MODEL,
+            input=query,
+            questions={
+                "intent": {
+                    "type": "choice",
+                    "instructions": (
+                        "Classify the user's current message. "
+                        "Use conversation context where available. "
+                        "Do not classify an answer to a previous "
+                        "assistant question as an acknowledgement."
+                    ),
+                    "criteria": DECISION_CRITERIA,
+                }
+            },
+        )
+
+        decision = (response.answers or {}).get("intent")
+
+        if not decision:
+            raise ValueError("Decision response is empty.")
+
+        intent = decision.choice
+        confidence = float(decision.confidence or 0)
+
+        logger.info(
+            "Gemini Decision | intent=%s | confidence=%.3f",
+            intent,
+            confidence,
+        )
+
+        if intent == "acknowledgement" and confidence >= 0.80:
+            answer = "Got it! You can ask me whenever you're ready."
+
+            return {
+                "decision_route": "acknowledgement",
+                "decision_intent": intent,
+                "decision_confidence": confidence,
+                "answer": answer,
+                "messages": [AIMessage(content=answer)],
+            }
+
+        if intent not in DECISION_CRITERIA or confidence < 0.70:
+            return {"decision_route": "fallback"}
+
+        return {
+            "decision_route": "continue",
+            "decision_intent": intent,
+            "decision_confidence": confidence,
+            "intent": intent,
+        }
+
+    except Exception:
+        logger.exception("Gemini Decision failed.")
+        return {"decision_route": "fallback"}
 
 def classify_intent(state: AgentState) -> dict:
     try:

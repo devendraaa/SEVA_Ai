@@ -59,3 +59,7 @@ class AgentState(TypedDict, total=False):
     selected_assistance_category: str
 
     selection_error: bool
+
+    decision_route: str
+    decision_intent: str
+    decision_confidence: float
