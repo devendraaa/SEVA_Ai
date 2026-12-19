@@ -27,10 +27,12 @@ from agents.nodes.nodes import (
 # from agents.nodes.freshness_node import scheme_freshness_node
 from observability.tracing import trace_span
 from cloud.aws.aws_db_connection import (get_checkpointer,reset_checkpointer)
+from src.security.pii.pii_anonymizer import PIIAnonymizer
 
 logger = logging.getLogger(__name__)
 
 _agent = None
+_pii_anonymizer = PIIAnonymizer()
 
 
 class UserInput(BaseModel):
@@ -172,9 +174,13 @@ async def run_agent(
 
     try:
         validated = UserInput(
-            query=query,
+            query=query.strip(),
             user_state=user_state,
         )
+
+        # Central privacy boundary: sanitize every caller before graph state,
+        # conversation history, logs, or Langfuse can receive the query.
+        safe_query = _pii_anonymizer.anonymize(validated.query)
 
         if _agent is None:
             _agent = await build_agent()
@@ -190,17 +196,17 @@ async def run_agent(
         )
 
         agent_input = {
-            "query": validated.query,
+            "query": safe_query,
             "user_state": user_state,
             "user_category": user_category,
             "user_occupation": user_occupation,
-            "messages": [HumanMessage(content=validated.query)],
+            "messages": [HumanMessage(content=safe_query)],
         }
 
         with trace_span(
             name="seva-agent-request",
             input_data={
-                "query": validated.query,
+                "query": safe_query,
                 "user_state": user_state,
                 "user_category": user_category,
                 "user_occupation": user_occupation,
