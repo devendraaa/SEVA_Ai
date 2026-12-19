@@ -61,6 +61,10 @@ def get_detail_db():
     """Return the cached detail vector store."""
     return get_retrieval_resources()[1]
 
+def get_discovery_db():
+    """Return the cached discovery vector store."""
+    return get_retrieval_resources()[0]
+
 def get_verified_updates_db():
     """Return the cached verified scheme updates collection."""
     global _verified_updates_db
