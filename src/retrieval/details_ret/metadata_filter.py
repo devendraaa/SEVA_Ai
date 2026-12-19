@@ -15,12 +15,12 @@ FIELD_ROUTING = {
         re.IGNORECASE,
     ),
     "eligibility": re.compile(
-        r"\b(eligib|qualif|criteria|who can|who is eligible|"
+        r"\b(eligib\w*|qualif\w*|criteria|who can|who is eligible|"
         r"caste|category|income limit|age limit)\b",
         re.IGNORECASE,
     ),
     "exclusions": re.compile(
-        r"\b(exclu|not eligible|cannot apply|ineligible)\b",
+        r"\b(exclu\w*|not eligible|cannot apply|ineligible)\b",
         re.IGNORECASE,
     ),
     "documents_required": re.compile(
