@@ -564,7 +564,7 @@ def selected_scheme_retrieval_node(state: AgentState) -> dict:
                 "top_k": 8,
             },
             metadata={
-                "retrieval_method": "chroma_similarity_search_with_scheme_filter",
+                "retrieval_method": "dual_collection_scheme_filtered_similarity_search",
                 "experiment_version": os.getenv(
                     "SEVA_EXPERIMENT_VERSION", "baseline"
                 ),
@@ -594,6 +594,8 @@ def selected_scheme_retrieval_node(state: AgentState) -> dict:
                 span.update(
                     output={
                         "chunk_count": len(detail_documents),
+                        "primary_collection": result["primary_collection"],
+                        "source_field_counts": result["source_field_counts"],
                         "retrieval_latency_seconds": result["latency"],
                         "scheme_id_filter": scheme_id,
                     }
