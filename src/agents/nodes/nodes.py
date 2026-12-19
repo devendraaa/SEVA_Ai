@@ -9,7 +9,6 @@ from functools import lru_cache
 from google import genai
 
 from agents.state.agent_state import AgentState
-from agents.tools.scheme_tool import search_schemes
 from generation.llm.llm import invoke_llm
 from agents.tools.scheme_tool import search_schemes, get_detail_db, get_discovery_db
 from retrieval.details_ret.metadata_filter import retrieve_scheme_details
