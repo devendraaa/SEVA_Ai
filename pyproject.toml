@@ -46,4 +46,5 @@ dependencies = [
     "deepeval>=4.3.7",
     "slowapi>=0.1.10",
     "pydantic>=2.14.2",
+    "botocore[crt]>=1.44.5",
 ]
