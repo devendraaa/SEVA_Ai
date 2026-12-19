@@ -11,7 +11,7 @@ from google import genai
 from agents.state.agent_state import AgentState
 from agents.tools.scheme_tool import search_schemes
 from generation.llm.llm import invoke_llm
-from agents.tools.scheme_tool import search_schemes, get_detail_db
+from agents.tools.scheme_tool import search_schemes, get_detail_db, get_discovery_db
 from retrieval.details_ret.metadata_filter import retrieve_scheme_details
 from src.agents.constants.assistance_categories import ASSISTANCE_CATEGORIES
 from observability.tracing import trace_span
@@ -555,6 +555,7 @@ def selected_scheme_retrieval_node(state: AgentState) -> dict:
         )
 
         detail_db = get_detail_db()
+        discovery_db = get_discovery_db()
 
         with trace_span(
             name="scheme-detail-retrieval",
@@ -574,6 +575,7 @@ def selected_scheme_retrieval_node(state: AgentState) -> dict:
             result = retrieve_scheme_details(
                 scheme_id=scheme_id,
                 detail_db=detail_db,
+                discovery_db=discovery_db,
                 query=query,
                 k=8,
             )
