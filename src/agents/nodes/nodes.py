@@ -1174,6 +1174,36 @@ def scheme_classification_node(state: AgentState) -> dict:
                     }
                 )
 
+        # Print every retrieved scheme after LLM classification.
+        # This is useful for collecting real retrieval examples for the
+        # Discovery Golden Dataset few-shot prompt.
+        candidates_by_id = {
+            scheme.get("scheme_id"): scheme
+            for scheme in candidates
+            if scheme.get("scheme_id")
+        }
+
+        print("\\n========== CLASSIFIED SCHEME CANDIDATES ==========")
+        for group_key, group_label in (
+            ("direct_matches", "DIRECT MATCHES"),
+            ("related_alternatives", "RELATED ALTERNATIVES"),
+            ("not_relevant", "NOT RELEVANT"),
+        ):
+            items = classification_result.get(group_key, [])
+            print(f"\\n--- {group_label} ({len(items)}) ---")
+
+            for item in items:
+                scheme_id = item.get("scheme_id")
+                scheme = candidates_by_id.get(scheme_id, {})
+                scheme_name = (
+                    scheme.get("scheme_name")
+                    or _extract_scheme_information(scheme).get("scheme_name")
+                    or "Unknown scheme"
+                )
+                print(f"{scheme_name} | scheme_id: {scheme_id}")
+
+        print("==================================================\\n")
+
         logger.info(
             "Scheme classification completed | direct=%d | related=%d | "
             "not_relevant=%d",
