@@ -1,0 +1,249 @@
+[
+    {
+        "scheme_id": "-aG_F5gBXu-iUKXqinak",
+        "user_profile": {
+            "state": "Himachal Pradesh",
+            "occupation": "Building/Construction Worker",
+            "category": null
+        },
+        "user_queries": [
+            "Are there any government schemes that provide financial assistance to families with newborn girl children?",
+            "I work in construction and recently had a baby girl—what benefits can I claim for my daughter?",
+            "How can I ensure a secure savings fund for my daughters as a building worker?"
+        ]
+    },
+    {
+        "scheme_id": "eaHmF5gBXu-iUKXq2ngH",
+        "user_profile": {
+            "state": "Haryana",
+            "occupation": null,
+            "category": null
+        },
+        "user_queries": [
+            "What financial assistance is available for widows of deceased army personnel to support their children?",
+            "Are there any pension supplements for families of ex‑servicemen who died while in service?",
+            "Can I get extra pension support for my kids after my husband, who was in the armed forces, passed away?"
+        ]
+    },
+    {
+        "scheme_id": "UMctc54B0AGc0F0iSRO2",
+        "user_profile": {
+            "state": "Maharashtra",
+            "occupation": null,
+            "category": "OBC"
+        },
+        "user_queries": [
+            "What government scholarships are available for students studying in class 9 or 10?",
+            "I'm a class 9 student from a low‑income family; is there any scholarship I can apply for?",
+            "Are there any scholarship programs that give extra support to girl students in secondary school?"
+        ]
+    },
+    {
+        "scheme_id": "5KHVF5gBXu-iUKXqtXeV",
+        "user_profile": {
+            "state": "Odisha",
+            "occupation": "Government employee",
+            "category": null
+        },
+        "user_queries": [
+            "What international exposure trips are available for government officials to learn from other countries?",
+            "I work for a state department and want to know how I can be considered for an overseas visit to places like Singapore or Dubai.",
+            "Are there any government‑sponsored tours for delegates that help them understand tourism and trade practices abroad?"
+        ]
+    },
+    {
+        "scheme_id": "phe0F5gB5uF80_MGFY_C",
+        "user_profile": {
+            "state": "Maharashtra",
+            "occupation": "M.Tech graduate",
+            "category": "SC"
+        },
+        "user_queries": [
+            "I need financial support to start a Ph.D. research project in engineering.",
+            "Are there any fellowships that fund doctoral studies in technology fields?",
+            "What kind of research grants are offered for postgraduate engineers aiming for a Ph.D.?"
+        ]
+    },
+    {
+        "scheme_id": "IMbZF5gB0AGc0F0iUTdN",
+        "user_profile": {
+            "state": "Madhya Pradesh",
+            "occupation": null,
+            "category": null
+        },
+        "user_queries": [
+            "What scholarships are offered for school‑going girls who have lost their fathers?",
+            "My girl child studies in a government school and her father is no longer alive; can she receive any financial aid?",
+            "Is there any government assistance to help fatherless girls continue their education from primary to higher secondary?"
+        ]
+    },
+    {
+        "scheme_id": "maHTF5gBXu-iUKXqGXeD",
+        "user_profile": {
+            "state": "Puducherry",
+            "occupation": null,
+            "category": "Widow"
+        },
+        "user_queries": [
+            "What government pensions are available for senior citizens in India?",
+            "I am a widow; is there any monthly financial assistance I can apply for?",
+            "I need help covering my everyday expenses after my husband died, are there any regular cash benefits for people like me?"
+        ]
+    },
+    {
+        "scheme_id": "pqFhbJoBXu-iUKXq2nwK",
+        "user_profile": {
+            "state": "Uttarakhand",
+            "occupation": null,
+            "category": null
+        },
+        "user_queries": [
+            "I want to start a small broiler farm, what kind of government support is available for poultry businesses?",
+            "As a woman looking to set up a poultry farm, are there any subsidies or grants I can apply for?",
+            "What assistance does the government provide for building facilities for a broiler farm?"
+        ]
+    },
+    {
+        "scheme_id": "cxfpF5gB5uF80_MGY5Pu",
+        "user_profile": {
+            "state": "Jharkhand",
+            "occupation": null,
+            "category": "SC"
+        },
+        "user_queries": [
+            "I am looking for free skill development programs that can improve job prospects for young people.",
+            "As a 24‑year‑old, I need government‑run training courses that are recognized by the industry. What options are available?",
+            "What schemes offer industry‑relevant skill training for youth aged 18‑35 that follows the National Skills Qualifications Framework?"
+        ]
+    },
+    {
+        "scheme_id": "XKE9GJgBXu-iUKXqEXlg",
+        "user_profile": {
+            "state": "Rajasthan",
+            "occupation": "Student",
+            "category": null
+        },
+        "user_queries": [
+            "What financial support is available for girls pursuing higher education through distance learning?",
+            "I am a girl student enrolled in a distance education program—can I get any fee reimbursement?",
+            "I want to continue my diploma via distance mode but can't afford the fees; are there schemes that cover tuition for girls?"
+        ]
+    },
+    {
+        "scheme_id": "wxe-F5gB5uF80_MGYpEs",
+        "user_profile": {
+            "state": "Madhya Pradesh",
+            "occupation": null,
+            "category": "SC"
+        },
+        "user_queries": [
+            "I want to start my own small business but I'm currently unemployed; are there any government schemes that provide financial support for women like me?",
+            "As an unemployed woman from a scheduled caste, how can I get funding to begin a trade or service venture?",
+            "What types of financial assistance are available for women who want to launch a business in industry, service, or trade sectors?"
+        ]
+    },
+    {
+        "scheme_id": "nhe5F5gB5uF80_MGUZD8",
+        "user_profile": {
+            "state": "Puducherry",
+            "occupation": "Unemployed",
+            "category": null
+        },
+        "user_queries": [
+            "What government programs are available to help unemployed youth gain vocational skills?",
+            "I am a young woman without a job looking for free training in a trade—any schemes for me?",
+            "How can I get skill training to start my own small business after being unemployed?"
+        ]
+    },
+    {
+        "scheme_id": "tRfTF5gB5uF80_MGQpJa",
+        "user_profile": {
+            "state": "Tamil Nadu",
+            "occupation": null,
+            "category": "OBC"
+        },
+        "user_queries": [
+            "What government assistance is available for migrants who want to start a small manufacturing, trading or service business?",
+            "I returned to Tamil Nadu after the COVID lockdown and want to set up a livelihood project—can I get any financial support?",
+            "Are there schemes that help returning migrants create jobs and earn a living after the pandemic?"
+        ]
+    },
+    {
+        "scheme_id": "86G5F5gBXu-iUKXqz3WK",
+        "user_profile": {
+            "state": "Gujarat",
+            "occupation": null,
+            "category": null
+        },
+        "user_queries": [
+            "What financial assistance is provided to couples when one or both spouses have a disability?",
+            "I have a disability and am getting married soon; can the government help cover any wedding costs?",
+            "Is there a one‑time monetary support for disabled couples after they get married?"
+        ]
+    },
+    {
+        "scheme_id": "tBdn_pgB5uF80_MGiJSp",
+        "user_profile": {
+            "state": "Gujarat",
+            "occupation": "Fish farmer",
+            "category": "SC"
+        },
+        "user_queries": [
+            "I want to start a backyard fish farming setup, are there any government subsidies I can apply for?",
+            "As a small inland fish farmer, how can I get help to set up a mini recirculating aquaculture system?",
+            "What financial support is provided for building a fish hatchery or RAS unit to boost inland fish production?"
+        ]
+    },
+    {
+        "scheme_id": "h8bnF5gB0AGc0F0iYTc6",
+        "user_profile": {
+            "state": "Madhya Pradesh",
+            "occupation": null,
+            "category": "ST"
+        },
+        "user_queries": [
+            "What government financial support is available for tribal girls continuing their studies after 10th grade?",
+            "I am a tribal girl about to start 11th class, are there any cash incentives from the government?",
+            "Are there any schemes that provide yearly cash assistance to regular tribal girl students entering higher secondary?"
+        ]
+    },
+    {
+        "scheme_id": "J8edbJ0B0AGc0F0iugvq",
+        "user_profile": {
+            "state": "Maharashtra",
+            "occupation": "Scientist",
+            "category": "OBC"
+        },
+        "user_queries": [
+            "What government funding options are available for recent PhD graduates to continue their research?",
+            "I have completed my PhD within the last three years and want a post‑doctoral position with research support—what schemes can I apply for?",
+            "Are there any central programs that provide fellowships for research on communicable diseases and nutrition for early‑career scientists?"
+        ]
+    },
+    {
+        "scheme_id": "YaG8F5gBXu-iUKXqUXaS",
+        "user_profile": {
+            "state": "Haryana",
+            "occupation": "Entrepreneur",
+            "category": "OBC"
+        },
+        "user_queries": [
+            "I am a woman wanting to start a small business, what government loans can I apply for?",
+            "As a woman from an OBC background in Haryana, how can I get financial support to grow my home‑based enterprise?",
+            "I need a low‑interest loan to buy equipment for my handmade crafts business, are there any state schemes for women entrepreneurs?"
+        ]
+    },
+    {
+        "scheme_id": "vxfTF5gB5uF80_MGn5JK",
+        "user_profile": {
+            "state": "Kerala",
+            "occupation": null,
+            "category": null
+        },
+        "user_queries": [
+            "What financial assistance is offered by the government for widows who are over 50 and have a very low family income?",
+            "I am a widow above 50 years old with a family income under 1 lakh; are there any government programs that can help me financially?",
+            "Are there any schemes that provide monetary support to elderly widows living in poverty?"
+        ]
+    }
+]
