@@ -1120,7 +1120,7 @@ def scheme_classification_node(state: AgentState) -> dict:
             len(classification_inputs),
         )
 
-        prompt = load_prompt("classification_v3.txt")
+        prompt = load_prompt("classification_v4.txt")
         replacements = {
             "{rewritten_query}": rewritten_query or original_query,
             "{user_state}": user_state or "Not provided",

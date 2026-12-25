@@ -1,0 +1,979 @@
+[
+  {
+    "query_id": "phe0F5gB5uF80_MGFY_C_Q1",
+    "source_scheme_id": "phe0F5gB5uF80_MGFY_C",
+    "original_question": "I need financial support to start a Ph.D. research project in engineering.",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 9,
+      "related": 6
+    }
+  },
+  {
+    "query_id": "ecd5tJ0B0AGc0F0iPA3S_Q3",
+    "source_scheme_id": "ecd5tJ0B0AGc0F0iPA3S",
+    "original_question": "Is there any assistance for setting up a convention centre or exhibition hall within an industrial cluster?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 5,
+      "not_relevant": 10
+    }
+  },
+  {
+    "query_id": "68ZkFJkB0AGc0F0iyzgR_Q2",
+    "source_scheme_id": "68ZkFJkB0AGc0F0iyzgR",
+    "original_question": "As a widow from a minority community, can I get financial support to set up a self‑employment venture?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 9,
+      "related": 6
+    }
+  },
+  {
+    "query_id": "i6GzF5gBXu-iUKXqIHQD_Q1",
+    "source_scheme_id": "i6GzF5gBXu-iUKXqIHQD",
+    "original_question": "I am looking for government programs that provide safe drinking water to households in rural areas.",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 9,
+      "related": 6
+    }
+  },
+  {
+    "query_id": "i6GzF5gBXu-iUKXqIHQD_Q2",
+    "source_scheme_id": "i6GzF5gBXu-iUKXqIHQD",
+    "original_question": "My village home doesn't have tap water—are there any schemes that can get a tap connection for us?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 7,
+      "not_relevant": 8
+    }
+  },
+  {
+    "query_id": "i6GzF5gBXu-iUKXqIHQD_Q3",
+    "source_scheme_id": "i6GzF5gBXu-iUKXqIHQD",
+    "original_question": "What kind of assistance is available to get a household drinking‑water connection in a rural setting?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 8,
+      "not_relevant": 7
+    }
+  },
+  {
+    "query_id": "PMeo0ZwB0AGc0F0iPwY2_Q1",
+    "source_scheme_id": "PMeo0ZwB0AGc0F0iPwY2",
+    "original_question": "I am a young professional looking to start my own business; what government support is available for self‑employment?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 3,
+      "related": 12
+    }
+  },
+  {
+    "query_id": "yRe-F5gB5uF80_MGYpGV_Q2",
+    "source_scheme_id": "yRe-F5gB5uF80_MGYpGV",
+    "original_question": "I am a landless labourer living in a village; are there any insurance or scholarship schemes for people like me?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 11,
+      "not_relevant": 4
+    }
+  },
+  {
+    "query_id": "yRe-F5gB5uF80_MGYpGV_Q3",
+    "source_scheme_id": "yRe-F5gB5uF80_MGYpGV",
+    "original_question": "How can I get insurance coverage and scholarship benefits as a landless worker without any agricultural land?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 10,
+      "not_relevant": 5
+    }
+  },
+  {
+    "query_id": "Exc9GJgB5uF80_MGBZTv_Q1",
+    "source_scheme_id": "Exc9GJgB5uF80_MGBZTv",
+    "original_question": "What government scholarships are available for students pursuing vocational or technical courses?",
+    "target_status": "not_relevant",
+    "top_15_labels": {
+      "not_relevant": 14,
+      "related": 1
+    }
+  },
+  {
+    "query_id": "C8ezTp4B0AGc0F0iIRJp_Q2",
+    "source_scheme_id": "C8ezTp4B0AGc0F0iIRJp",
+    "original_question": "My family lives in a kutcha house with no adult male; can we get any government housing support?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 15
+    }
+  },
+  {
+    "query_id": "eaF0gpoBXu-iUKXqGqAj_Q2",
+    "source_scheme_id": "eaF0gpoBXu-iUKXqGqAj",
+    "original_question": "I have faced harassment at work and stood up for my rights—can I get any recognition or award for that?",
+    "target_status": "related",
+    "top_15_labels": {
+      "related": 2,
+      "not_relevant": 13
+    }
+  },
+  {
+    "query_id": "bxezF5gB5uF80_MGi4_s_Q1",
+    "source_scheme_id": "bxezF5gB5uF80_MGi4_s",
+    "original_question": "Are there any government schemes that purchase cow dung from cattle owners?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 14,
+      "related": 1
+    }
+  },
+  {
+    "query_id": "bxezF5gB5uF80_MGi4_s_Q2",
+    "source_scheme_id": "bxezF5gB5uF80_MGi4_s",
+    "original_question": "I have cattle and want to sell cow dung to the government - is there a scheme for that?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 14,
+      "related": 1
+    }
+  },
+  {
+    "query_id": "bxezF5gB5uF80_MGi4_s_Q3",
+    "source_scheme_id": "bxezF5gB5uF80_MGi4_s",
+    "original_question": "What kind of government support is available for selling cow dung?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 13,
+      "related": 2
+    }
+  },
+  {
+    "query_id": "5ca0F5gB0AGc0F0iEDNR_Q2",
+    "source_scheme_id": "5ca0F5gB0AGc0F0iEDNR",
+    "original_question": "I am a person with a disability and need help getting assistive devices to improve my daily life. Is there any government support available?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 14,
+      "related": 1
+    }
+  },
+  {
+    "query_id": "z6H9F5gBXu-iUKXqaHjI_Q2",
+    "source_scheme_id": "z6H9F5gBXu-iUKXqaHjI",
+    "original_question": "I work as an unorganized sector worker and need to know how to obtain a social freedom card for provident fund benefits.",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 13,
+      "related": 2
+    }
+  },
+  {
+    "query_id": "z6H9F5gBXu-iUKXqaHjI_Q3",
+    "source_scheme_id": "z6H9F5gBXu-iUKXqaHjI",
+    "original_question": "What kind of assistance can unorganized workers receive through a social freedom card to improve their social security?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "LaI-m50BXu-iUKXqPFEM_Q1",
+    "source_scheme_id": "LaI-m50BXu-iUKXqPFEM",
+    "original_question": "Are there any government programmes that support sharing new building materials and waste‑management technologies with companies and research institutions?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 13,
+      "related": 2
+    }
+  },
+  {
+    "query_id": "LaI-m50BXu-iUKXqPFEM_Q2",
+    "source_scheme_id": "LaI-m50BXu-iUKXqPFEM",
+    "original_question": "I own a small manufacturing business and I want to know how I can obtain new eco‑friendly construction materials and waste‑collection equipment through this government effort.",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 15
+    }
+  },
+  {
+    "query_id": "LaI-m50BXu-iUKXqPFEM_Q3",
+    "source_scheme_id": "LaI-m50BXu-iUKXqPFEM",
+    "original_question": "What financial help or resources are available for buying sensor‑based bins and automatic waste collection systems for my neighbourhood?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 2,
+      "not_relevant": 13
+    }
+  },
+  {
+    "query_id": "4hf-F5gB5uF80_MGUpM5_Q2",
+    "source_scheme_id": "4hf-F5gB5uF80_MGUpM5",
+    "original_question": "How can our university get support to improve its global ranking and research capabilities?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 3,
+      "not_relevant": 12
+    }
+  },
+  {
+    "query_id": "hRefTpoB5uF80_MGRpVQ_Q3",
+    "source_scheme_id": "hRefTpoB5uF80_MGRpVQ",
+    "original_question": "Can I get financial aid for travel, logistics, or stall rent to sell my handmade products?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 15
+    }
+  },
+  {
+    "query_id": "c6G8F5gBXu-iUKXqV3ZG_Q3",
+    "source_scheme_id": "c6G8F5gBXu-iUKXqV3ZG",
+    "original_question": "I want to learn new computer-aided design skills for my handmade products—are there any government schemes that provide training and financial aid for that?",
+    "target_status": "related",
+    "top_15_labels": {
+      "related": 4,
+      "not_relevant": 11
+    }
+  },
+  {
+    "query_id": "S8bbF5gB0AGc0F0i4Ddz_Q3",
+    "source_scheme_id": "S8bbF5gB0AGc0F0i4Ddz",
+    "original_question": "Are there schemes that support girls and women in difficult situations?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 12,
+      "not_relevant": 3
+    }
+  },
+  {
+    "query_id": "cMbBF5gB0AGc0F0iiTYS_Q2",
+    "source_scheme_id": "cMbBF5gB0AGc0F0iiTYS",
+    "original_question": "Can I get financial support for my research?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 12,
+      "related": 3
+    }
+  },
+  {
+    "query_id": "saIuxpsBXu-iUKXq1UTW_Q1",
+    "source_scheme_id": "saIuxpsBXu-iUKXq1UTW",
+    "original_question": "Can I get financial help to continue my studies?",
+    "target_status": "related",
+    "top_15_labels": {
+      "related": 14,
+      "not_relevant": 1
+    }
+  },
+  {
+    "query_id": "saIuxpsBXu-iUKXq1UTW_Q3",
+    "source_scheme_id": "saIuxpsBXu-iUKXq1UTW",
+    "original_question": "What support can I get for my education expenses?",
+    "target_status": "related",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "ehezF5gB5uF80_MGj48A_Q1",
+    "source_scheme_id": "ehezF5gB5uF80_MGj48A",
+    "original_question": "I am looking for IT training that can help me get a job. Is support available?",
+    "target_status": "not_relevant",
+    "top_15_labels": {
+      "related": 5,
+      "not_relevant": 10
+    }
+  },
+  {
+    "query_id": "ehezF5gB5uF80_MGj48A_Q2",
+    "source_scheme_id": "ehezF5gB5uF80_MGj48A",
+    "original_question": "Are there short IT courses for unemployed graduates?",
+    "target_status": "not_relevant",
+    "top_15_labels": {
+      "not_relevant": 12,
+      "related": 3
+    }
+  },
+  {
+    "query_id": "ehezF5gB5uF80_MGj48A_Q3",
+    "source_scheme_id": "ehezF5gB5uF80_MGj48A",
+    "original_question": "Can the government help me start a career in IT?",
+    "target_status": "not_relevant",
+    "top_15_labels": {
+      "not_relevant": 11,
+      "related": 4
+    }
+  },
+  {
+    "query_id": "aRjYgZ4B5uF80_MGM23o_Q1",
+    "source_scheme_id": "aRjYgZ4B5uF80_MGM23o",
+    "original_question": "Can I get financial help to continue my studies?",
+    "target_status": "related",
+    "top_15_labels": {
+      "related": 14,
+      "not_relevant": 1
+    }
+  },
+  {
+    "query_id": "aRjYgZ4B5uF80_MGM23o_Q2",
+    "source_scheme_id": "aRjYgZ4B5uF80_MGM23o",
+    "original_question": "Are there scholarships or benefits available for students?",
+    "target_status": "related",
+    "top_15_labels": {
+      "related": 14,
+      "not_relevant": 1
+    }
+  },
+  {
+    "query_id": "aRjYgZ4B5uF80_MGM23o_Q3",
+    "source_scheme_id": "aRjYgZ4B5uF80_MGM23o",
+    "original_question": "What support can I get for my education expenses?",
+    "target_status": "related",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "msYJf5gB0AGc0F0ivjhP_Q2",
+    "source_scheme_id": "msYJf5gB0AGc0F0ivjhP",
+    "original_question": "Is there financial support for people working in transport?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 14,
+      "related": 1
+    }
+  },
+  {
+    "query_id": "5sZ5E5kB0AGc0F0iCzj2_Q2",
+    "source_scheme_id": "5sZ5E5kB0AGc0F0iCzj2",
+    "original_question": "Are there subsidies or grants for new businesses?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 14,
+      "not_relevant": 1
+    }
+  },
+  {
+    "query_id": "PxfiF5gB5uF80_MGiZOl_Q3",
+    "source_scheme_id": "PxfiF5gB5uF80_MGiZOl",
+    "original_question": "Is there government help for mobility or daily living needs?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 4,
+      "not_relevant": 11
+    }
+  },
+  {
+    "query_id": "-cf9zp4B0AGc0F0i9hSL_Q1",
+    "source_scheme_id": "-cf9zp4B0AGc0F0i9hSL",
+    "original_question": "I am looking for IT training that can help me get a job. Is support available?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 6,
+      "not_relevant": 9
+    }
+  },
+  {
+    "query_id": "-cf9zp4B0AGc0F0i9hSL_Q3",
+    "source_scheme_id": "-cf9zp4B0AGc0F0i9hSL",
+    "original_question": "Can the government help me start a career in IT?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 14,
+      "related": 1
+    }
+  },
+  {
+    "query_id": "W6G8F5gBXu-iUKXqT3ab_Q1",
+    "source_scheme_id": "W6G8F5gBXu-iUKXqT3ab",
+    "original_question": "What government support might I be eligible for?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 6,
+      "not_relevant": 9
+    }
+  },
+  {
+    "query_id": "W6G8F5gBXu-iUKXqT3ab_Q2",
+    "source_scheme_id": "W6G8F5gBXu-iUKXqT3ab",
+    "original_question": "Are there any assistance programs for my situation?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 5,
+      "not_relevant": 10
+    }
+  },
+  {
+    "query_id": "W6G8F5gBXu-iUKXqT3ab_Q3",
+    "source_scheme_id": "W6G8F5gBXu-iUKXqT3ab",
+    "original_question": "Can I apply for financial or other government assistance?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 8,
+      "related": 7
+    }
+  },
+  {
+    "query_id": "MqHAF5gBXu-iUKXqb3di_Q1",
+    "source_scheme_id": "MqHAF5gBXu-iUKXqb3di",
+    "original_question": "I am looking for work. Can I get government support?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 4,
+      "not_relevant": 11
+    }
+  },
+  {
+    "query_id": "JqG7F5gBXu-iUKXqVnaX_Q1",
+    "source_scheme_id": "JqG7F5gBXu-iUKXqVnaX",
+    "original_question": "What government support might I be eligible for?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "JqG7F5gBXu-iUKXqVnaX_Q2",
+    "source_scheme_id": "JqG7F5gBXu-iUKXqVnaX",
+    "original_question": "Are there any assistance programs for my situation?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "JqG7F5gBXu-iUKXqVnaX_Q3",
+    "source_scheme_id": "JqG7F5gBXu-iUKXqVnaX",
+    "original_question": "Can I apply for financial or other government assistance?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 14,
+      "not_relevant": 1
+    }
+  },
+  {
+    "query_id": "oxen25gB5uF80_MGrpSy_Q2",
+    "source_scheme_id": "oxen25gB5uF80_MGrpSy",
+    "original_question": "Are there subsidies for fishers to improve their livelihood?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 15
+    }
+  },
+  {
+    "query_id": "lMa8F5gB0AGc0F0iVjX0_Q1",
+    "source_scheme_id": "lMa8F5gB0AGc0F0iVjX0",
+    "original_question": "What government support might I be eligible for?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 11,
+      "not_relevant": 4
+    }
+  },
+  {
+    "query_id": "lMa8F5gB0AGc0F0iVjX0_Q2",
+    "source_scheme_id": "lMa8F5gB0AGc0F0iVjX0",
+    "original_question": "Are there any assistance programs for my situation?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 11,
+      "not_relevant": 4
+    }
+  },
+  {
+    "query_id": "lMa8F5gB0AGc0F0iVjX0_Q3",
+    "source_scheme_id": "lMa8F5gB0AGc0F0iVjX0",
+    "original_question": "Can I apply for financial or other government assistance?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 12,
+      "not_relevant": 3
+    }
+  },
+  {
+    "query_id": "LMbZF5gB0AGc0F0i0TfQ_Q1",
+    "source_scheme_id": "LMbZF5gB0AGc0F0i0TfQ",
+    "original_question": "Can I get financial help to continue my studies?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 10,
+      "not_relevant": 5
+    }
+  },
+  {
+    "query_id": "LMbZF5gB0AGc0F0i0TfQ_Q3",
+    "source_scheme_id": "LMbZF5gB0AGc0F0i0TfQ",
+    "original_question": "What support can I get for my education expenses?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 13,
+      "not_relevant": 2
+    }
+  },
+  {
+    "query_id": "hBe9F5gB5uF80_MGZpGr_Q3",
+    "source_scheme_id": "hBe9F5gB5uF80_MGZpGr",
+    "original_question": "Is there government help for mobility or daily living needs?",
+    "target_status": "related",
+    "top_15_labels": {
+      "not_relevant": 13,
+      "related": 2
+    }
+  },
+  {
+    "query_id": "ZaG8F5gBXu-iUKXqUnZP_Q1",
+    "source_scheme_id": "ZaG8F5gBXu-iUKXqUnZP",
+    "original_question": "What government support might I be eligible for?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "ZaG8F5gBXu-iUKXqUnZP_Q2",
+    "source_scheme_id": "ZaG8F5gBXu-iUKXqUnZP",
+    "original_question": "Are there any assistance programs for my situation?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "ZaG8F5gBXu-iUKXqUnZP_Q3",
+    "source_scheme_id": "ZaG8F5gBXu-iUKXqUnZP",
+    "original_question": "Can I apply for financial or other government assistance?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 14,
+      "not_relevant": 1
+    }
+  },
+  {
+    "query_id": "kKJk-pwBXu-iUKXqIkyG_Q3",
+    "source_scheme_id": "kKJk-pwBXu-iUKXqIkyG",
+    "original_question": "Are there schemes that support girls and women in difficult situations?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 10,
+      "related": 5
+    }
+  },
+  {
+    "query_id": "OqHAF5gBXu-iUKXqcXft_Q1",
+    "source_scheme_id": "OqHAF5gBXu-iUKXqcXft",
+    "original_question": "Can I get financial help with housing or property costs?",
+    "target_status": "related",
+    "top_15_labels": {
+      "not_relevant": 13,
+      "related": 2
+    }
+  },
+  {
+    "query_id": "OqHAF5gBXu-iUKXqcXft_Q2",
+    "source_scheme_id": "OqHAF5gBXu-iUKXqcXft",
+    "original_question": "Are there government concessions for buying or registering a home?",
+    "target_status": "related",
+    "top_15_labels": {
+      "not_relevant": 14,
+      "related": 1
+    }
+  },
+  {
+    "query_id": "OqHAF5gBXu-iUKXqcXft_Q3",
+    "source_scheme_id": "OqHAF5gBXu-iUKXqcXft",
+    "original_question": "What support is available for housing expenses?",
+    "target_status": "related",
+    "top_15_labels": {
+      "not_relevant": 12,
+      "related": 3
+    }
+  },
+  {
+    "query_id": "T6KgCJwBXu-iUKXqz0ZP_Q1",
+    "source_scheme_id": "T6KgCJwBXu-iUKXqz0ZP",
+    "original_question": "Can I get financial help with housing or property costs?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 15
+    }
+  },
+  {
+    "query_id": "T6KgCJwBXu-iUKXqz0ZP_Q3",
+    "source_scheme_id": "T6KgCJwBXu-iUKXqz0ZP",
+    "original_question": "What support is available for housing expenses?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 15
+    }
+  },
+  {
+    "query_id": "DMbXF5gB0AGc0F0i2Td6_Q1",
+    "source_scheme_id": "DMbXF5gB0AGc0F0i2Td6",
+    "original_question": "I am looking for work. Can I get government support?",
+    "target_status": "not_relevant",
+    "top_15_labels": {
+      "not_relevant": 8,
+      "related": 7
+    }
+  },
+  {
+    "query_id": "UBezF5gB5uF80_MGII-U_Q3",
+    "source_scheme_id": "UBezF5gB5uF80_MGII-U",
+    "original_question": "What support can I get for my education expenses?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 14,
+      "not_relevant": 1
+    }
+  },
+  {
+    "query_id": "8RcyGJgB5uF80_MGhZMJ_Q1",
+    "source_scheme_id": "8RcyGJgB5uF80_MGhZMJ",
+    "original_question": "What government support might I be eligible for?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 2,
+      "related": 13
+    }
+  },
+  {
+    "query_id": "8RcyGJgB5uF80_MGhZMJ_Q2",
+    "source_scheme_id": "8RcyGJgB5uF80_MGhZMJ",
+    "original_question": "Are there any assistance programs for my situation?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 2,
+      "related": 13
+    }
+  },
+  {
+    "query_id": "8RcyGJgB5uF80_MGhZMJ_Q3",
+    "source_scheme_id": "8RcyGJgB5uF80_MGhZMJ",
+    "original_question": "Can I apply for financial or other government assistance?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 2,
+      "related": 13
+    }
+  },
+  {
+    "query_id": "YqIO0pwBXu-iUKXqX0qb_Q1",
+    "source_scheme_id": "YqIO0pwBXu-iUKXqX0qb",
+    "original_question": "I am looking for work. Can I get government support?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 6,
+      "not_relevant": 9
+    }
+  },
+  {
+    "query_id": "Mhe7F5gB5uF80_MG0ZEV_Q1",
+    "source_scheme_id": "Mhe7F5gB5uF80_MG0ZEV",
+    "original_question": "Can I get financial help to continue my studies?",
+    "target_status": "related",
+    "top_15_labels": {
+      "related": 9,
+      "not_relevant": 6
+    }
+  },
+  {
+    "query_id": "Mhe7F5gB5uF80_MG0ZEV_Q3",
+    "source_scheme_id": "Mhe7F5gB5uF80_MG0ZEV",
+    "original_question": "What support can I get for my education expenses?",
+    "target_status": "related",
+    "top_15_labels": {
+      "related": 11,
+      "not_relevant": 4
+    }
+  },
+  {
+    "query_id": "xcazF5gB0AGc0F0ijDMI_Q3",
+    "source_scheme_id": "xcazF5gB0AGc0F0ijDMI",
+    "original_question": "Is there government help for mobility or daily living needs?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 4,
+      "not_relevant": 11
+    }
+  },
+  {
+    "query_id": "khfCF5gB5uF80_MGCZJ7_Q2",
+    "source_scheme_id": "khfCF5gB5uF80_MGCZJ7",
+    "original_question": "Are there short IT courses for unemployed graduates?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 12,
+      "related": 3
+    }
+  },
+  {
+    "query_id": "khfCF5gB5uF80_MGCZJ7_Q3",
+    "source_scheme_id": "khfCF5gB5uF80_MGCZJ7",
+    "original_question": "Can the government help me start a career in IT?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 6,
+      "not_relevant": 9
+    }
+  },
+  {
+    "query_id": "Ixc9GJgB5uF80_MGDZR__Q1",
+    "source_scheme_id": "Ixc9GJgB5uF80_MGDZR_",
+    "original_question": "I am looking for IT training that can help me get a job. Is support available?",
+    "target_status": "not_relevant",
+    "top_15_labels": {
+      "not_relevant": 11,
+      "related": 4
+    }
+  },
+  {
+    "query_id": "Ixc9GJgB5uF80_MGDZR__Q3",
+    "source_scheme_id": "Ixc9GJgB5uF80_MGDZR_",
+    "original_question": "Can the government help me start a career in IT?",
+    "target_status": "not_relevant",
+    "top_15_labels": {
+      "not_relevant": 12,
+      "related": 3
+    }
+  },
+  {
+    "query_id": "HsfpGp4B0AGc0F0iIRAe_Q3",
+    "source_scheme_id": "HsfpGp4B0AGc0F0iIRAe",
+    "original_question": "Is there government help for mobility or daily living needs?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 4,
+      "not_relevant": 11
+    }
+  },
+  {
+    "query_id": "JMY7GJgB0AGc0F0iKDge_Q1",
+    "source_scheme_id": "JMY7GJgB0AGc0F0iKDge",
+    "original_question": "What government support might I be eligible for?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "JMY7GJgB0AGc0F0iKDge_Q2",
+    "source_scheme_id": "JMY7GJgB0AGc0F0iKDge",
+    "original_question": "Are there any assistance programs for my situation?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "JMY7GJgB0AGc0F0iKDge_Q3",
+    "source_scheme_id": "JMY7GJgB0AGc0F0iKDge",
+    "original_question": "Can I apply for financial or other government assistance?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "yRj2RJ4B5uF80_MGe2uP_Q1",
+    "source_scheme_id": "yRj2RJ4B5uF80_MGe2uP",
+    "original_question": "I am looking for IT training that can help me get a job. Is support available?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 8,
+      "related": 7
+    }
+  },
+  {
+    "query_id": "yRj2RJ4B5uF80_MGe2uP_Q3",
+    "source_scheme_id": "yRj2RJ4B5uF80_MGe2uP",
+    "original_question": "Can the government help me start a career in IT?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 12,
+      "related": 3
+    }
+  },
+  {
+    "query_id": "Gca_F5gB0AGc0F0iiTa-_Q1",
+    "source_scheme_id": "Gca_F5gB0AGc0F0iiTa-",
+    "original_question": "What government support might I be eligible for?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 14,
+      "not_relevant": 1
+    }
+  },
+  {
+    "query_id": "Gca_F5gB0AGc0F0iiTa-_Q2",
+    "source_scheme_id": "Gca_F5gB0AGc0F0iiTa-",
+    "original_question": "Are there any assistance programs for my situation?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 14,
+      "not_relevant": 1
+    }
+  },
+  {
+    "query_id": "Gca_F5gB0AGc0F0iiTa-_Q3",
+    "source_scheme_id": "Gca_F5gB0AGc0F0iiTa-",
+    "original_question": "Can I apply for financial or other government assistance?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 13,
+      "not_relevant": 2
+    }
+  },
+  {
+    "query_id": "5aIoJZ4BXu-iUKXq1VTd_Q1",
+    "source_scheme_id": "5aIoJZ4BXu-iUKXq1VTd",
+    "original_question": "What government support might I be eligible for?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "5aIoJZ4BXu-iUKXq1VTd_Q2",
+    "source_scheme_id": "5aIoJZ4BXu-iUKXq1VTd",
+    "original_question": "Are there any assistance programs for my situation?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "5aIoJZ4BXu-iUKXq1VTd_Q3",
+    "source_scheme_id": "5aIoJZ4BXu-iUKXq1VTd",
+    "original_question": "Can I apply for financial or other government assistance?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "cqHmF5gBXu-iUKXq0Hi-_Q2",
+    "source_scheme_id": "cqHmF5gBXu-iUKXq0Hi-",
+    "original_question": "Are there subsidies or grants for new businesses?",
+    "target_status": "related",
+    "top_15_labels": {
+      "not_relevant": 9,
+      "related": 6
+    }
+  },
+  {
+    "query_id": "lsazF5gB0AGc0F0iGjPn_Q3",
+    "source_scheme_id": "lsazF5gB0AGc0F0iGjPn",
+    "original_question": "What support can I get for my education expenses?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 7,
+      "not_relevant": 8
+    }
+  },
+  {
+    "query_id": "7BiHTp4B5uF80_MG42uA_Q3",
+    "source_scheme_id": "7BiHTp4B5uF80_MG42uA",
+    "original_question": "What support can I get for my education expenses?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 14,
+      "not_relevant": 1
+    }
+  },
+  {
+    "query_id": "WsZsw5kB0AGc0F0iLTmM_Q1",
+    "source_scheme_id": "WsZsw5kB0AGc0F0iLTmM",
+    "original_question": "What government support might I be eligible for?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 14,
+      "not_relevant": 1
+    }
+  },
+  {
+    "query_id": "WsZsw5kB0AGc0F0iLTmM_Q2",
+    "source_scheme_id": "WsZsw5kB0AGc0F0iLTmM",
+    "original_question": "Are there any assistance programs for my situation?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "WsZsw5kB0AGc0F0iLTmM_Q3",
+    "source_scheme_id": "WsZsw5kB0AGc0F0iLTmM",
+    "original_question": "Can I apply for financial or other government assistance?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "gMawUJgB0AGc0F0ijTi5_Q1",
+    "source_scheme_id": "gMawUJgB0AGc0F0ijTi5",
+    "original_question": "What government support might I be eligible for?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "gMawUJgB0AGc0F0ijTi5_Q2",
+    "source_scheme_id": "gMawUJgB0AGc0F0ijTi5",
+    "original_question": "Are there any assistance programs for my situation?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 11,
+      "not_relevant": 4
+    }
+  },
+  {
+    "query_id": "gMawUJgB0AGc0F0ijTi5_Q3",
+    "source_scheme_id": "gMawUJgB0AGc0F0ijTi5",
+    "original_question": "Can I apply for financial or other government assistance?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 15
+    }
+  },
+  {
+    "query_id": "8MfeY54B0AGc0F0ikxKE_Q1",
+    "source_scheme_id": "8MfeY54B0AGc0F0ikxKE",
+    "original_question": "I am looking for IT training that can help me get a job. Is support available?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 6,
+      "not_relevant": 9
+    }
+  },
+  {
+    "query_id": "8MfeY54B0AGc0F0ikxKE_Q3",
+    "source_scheme_id": "8MfeY54B0AGc0F0ikxKE",
+    "original_question": "Can the government help me start a career in IT?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 14,
+      "related": 1
+    }
+  },
+  {
+    "query_id": "v8azF5gB0AGc0F0iizNP_Q1",
+    "source_scheme_id": "v8azF5gB0AGc0F0iizNP",
+    "original_question": "I am looking for IT training that can help me get a job. Is support available?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "related": 6,
+      "not_relevant": 9
+    }
+  },
+  {
+    "query_id": "v8azF5gB0AGc0F0iizNP_Q3",
+    "source_scheme_id": "v8azF5gB0AGc0F0iizNP",
+    "original_question": "Can the government help me start a career in IT?",
+    "target_status": "not_retrieved",
+    "top_15_labels": {
+      "not_relevant": 14,
+      "related": 1
+    }
+  }
+]

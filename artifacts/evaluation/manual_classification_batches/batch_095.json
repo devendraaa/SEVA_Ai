@@ -1,0 +1,1423 @@
+[
+  {
+    "query_id": "SqE9GJgBXu-iUKXqCHmc_Q2",
+    "source_scheme_id": "SqE9GJgBXu-iUKXqCHmc",
+    "source_scheme_name": null,
+    "user_profile": {
+      "state": "Maharashtra",
+      "occupation": "Student",
+      "category": null
+    },
+    "original_question": "Are there scholarships or benefits available for students?",
+    "rewritten_query": "I live in Maharashtra. Are there scholarships or benefits available for students?",
+    "eligible_scheme_count": 863,
+    "retrieved_schemes": [
+      {
+        "rank": 1,
+        "scheme_id": "xsazF5gB0AGc0F0ijDMV",
+        "name": "Scholarships For Higher Education Abroad To Meritorious Boys And Girls From Open Category",
+        "original_score": 0.711761,
+        "ranking_score": 0.741761,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "GENERAL"
+        ],
+        "brief_description": "The scheme “Scholarships for Higher Education Abroad to Meritorious Boys and Girls from open category” was launched by the Department of Higher and Technical Education, Government of Maharashtra on 4th October 2018.",
+        "benefits": "- The full tuition fee mentioned by the university will be paid by the government.\n- The full amount of personal health insurance will be paid by the government.\n- Subsistence allowance for the entire academic period (GBP 9900 for UK and USD 15400 for all countries except the UK) for the entire academic period as per the rate prescribed by the government.\n- The beneficiary will enjoy trip airfare (one time only).",
+        "eligibility": "1. The candidate and the candidate's mother/father or guardian should be citizens of India and residents of the state of Maharashtra.\n 1. This scheme is applicable to the students from the open/unreserved category.\n 1. Students from the reserved category who wish to apply from the open category are eligible to apply for the scholarships.\n 1. For PG, Diploma after Graduation and Ph.D courses from a foreign educational institution, THE (Times Higher Education) / or QS (Quacquarelli Symonds) Ranking must be within 200.\n 1. Unconditional Offer Letter from the educational institution of abroad.\n 1. Annual family income should be less than ₹ 8,00,000/-.\n 1. The following seats are available for the said scholarship branch / course-wise:\n\n**Sl. No.****Branch/Course****Post Graduate Degree and Post Graduate Diploma****Doctorate****Total**1Art0101022Commerce0101023Science0101024Management0101025Law Course0101 02\n6Engineering/ Architecture Science0404087Pharmacology010102Total101020"
+      },
+      {
+        "rank": 2,
+        "scheme_id": "j8boF5gB0AGc0F0i6Dfk",
+        "name": "Educational Assistance for Degree Course",
+        "original_score": 0.656727,
+        "ranking_score": 0.686727,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State/ UT",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Educational Assistance for Degree Course scheme provides financial assistance to children of registered construction workers pursuing their undergraduate degree (1st, 2nd, 3rd, and 4th year, if applicable). This benefit is also extended to the wife of a registered male worker.",
+        "benefits": "- Financial assistance of ₹20,000/- per year for undergraduate students.",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The student must be enrolled in a degree course (1st, 2nd, 3rd, or 4th year).\n1. The benefit applies to a maximum of two children and the wife of a registered male worker."
+      },
+      {
+        "rank": 3,
+        "scheme_id": "jKHoF5gBXu-iUKXq7Hh8",
+        "name": "Educational Assistance to the Children of the Registered Worker Studying in 11th and 12th Standard",
+        "original_score": 0.643941,
+        "ranking_score": 0.673941,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The \"Educational Assistance\" scheme provides financial support of ₹10,000 per year to children of registered construction workers who are studying in the 11th or 12th standard. The benefit applies to a maximum of two children per worker and extends to the wife of a registered male worker.",
+        "benefits": "- Financial assistance of ₹10,000 per year for children studying in 11th and 12th grades.\n\n> **Note:** Benefit applies to up to two children and the wife of a registered worker.",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The child/wife must be studying in 11th or 12th standard.\n1. Only children and spouse of registered construction workers are eligible to get educational assistance."
+      },
+      {
+        "rank": 4,
+        "scheme_id": "iKHoF5gBXu-iUKXq5ngy",
+        "name": "Educational Assistance for Medical and Engineering Courses",
+        "original_score": 0.636529,
+        "ranking_score": 0.666529,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State/ UT",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Maharashtra Building and Other Construction Workers Welfare Board provides educational assistance to the children and spouses of registered construction workers pursuing medical and engineering degrees.",
+        "benefits": "> **Financial Assistance For:**\n\n- Medical Degree: ₹1,00,000/-\n- Engineering Degree: ₹60,000/-",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The student must be enrolled in a government-recognized medical or engineering institution.\n1. A maximum of two children or the wife of the registered worker can apply."
+      },
+      {
+        "rank": 5,
+        "scheme_id": "txfTF5gB5uF80_MGQpLo",
+        "name": "Meritorious Scholarships To Vjnt And Sbc Students Studying In Secondary Schools",
+        "original_score": 0.632208,
+        "ranking_score": 0.662208,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "VJNT",
+          "SBC"
+        ],
+        "brief_description": "The government of Maharashtra introduced the scheme of meritorious Scholarships to VJNT and SBC students studying in Secondary Schools. To motivate Backward Class students for education.",
+        "benefits": "1. The students will get ₹ 200/- for 5th to 7th standard per annum. \n1. The students will get ₹ 400/- for 8th to 10th standard per annum.",
+        "eligibility": "1. Students who secured more than 50 percent marks in the previous year’s annual examination and stood first or second in the class.\n1. He should belong to VJNT / SBC category.\n1. He should be studying in 5th to 10th standard.\n1. There is no income limit for this scholarship."
+      },
+      {
+        "rank": 6,
+        "scheme_id": "3aG0F5gBXu-iUKXqKXR9",
+        "name": "Savitribai Phule Scholarship For V.J.N.T. And S.B.C. Girl Students Studying In 5th To 7th Standard",
+        "original_score": 0.62467,
+        "ranking_score": 0.65467,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "OBC",
+          "VJNT",
+          "SBC"
+        ],
+        "brief_description": "Savitribai Phule Scholarship is a Scholarship Scheme by the Social Justice and Special Assistance Dept., Govt. of Maharashtra, to encourage the enrollment and to decrease the dropout ratio of Girl Students of Maharashtra from Vimukta Jati and Nomadic Tribes and Special Backward Classes.",
+        "benefits": "{'type': 'paragraph', 'children': [{'text': 'The beneficiary is provided ₹ 60/- per month, i.e. ₹ 600/- for ten months.'}]}",
+        "eligibility": "1. The applicant must be a girl.\n1. The applicant must be a resident of the state of Maharashtra.\n1. The applicant must belong to Vimukta Jati and Nomadic Tribes (VJNT) or Special Backward Classes (SBC) Category. \n1. The applicant must be studying in Class 5th to Class 7th.\n1. The applicant must be studying in a Government Recognized School."
+      },
+      {
+        "rank": 7,
+        "scheme_id": "BcfYFp4B0AGc0F0iiRCU",
+        "name": "Financial Support To The Students Of N.E.R For Higher Professional Courses (NEC Merit Scholarship)",
+        "original_score": 0.644237,
+        "ranking_score": 0.644237,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [],
+        "brief_description": "The scholarship scheme aims to support students of the North Eastern States undergoing studies in different disciplines at different levels in Institutions inside as well as outside the North-East but within the country.",
+        "benefits": "> **Rates of Scholarships** (₹ per annum) for fresh and renewal cases (existing students):\n\n> The present rate of scholarship for related Subjects/Courses at different levels is as under:\n\n- Diploma: ₹ 20,000/-\n- Degree: ₹ 22,000/-\n- Postgraduate: ₹ 25,000/-\n- M.Phil./Ph.D.: ₹ 30,000/-\n\n> The number of Fresh Scholarships to be awarded every year to candidates of different NER states at different levels may be as given below - \n\n- State: Arunachal Pradesh; Diploma: 20; Degree: 130; PG Degree: 52; M.Phil / PhD: 7; Total: 209\n- State: Assam; Diploma: 30; Degree: 200; PG Degree: 80; M.Phil / PhD: 10; Total: 320\n- State: Manipur; Diploma: 18; Degree: 120; PG Degree: 48; M.Phil / PhD: 6; Total: 192\n- State: Meghalaya; Diploma: 18; Degree: 120; PG Degree: 48; M.Phil / PhD: 6; Total: 192\n- State: Mizoram; Diploma: 18; Degree: 120; PG Degree: 48; M.Phil / PhD: 6; Total: 192\n- State: Nagaland; Diploma: 18; Degree: 120; PG Degree: 48; M.Phil / PhD: 6; Total: 192\n- State: Tripura; Diploma: 18; Degree: 120; PG Degree: 48; M.Phil / PhD: 6; Total: 192\n- State: Sikkim; Diploma: 10; Degree: 70; PG Degree: 28; M.Phil / PhD: 3; Total: 111\n- TOTAL: Diploma: 150; Degree: 1000; PG Degree: 400; M.Phil / PhD: 50; Total: 1600\n\nThe above numbers are fixed as per the normative allocation accepted for the respective NE States. The number of scholarships for the renewal cases shall be as per actual for different NE states, and the scholarship amount as per the accepted rates as mentioned above shall be utilised both for the fresh candidates and renewal cases (existing students selected for the NEC Scholarship).\n> **Notes** \n\n1. The various courses of studies at different levels for which NEC's financial assistance is admissible would be those as decided by the NEC from time to time, keeping in view the requirements of specialised manpower of the North Eastern Region.\n1. NEC may increase or decrease the total number of scholarships, subject to the availability of funds/allocation of budget from time to time. However, the numbers would be fixed as per the normative allocation accepted for different NE states.\n1. Students selected for the grant ofthe NEC Scholarship will be entitled to receive the same from the date of admission/date of commencement (Date of registration in case of M.Phil / Ph.D.) whichever is later till completion of the course, subject to maximum period as prescribed in Para 3.3 above.\n1. In case of doubt/clarification regarding the above rules, the matter shall be referred to: Director (HRD&E), North Eastern Council Secretariat, Shillong - 793003, Contact No. 03642522674.",
+        "eligibility": "1. The applicant must be a permanent resident of any of the North-Eastern States.\n1. The applicant must be admitted in Diploma, Degree, Post-graduate or registered in M.Phil. / PhD courses of any institute recognized by the Government.\n1. The total annual income of the applicant's parents/guardian (from all sources) shall not exceed ₹8,00,000/-.\n1. The applicant must fulfill the following eligibility criteria in the previous qualifying examination:\n\n- Level: Diploma; Qualifying Examination: HSLC / HSSLC / Secondary School Leaving / Senior Secondary Leaving certificate examination from a recognized State/Central board with a minimum of 60% marks in aggregate.\n- Level: Degree; Qualifying Examination: HSSLC/Senior Secondary Leaving certificate examination from a recognized State/Central board with a minimum of 60% marks in aggregate.\n- Level: Post Graduate; Qualifying Examination: Degree level examination in any discipline (BA / BSc / BE / BTech / MBBS / LLB / BCA / BBA etc.) of any recognized Institute/ University with a minimum of 60% marks in aggregate.\n- Level: M.Phil. / Ph.D.; Qualifying Examination: PG degree from any recognized University with a minimum of 60% marks in aggregate.\n\n> **Notes:**\n\n1. In case of a tie, preference shall be given to the candidate having a lesser family income.\n1. There will not be any reservation/quota on the basis of category/religion/gender.\n1. At the time of availing of the scholarship, the applicant must not be in receipt of any other scholarship/financial assistance from any other source.\n1. Once selected, the scholarship shall be available to a selected student for the prescribed duration of a course subject to fulfillment of renewal conditions.\n1. Extension of scholarship beyond the prescribed period of study will not be entertained.\n1. Students enrolled in the integrated courses will be entitled to receive the scholarship for the full duration of the course as per the admissible rates.\n1. The scholarship for M.Phil. will be available for 2 years and for the Ph.D. scholarship shall be for 3 years.\n\n> **SELECTION FOR SCHOLARSHIPS AND DISBURSAL:**\n\n1. The merit lists will be drawn from among finally verified applications as per the scheme guidelines and after following the laid down procedure on the NSP.\n1. Selection of students for M. Phil and Ph. D. will be made on the basis of the topic of research/Synopsis which has relevance to the problems/issues related to the NE Region. The Subjects/topics for M.Phil and Ph.D. should invariably be directly, specifically, and currently relevant to NE Region. Basic and theoretical research shall not be favored in general.\n1. The scholarship is purely on a merit basis. The merit list will be prepared exclusively on the basis of marks obtained by the candidate in the qualifying exams and complying with the level-of-course-wise slots allotted to the states.\n1. In case the allotted quota remains unfilled for want of eligible candidates, the same may be distributed to remaining eligible students from the other NE States, as per their inte-rse merit list.\n1. The scholarships will be disbursed to selected students by NEC directly in their provided and verified bank accounts using DBT mode as per the extant guidelines.\n\n> **RENEWAL OF SCHOLARSHIP:**\n\n1. Every renewal of the scholarship is for a period of one academic year only, if not otherwise specified. \n1. All existing and eligible beneficiaries of the scholarship are required to fill up the renewal form on NSP every year during their entire course period. \n1. The student must upload a previous exam marks sheet/pass certificate during the renewal application. In the case of students studying for M.Phil / PhD., the renewal application shall be accompanied by the latest progress report from the guide countersigned by the Registrar of the Institute.\n1. To draw a scholarship under the renewal category, the beneficiary must pass in the particular year or be promoted to the next semester/year. In case the student could not pass all papers but was promoted to next year, as per extant rules, he/she may be considered for renewal of scholarships subject to the condition that no additional backlog, from previous years, is pending against his/her name. \n1. In case the student is not promoted to next year or has backlog papers pending against his/her name for more than one year, he/she shall not receive a further scholarship for the remaining course period. It will be the responsibility of the Institute level verifying officer to ensure that the student has been promoted for a year or does not have pending backlog papers for more than a year, before accepting the application on NSP for further processing. Otherwise, such applications shall be rejected on NSP after recording reasons.\n1. Any break in scholarship, during the entire course period, shall make the beneficiary non-eligible for further receipt of the scholarship for that specific course. The students shall not be provided with an option to make renewal applications in subsequent years. The student may, however, apply as a fresh applicant, upon securing admission in any advanced course, at a later stage.\n1. A request for renewal of students who have changed their subject of study will not be entertained for renewal if the students have availed of the scholarship for the previous course or part of it.\n1. A request for renewal of scholarship of such student beneficiaries who have changed their Institution of study will not be entertained for renewal.\n1. There will be no merit list generation for renewal applications.\n1. Renewal scholarship will be disbursed to all eligible and duly verified applications by NEC, directly in their verified bank accounts using DBT mode as per the extant guidelines.\n1. The request for renewal of scholarships of all existing applications belonging to Academic Year 2019-20 and before will be processed as per the prevailing procedure during Academic Year 2019-20, where the respective State Government will be responsible for directly disbursing scholarships in the student’s bank accounts."
+      },
+      {
+        "rank": 8,
+        "scheme_id": "bccx4ZwB0AGc0F0ivgf_",
+        "name": "Pre- Matric Scholarships Scheme for Scheduled Castes & Others",
+        "original_score": 0.641082,
+        "ranking_score": 0.641082,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [
+          "SC"
+        ],
+        "brief_description": "The Pre-Matric Scholarship Scheme for Scheduled Castes & others is a Centrally Sponsored Scheme implemented by the Ministry of Social Justice and Empowerment, Government of India.",
+        "benefits": "The students shall be given a consolidated academic allowance, as follows:\n\n1. **Day Scholar:**- ₹3,500/- per annum1. **Hosteller:** - \n\n- Component 1- ₹7,000/- per annum\n- Component 2- ₹8,000/- per annum (For Class III-X)\n- In addition, a 10% extra allowance shall be given to Divyang (Disabled) students.",
+        "eligibility": "- The scholarships are open to Nationals of India only.\n- **Component 1: Pre Matric Scholarship for SC students**\n\n 1. Applicant students should be studying in class IX and X on a full time basis.\n 1. Applicant students should belong to a Scheduled Caste.\n 1. Parent/Guardian of applicant students income should not exceed Rs. 2.50 lakh per annum\n\n- **Component 2: Pre-Matric scholarship for children of parents/guardians engaged in Unclean and hazardous Occupation**\n\n 1. The students should be studying in classes I to X on a full time basis.\n 1. Scholarship will be admissible to the children/wards of parents/guardians who, irrespective of their caste/religion belong to one of the following categories\n\n - Persons who are Manual Scavengers.\n - Tanners & Flayers.\n - Waste pickers.\n - Persons engaged in hazardous cleaning.\n\n 1. There is no family income ceiling under this component of the Scheme.\n\n- Eligible for one scholarship at a time for classes I to X. Notify awarding body if another scholarship is received."
+      },
+      {
+        "rank": 9,
+        "scheme_id": "WMa7F5gB0AGc0F0izzWw",
+        "name": "Rajarshri Chhatrapati Shahu Maharaj Merit Scholarship",
+        "original_score": 0.604351,
+        "ranking_score": 0.634351,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "SC"
+        ],
+        "brief_description": "The \"Rajarshri Chhatrapati Shahu Maharaj Merit Scholarship\" is an initiative by the Maharashtra Government, specifically designed to encourage scheduled caste students to pursue higher secondary education. The scholarship aims to enhance the educational standards & competitiveness of students.",
+        "benefits": "> ***Scholarship Rate:***\n\n- Class 11th: ₹300/- per month.\n- Class 12th: ₹300/- per month.\n\n> ***Duration:***\n\n- Ten months\n\n**Note:** Totaling ₹3,000 per academic year.",
+        "eligibility": "1. The boy/girl should belong Scheduled Caste.\n1. The applicant should be studying in classes 11th and 12th in Junior Colleges and Colleges.\n1. The applicant should have passed the Class 10th examination with 75% or more marks.\n1. Backward-class students who have been admitted to class 11th in the junior college/college are eligible for this scholarship."
+      },
+      {
+        "rank": 10,
+        "scheme_id": "Y6G3F5gBXu-iUKXqNnU-",
+        "name": "Centrally Sponsored Scheme of Pre-matric Scholarship to Other Backward Classes (OBC) for Studies in India",
+        "original_score": 0.629396,
+        "ranking_score": 0.629396,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [
+          "OBC"
+        ],
+        "brief_description": "\"Centrally Sponsored Scheme of Pre-matric Scholarship to Other Backward Classes for Studies in India\" is a Scholarship Scheme by the Ministry of Social Justice and Empowerment. The objective is to award scholarships to school-going children of poorer OBC parents.",
+        "benefits": "> **Scholarship**\n\n1. Hostellers: Class 3rd to 10th: ₹ 500/- per month for 10 months.\n1. Day Scholars: Class 1st to 10th: ₹ 100/- per month for 10 months.\n\n> **Ad-Hoc Grant**\n\n1. An ad-hoc grant of ₹ 500/- per student per annum to all students i.e. hostlers as well as day scholars will also be given.\n\nThe scholarship amount will be payable from the date of joining to the date of leaving the school, excluding the period of vacation, which will be about 10 months in a year except in the cases where the students enter late or leave early in the midst of academic year.",
+        "eligibility": "1. The scholarship award will be sanctioned in the case of students whose parents/guardians' income from all sources does not exceed ₹ 2,50,000/- per annum.\n1. The scholarship will be tenable only in such institutions and for such pre-matriculation courses, which have been duly recognized by the concerned State Government and Union Territory Administrations.\n1. Regular attendance records of not less than 60% in the previous year should be a pre-requisite for availing scholarship.\n1. The scholar obtaining benefits under this scheme shall not be allowed to avail of benefits under any other pre-matric scholarship scheme.\n\n**Reservation/ Relaxation/ Preference/ Priority**\n\n1. 30% of the beneficiaries should be reserved for girl students.\n1. At least 5% of students with disabilities should be covered by grants or scholarships."
+      },
+      {
+        "rank": 11,
+        "scheme_id": "Thh0l54B5uF80_MGnG7I",
+        "name": "NDRI Institute Scholarship For M.Sc. And Ph.d",
+        "original_score": 0.629268,
+        "ranking_score": 0.629268,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [],
+        "brief_description": "The scheme aims to provide financial assistance to eligible Indian students admitted to M.Sc. (Dairying) and Ph.D. (Dairying) programmes at NDRI through monthly scholarships during the prescribed period of study.",
+        "benefits": "**Programme****Institute Scholarships Details**Master&#39;s degree₹7,560/- P.M. for two years + ₹,6000/- per annum as contingencyPh.D.₹25,000/- P.M. for first two years, ₹28,000/- during third year, and ₹10,000/- per annum as contingency.Ph.D. (In-service)₹3,000/- P.M. for three years and ₹10,000/- per annum as contingency",
+        "eligibility": "- “Institute Scholarship” is offered to all students of Indian Nationality admitted to Master’s and Doctoral programmes at NDRI to provide them with financial assistance as per the rules and conditions in this document.\n- Scholarships are offered to only those who do not hold any other financial Assistance/ Scholarship. As and when a student receives or accepts financial assistance from any other source, the “Institute Scholarship” will be terminated.\n- The award of a scholarship will be made on receipt of the following certificates:\n\n1. Acceptance of the award in the prescribed proforma.\n1. An undertaking to follow the rules and regulations as per the conditions governing the Scholarship in the prescribed proforma."
+      },
+      {
+        "rank": 12,
+        "scheme_id": "tccO3Z0B0AGc0F0iSQ66",
+        "name": "Dr. Ambedakar Centrally Sponsored Scheme of Post-Matric Scholarships for the Economically Backward Class (EBC) Students",
+        "original_score": 0.628999,
+        "ranking_score": 0.628999,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [
+          "OBC",
+          "EBC",
+          "GENERAL"
+        ],
+        "brief_description": "The objective of the scheme is to provide financial assistance to the Economically Backward Class (EBC) students studying at the post-matriculation or post-secondary stage to enable them to complete their education. These scholarships shall be available for studies in India only.",
+        "benefits": "**Maintenance Allowance**\n> **Group A**\n\n1. Degree and Post Graduate level courses including M.Phil., PhD and Post Doctoral research in Medicine (Allopathic, Indian and other recognized systems of medicines), Engineering, Technology, Planning, Architecture, Design, Fashion Technology, Agriculture, Veterinary and Allied Sciences, Management, Business Finance/Administration, Computer Science/Applications.\n1. Post Graduate Diploma courses in various branches of management & medicine.\n1. C.A./ I.C.W.A./ C.S./ I.C.F.A. etc.\n1. M. Phil., Ph.D. and Post-Doctoral Programmes (D.Litt., D.Sc. etc.).\n1. L.L.M\n\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 750; Day Scholars: 350.\n> **Group B**\n\n1. Graduate/Post/Graduate courses leading to Degree, Diploma, Certificate in areas like Pharmacy (B. Pharma), Nursing (B Nursing), LLB, BFS, other para-medial branches like rehabilitation diagnostics etc., Mass Communication, Hotel Management & Catering, Travel/Tourism/Hospitality Management, Interior Decoration, Nutrition & Dietetics, Commercial Art, Financial Services (e.g. Banking, Insurance, Taxation etc.) for which entrance qualification is minimum Sr. Secondary (10+2), except aviation related courses.\n1. Post Graduate courses not covered under Group A e.g. MA/M.Sc./M.Com/ M.Ed./M.Pharma etc.\n\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 510; Day Scholars: 335.\n> **Group C**\n\nAll other courses leading to a graduate degree not covered under Group A & B e.g. BA/B.Sc./B.Com etc.\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 400; Day Scholars: 210.\n> **Group D**\n\nAll post-matriculation level non-degree courses for which entrance qualification is High School (Class X), e.g. senior secondary certificate (class XI and XII); both general and vocational stream, ITI courses, 3-year diploma courses in Polytechnics, etc.\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 260; Day Scholars: 160.\n**NOTE:** Scholars who are entitled to free boarding and/or lodging will be paid maintenance chargers at 1/3rd of the hostellers' rate.\n**Reader Charges for Blind Students (Blind Scholars)**\nThe blind scholars will be given an additional amount as 'Readers Charges' as mentioned below:\n**Group: A & B;** Reader Allowance (₹ per month): 175\n**Group: C;** Reader Allowance (₹ per month): 130\n**Group: D;** Reader Allowance (₹ per month): 90\n**Fees**\nScholars will be paid enrolment/registration, tuition, games, union, library, magazine, medical examination and such other fees compulsorily payable by the scholar to the institution or University/Board. Refundable deposit-like caution money and security deposit will, however, be excluded.\n**Study Tours**\nStudy tour charges upto a maximum of ₹ 900/- per annum limited to the actual expenditure incurred by the student on transportation charges etc., will be paid to the scholars studying professional and technical courses, provided that the head of the institution certifies that the study tour is essential for the scholar for completion of his/her course of study.\n**Thesis Typing/ Printing Charges**\nThesis typing/printing charges upto a maximum of ₹ 1000/- will be paid to research scholars on the recommendation of the Head of the Institution.\n**Mode of Disbursal**\nIn order to ensure timely payment of scholarship amount to the beneficiaries, the State Government/UT administrations are requested to avoid cash payment of scholarship amount and are required to issue instructions to all concerned that payment of scholarship should be made directly to beneficiaries through their accounts in post offices/banks with phased transition to Smart Cards.\n**Duration of Awards**\nThe award once made will be tenable from the stage at which it is given to the completion of the course subject to good conduct and regularity in attendance. \n**Renewal of Awards**\nIt will be renewed from year to year provided that within a course, which is continuous for a number of years, the scholar secures promotion to the next higher class irrespective of the fact whether such examinations are conducted by a University or the Institution.",
+        "eligibility": "1. The scholarships will be open to Indian nationals belonging to the General Category (Other than Schedule Caste, Schedule Tribe and Other Backward Classes).\n 1. These scholarships will be given for the study of all recognized post-matriculation or post-secondary courses pursued in Government institutions.\n 1. Students pursuing Post-graduate courses in medicine will be eligible if they are not allowed to practice during the period of their course.\n 1. Students who after failing or passing the undergraduate/Post-Graduate examinations in Arts/Science/Commerce join any recognized professional or Technical certificate/diploma/degree courses will be awarded scholarships if otherwise eligible. No subsequent failure will be condoned except for courses in Group 'A' and no further change in the course will be allowed.\n 1. Students who pursue their studies through correspondence courses will be eligible towards reimbursement of a non-refundable fee. The term correspondence includes distant and continuing education. Besides reimbursement of non-refundable fees, such students will also be eligible for an annual allowance of Rs. 900/- for essential/prescribed books, as applicable.\n 1. Only two boys of the same parents/guardians will be entitled to receive scholarships. This restriction will, however, not apply to girls. Accordingly, scholarships availed by girls of the same parents/guardian will not adversely affect the admissibility of availing scholarships upto two boys of the same parents/guardian.\n 1. A scholarship holder under this Scheme will not hold any other scholarship/stipend. If awarded any other scholarship/stipend, the student can exercise his/her option for either of the two scholarships/stipends, whichever is more beneficial to him/her and should inform the awarding authority through the Head of the Institution about the option made. No scholarship will be paid to the students under this Scheme from the date he/she accepts any other scholarships/stipend. The student can, however, accept free lodging or a grant or ad-hoc monetary help from the State Government or any other source for the purchase of books, and equipment or for meeting the expenses on board and lodging, in addition to the scholarship amount paid under this Scheme.\n 1. Scholarship holders who are receiving coaching in any of the pre-examination training centres with financial assistance from the Central Government/State Government will not be eligible for a stipend under the coaching schemes for the duration of the coaching programme.\n 1. Employed students whose income combined with the income of their parents/guardians does not exceed ₹ 1,00,000 per annum shall be eligible for post-matric scholarships to the extent of reimbursement of all compulsorily payable non-refundable fees.\n 1. In the case of unemployed students whose parents/guardians income from all sources does not exceed ₹ 1,00,000 per annum will be entitled to the scholarship under the Scheme."
+      },
+      {
+        "rank": 13,
+        "scheme_id": "rRe1F5gB5uF80_MGIo-a",
+        "name": "Savitribai Phule Scholarship For V.J.N.T And S.B.C Girls Students Studying In 8th To 10 Std",
+        "original_score": 0.59347,
+        "ranking_score": 0.62347,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "OBC",
+          "VJNT",
+          "SBC"
+        ],
+        "brief_description": "Savitribai Phule Scholarship is a Scholarship Scheme by the Social Justice and Special Assistance Department, Govt. of Maharashtra, to encourage enrollment and to decrease the dropout ratio of Girls in education.",
+        "benefits": "The beneficiary is to provide ₹100/- per month for 10 months i.e. ₹1,000/- for 10 months.",
+        "eligibility": "1. Girl Student should belong to V.J.N.T. or S.B.C category.\n1. Girl Student should be studying in 8th to 10th Standard.\n1. No income limit and there will be no limit of marks."
+      },
+      {
+        "rank": 14,
+        "scheme_id": "oRfTF5gB5uF80_MGGZI3",
+        "name": "Tuition Fees And Examination Fees To Vjnt/sbc Students Studying In High Schools",
+        "original_score": 0.591558,
+        "ranking_score": 0.621558,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "OBC",
+          "VJNT",
+          "SBC",
+          "EBC"
+        ],
+        "brief_description": "The Government of Maharashtra introduced Tuition fees and Examination fees to Vimukta Jati Nomadic Tribes (VJNT)/ Special Backward Classes (SBC) students studying in High Schools scheme to improve interest of VJNT/SBC students.",
+        "benefits": "1. BPL students studying in Govt. approved aided, non-aided, permanent non-aided schools in 1st to 10th standard are being paid Rs.100/- to 200/- Education Fee as per Urban and Rural area. \n1. Tuition fees, Examination fees, Laboratory fees, Library fees, etc. fees are sanctioned and paid to concerned Govt. approved aided, non-aided, permanent non-aided schools. \n1. No other concessional benefit is admissible to such students.",
+        "eligibility": "1. He should be a student of a recognized High School. \n1. No limit on age or income. \n1. Students should belong to V.J.N.T. & S.B.C. category.\n1. Once failure is eligible. \n1. Twice failure is not eligible."
+      },
+      {
+        "rank": 15,
+        "scheme_id": "mMbCF5gB0AGc0F0iejaN",
+        "name": "Pradhan Mantri Uchchatar Shiksha Protsahan Yojana - Special Scholarship Scheme for Jammu & Kashmir and Ladakh",
+        "original_score": 0.619368,
+        "ranking_score": 0.619368,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [
+          "Ladakh"
+        ],
+        "social_categories": [],
+        "brief_description": "This initiative provides academic fees and maintenance allowances to support students from Jammu & Kashmir and Ladakh pursuing higher education outside the Union Territories",
+        "benefits": "**Rate of Scholarships, Academic Fee & Maintenance Allowance:**\n> **Stream: General Degree**\n\n- Number of Scholarships: 2070 (fixed)\n- Academic Fee (Upper limit): ₹30,000/-\n- Maintenance Charges (Fixed): ₹1,00,000/-*\n\n> **Stream: Professional/Engineering/B.Sc.Nursing / B. Pharmacy/ B. Architecture (subject to NATA)/HMCT Degree**\n\n- Number of Scholarships: 2830 (flexible)\n- Academic Fee (Upper limit): ₹1,25,000/-\n- Maintenance Charges (Fixed): ₹1,00,000/-*\n\n> **Stream: Medical/BDS or equivalent Medical Stream (subject to NEET, wherever applicable)**\n\n- Number of Scholarships: 100 (flexible)\n- Academic Fee (Upper limit): ₹3,00,000/-\n- Maintenance Charges (Fixed): ₹1,00,000/-*\n\n> *Not exceeding ₹1,00,000 per annum (in ten equal installments to meet hostel, mess, books, stationery & other incidentals). Fresh students admitted in the academic session 2024-25 onwards maintenance allowance will be paid through NSP portal.\n\n> The number of scholarships for engineering and medical studies would be kept flexible, subject to the ceiling of 5000 fresh scholarships per annum and subject to the savings accruing from any shortfall in the number of students opting for general degree courses\n\n> **Disbursement of Scholarship:**\n\n- The scholarship towards academic fees will be paid directly to the Institution as per claim or as per rate fixed by the respective State Fee Regulatory Authority or as fixed by any Regulatory Authority appointed by the Government, whichever is less and within the overall ceiling fixed for the course. \n- All the Institutions may note that the upper ceiling of the Academic Fee inclusive of all admissible components taken together is ₹1,25,000/- for the Professional / Engineering Stream; ₹30,000/- for General Stream and ₹3,00,000 for Medical Stream. \n- Even if the total fee of the institute is more than the ceiling, neither AICTE shall reimburse the extra amount nor the institute can charge the same from the students.\n- The fixed maintenance allowance of ₹1,00,000 per annum for all streams will be paid to the bank account of the student through NSP portal using the PFMS gateway in 10 monthly installments of ₹10,000/- each. \n\n> **Duration of Scholarships:**\n\n- The scholarships granted under the scheme are renewed in subsequent classes subject to good conduct and maintenance of attendance as prescribed by the respective institution. \n- Students failing to get promoted to the next class/level would get the scholarship in the following year subject to the condition that if the student fails again for the second time, then he/she would forfeit the scholarship, and the scholarship would not be renewed for the subsequent years. \n- If a scholar is unable to appear in the annual examination owing to illness and/or on account of any unforeseen incident, the scholarship may be renewed for the next academic year on submission of a medical certificate and other proof to satisfy the Head of the Institution who will also certify the same. The scholarship will not be paid twice for the same year of study.",
+        "eligibility": "1. Candidates should be domicile of Union Territories of J&K and Ladakh.\n1. Candidates must have passed 12th examination from JKBOSE or CBSE affiliated schools located in UTs of J&K and Ladakh.\n1. The family income of the Candidate should be less than or equal to ₹8,00,000 per annum.\n1. The candidate who wants to take admitted under the Lateral Entry Scheme have to pass a Diploma in Engineering from the Polytechnic Institutes recognized by the Directorate of Technical Education(DTE), UTs of J&K and Ladakh.\n1. Candidates are compulsorily required to apply online on the AICTE web-portal and verify their documents through nearest Facilitation Centers of UTs of J&K and Ladakh within time frame. \n1. Admission under the Lateral Entry Scheme will be subject to allocation of seats / vacant seats of the preceding year in the Engineering Stream and in the relevant stream only. \n1. Merit list will be prepared for HSC and Lateral Entry students and the same shall be displayed on the student’s portal only for conduction of online counselling for final allotment of seats in colleges to eligible candidate’s subject to choice filling/availability of scholarships."
+      }
+    ]
+  },
+  {
+    "query_id": "SqE9GJgBXu-iUKXqCHmc_Q3",
+    "source_scheme_id": "SqE9GJgBXu-iUKXqCHmc",
+    "source_scheme_name": null,
+    "user_profile": {
+      "state": "Maharashtra",
+      "occupation": "Student",
+      "category": null
+    },
+    "original_question": "What support can I get for my education expenses?",
+    "rewritten_query": "I am a student living in Maharashtra. What support can I get for my education expenses?",
+    "eligible_scheme_count": 863,
+    "retrieved_schemes": [
+      {
+        "rank": 1,
+        "scheme_id": "jKHoF5gBXu-iUKXq7Hh8",
+        "name": "Educational Assistance to the Children of the Registered Worker Studying in 11th and 12th Standard",
+        "original_score": 0.691127,
+        "ranking_score": 0.721127,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The \"Educational Assistance\" scheme provides financial support of ₹10,000 per year to children of registered construction workers who are studying in the 11th or 12th standard. The benefit applies to a maximum of two children per worker and extends to the wife of a registered male worker.",
+        "benefits": "- Financial assistance of ₹10,000 per year for children studying in 11th and 12th grades.\n\n> **Note:** Benefit applies to up to two children and the wife of a registered worker.",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The child/wife must be studying in 11th or 12th standard.\n1. Only children and spouse of registered construction workers are eligible to get educational assistance."
+      },
+      {
+        "rank": 2,
+        "scheme_id": "j8boF5gB0AGc0F0i6Dfk",
+        "name": "Educational Assistance for Degree Course",
+        "original_score": 0.6694,
+        "ranking_score": 0.6994,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State/ UT",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Educational Assistance for Degree Course scheme provides financial assistance to children of registered construction workers pursuing their undergraduate degree (1st, 2nd, 3rd, and 4th year, if applicable). This benefit is also extended to the wife of a registered male worker.",
+        "benefits": "- Financial assistance of ₹20,000/- per year for undergraduate students.",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The student must be enrolled in a degree course (1st, 2nd, 3rd, or 4th year).\n1. The benefit applies to a maximum of two children and the wife of a registered male worker."
+      },
+      {
+        "rank": 3,
+        "scheme_id": "48a-F5gB0AGc0F0iYjUt",
+        "name": "Educational Assistance for Government Recognised Diploma Courses",
+        "original_score": 0.668521,
+        "ranking_score": 0.698521,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Educational Assistance for Government Recognised Diploma Courses scheme is designed to financially support children of registered construction workers, providing ₹20,000 per year for diploma courses and ₹25,000/- per year for postgraduate diploma courses.",
+        "benefits": "**Financial Assistance For:**\n\n- Government Recognized Diploma Courses- ₹20,000/-\n- Postgraduate Diploma Courses- ₹25,000/-\n\n> **NOTE:** Benefit applies to a maximum of two children and to the wife of registered male workers.",
+        "eligibility": "1. The applicant should be a resident of Maharashtra.\n1. The applicant should be a child or spouse of a registered construction worker.\n1. The construction worker should be registered under the MBOCWW. \n1. The applicant must be enrolled in a government-recognized diploma or postgraduate diploma course."
+      },
+      {
+        "rank": 4,
+        "scheme_id": "qsbTF5gB0AGc0F0iKTZe",
+        "name": "Maintenance Allowance To VJNT And SBC Students Studying In Professional Courses And Living In Hostel Attached To Professional Colleges",
+        "original_score": 0.653766,
+        "ranking_score": 0.683766,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "VJNT",
+          "SBC"
+        ],
+        "brief_description": "Government of Maharashtra introduced the scheme to complete the education of V.J.N.T and S.B.C students who are the student of professional courses.",
+        "benefits": "1. Professional courses are divided into A, B, and C categories and accordingly, maintenance allowance is given to the students through the concerned Principal of the college.\n1. For 4 to 5 years course (Medical, Engineering, Agriculture, etc.) Rs. 700/- per month, for 2 to 3 years course (Engineering Dip., M.B.A, M.S.W, etc.) Rs. 500/- and for 2 years and lesser duration courses (B.Ed., D.Ed.) Rs. 500/- per month for 10 months as maintenance allowance in addition to other Government Scholarships.",
+        "eligibility": "1. Students should belong to VJNT or SBC category.\n1. Students should be studying in professional courses such as Medical, Engineering, Animal Husbandry, etc.\n1. Students should submit an Application form for admission in Govt. Hostel.\n1. Students should have been admitted to the hostels attached to professional colleges or approved private hostels."
+      },
+      {
+        "rank": 5,
+        "scheme_id": "xsazF5gB0AGc0F0ijDMV",
+        "name": "Scholarships For Higher Education Abroad To Meritorious Boys And Girls From Open Category",
+        "original_score": 0.646744,
+        "ranking_score": 0.676744,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "GENERAL"
+        ],
+        "brief_description": "The scheme “Scholarships for Higher Education Abroad to Meritorious Boys and Girls from open category” was launched by the Department of Higher and Technical Education, Government of Maharashtra on 4th October 2018.",
+        "benefits": "- The full tuition fee mentioned by the university will be paid by the government.\n- The full amount of personal health insurance will be paid by the government.\n- Subsistence allowance for the entire academic period (GBP 9900 for UK and USD 15400 for all countries except the UK) for the entire academic period as per the rate prescribed by the government.\n- The beneficiary will enjoy trip airfare (one time only).",
+        "eligibility": "1. The candidate and the candidate's mother/father or guardian should be citizens of India and residents of the state of Maharashtra.\n 1. This scheme is applicable to the students from the open/unreserved category.\n 1. Students from the reserved category who wish to apply from the open category are eligible to apply for the scholarships.\n 1. For PG, Diploma after Graduation and Ph.D courses from a foreign educational institution, THE (Times Higher Education) / or QS (Quacquarelli Symonds) Ranking must be within 200.\n 1. Unconditional Offer Letter from the educational institution of abroad.\n 1. Annual family income should be less than ₹ 8,00,000/-.\n 1. The following seats are available for the said scholarship branch / course-wise:\n\n**Sl. No.****Branch/Course****Post Graduate Degree and Post Graduate Diploma****Doctorate****Total**1Art0101022Commerce0101023Science0101024Management0101025Law Course0101 02\n6Engineering/ Architecture Science0404087Pharmacology010102Total101020"
+      },
+      {
+        "rank": 6,
+        "scheme_id": "iKHoF5gBXu-iUKXq5ngy",
+        "name": "Educational Assistance for Medical and Engineering Courses",
+        "original_score": 0.629125,
+        "ranking_score": 0.659125,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State/ UT",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Maharashtra Building and Other Construction Workers Welfare Board provides educational assistance to the children and spouses of registered construction workers pursuing medical and engineering degrees.",
+        "benefits": "> **Financial Assistance For:**\n\n- Medical Degree: ₹1,00,000/-\n- Engineering Degree: ₹60,000/-",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The student must be enrolled in a government-recognized medical or engineering institution.\n1. A maximum of two children or the wife of the registered worker can apply."
+      },
+      {
+        "rank": 7,
+        "scheme_id": "Fsa1F5gB0AGc0F0iJTT_",
+        "name": "Opening And Maintenance Of Public School (Vidya Niketan) For Vimukta Jatis And Nomadic Tribes",
+        "original_score": 0.623275,
+        "ranking_score": 0.653275,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "VJNT"
+        ],
+        "brief_description": "The Government of Maharashtra has introduced a scheme \"Opening And Maintenance Of Public School (Vidya Niketan) For Vimukta Jatis And Nomadic Tribes\" to voluntary organizations to run the Public School (Vidya Niketan) on a grant-in-aid basis.",
+        "benefits": "1. Financial Assistance is given to the institution for maintenance assistance is given on building rent.\n1. 100 percent salary grants for approved teaching and non-teaching staff.\n1. Students are provided with facilities like books, notebooks, uniforms, education stationary free lodging, and boarding facilities. \n1. ₹1450/- p.m. per residential student is admissible.",
+        "eligibility": "1. The beneficiary should be a student.\n1. The beneficiary should be a resident of Maharashtra.\n1. The beneficiary should belong to the VJNT community.\n1. The income of the parents should not be more than Rs. 24000/- per annum.\n1. The beneficiary should clear the competitive examination Students belonging to the VJNT category & those who studying in 4th Standard are eligible to take admitted to VJNT Ashram School on a merit basis"
+      },
+      {
+        "rank": 8,
+        "scheme_id": "GMa1F5gB0AGc0F0iJjQD",
+        "name": "Maintenance Allowance To Backward Class Students Under Training In Sainik Schools",
+        "original_score": 0.614832,
+        "ranking_score": 0.644832,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "VJNT",
+          "SBC"
+        ],
+        "brief_description": "The scheme “Maintenance Allowance to Backward Class Students Under Training in Sainik School” is a Scholarship Scheme by the Social Justice and Special Assistance Department, Government of Maharashtra.",
+        "benefits": "1. The training fees ₹400/- to ₹2400/- (as per course) are paid to the concerned I.T.I. \n1. After completion of training, one Tool Kit of ₹1000/- is provided to the trainee through the concerned Govt. I.T.I.",
+        "eligibility": "1) The applicant should be a citizen of India.\n2) The applicant should be a domicile / permanent resident of the state of Maharashtra.\n3) The applicant should belong to Vimukta Jatis, Nomadic Tribes, or Special Backward Class.\n4) The applicant should be studying in Classes 5th to 12th.\n5) The applicant should be studying in a Sainik School recognized/approved by the Govt. of Maharashtra.\n6) The applicant should not already be availing the benefits of the scheme."
+      },
+      {
+        "rank": 9,
+        "scheme_id": "zxe-F5gB5uF80_MGY5GK",
+        "name": "Educational Assistance to the Children Studying in 1st to 7th and 8th to 10th Class",
+        "original_score": 0.614328,
+        "ranking_score": 0.644328,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "Under this scheme, educational assistance is provided of ₹2,500/- to the children studying in 1st to 7th standard and ₹5,000/- for the children studying in 8th to 10th standard of the registered construction worker. The scheme covers up to two children and the wife of a registered male worker.",
+        "benefits": "**Financial Assistance:**\n\n- 1st to 7th Class: ₹2,500/-- 8th to 10th Class: ₹5,000/-",
+        "eligibility": "1. The worker should be engaged in a building or other construction work.\n1. The worker should be registered under the Maharashtra Building & Other Construction Workers Welfare Board.\n1. The children or a registered male worker's wife should be enrolled in any grade from Class 1st to 10th.\n1. Only two children or a registered male worker's wife will be entitled to scholarships."
+      },
+      {
+        "rank": 10,
+        "scheme_id": "26LsjJ4BXu-iUKXqg1ea",
+        "name": "Top Class Education For Scheduled Caste Students",
+        "original_score": 0.641252,
+        "ranking_score": 0.641252,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [
+          "SC"
+        ],
+        "brief_description": "The Scheme aims at recognising and promoting quality education amongst students belonging to SCs by providing financial support. The Scheme will cover SC students for pursuing studies beyond the 12th class.",
+        "benefits": "1. Full tuition fee and non-refundable charges shall be paid.\n1. For private sector institutions, the fee support is subject to a ceiling of ₹2,00,000 per annum per student.\n1. Academic Allowance:\n\n - ₹86,000 in the first year.\n - ₹41,000 in each subsequent year.\n\n1. Allowance covers living expenses, books and stationery, computer/laptop, UPS, printer, and any other academic requirements necessary for successful completion of the course.",
+        "eligibility": "1. The applicant should belong to the Scheduled Caste (SC) category.\n1. The applicant should have secured admission to a notified institution identified under the scheme.\n1. The applicant should be pursuing a course beyond Class 12 in a notified institution.\n1. The applicant's total annual family income from all sources should not exceed ₹8,00,000.\n1. The applicant should be admitted through the prescribed admission process and satisfy the merit requirements applicable to the institution/course.\n1. The applicant should be a first-year student of the approved course for consideration under the fresh scholarship category.\n\n> **Reservation:**\n\n- 30% of the scholarship slots are reserved for eligible Scheduled Caste girl students.\n- Unutilized slots reserved for girls may be transferred to eligible male students."
+      },
+      {
+        "rank": 11,
+        "scheme_id": "ucbTF5gB0AGc0F0iLDYA",
+        "name": "Award Of Stipend To VJNT And SBC Students Studying In ITI",
+        "original_score": 0.603144,
+        "ranking_score": 0.633144,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "VJNT",
+          "SBC",
+          "EBC"
+        ],
+        "brief_description": "The Government of Maharashtra launched a scheme that provides to encourage Vimukta Jati and Nomadic Tribes (V.J.N.T.) & Special Backward Class (S.B.C.) students and promote the interest in Technical education.",
+        "benefits": "Maintenance Allowance from Rs.40/- to Rs.100/- per month for 10 months is provided through the concerned I.T.I.",
+        "eligibility": "1. Students should belong to V.J.N.T. or S.B.C category.\n1. Students should be trainees of approved I.T.I.\n1. The parent/Guardian's income should be up to ₹ 65290/- per year.\n1. The selection process is completed by the Principal of the concerned ITI."
+      },
+      {
+        "rank": 12,
+        "scheme_id": "tccO3Z0B0AGc0F0iSQ66",
+        "name": "Dr. Ambedakar Centrally Sponsored Scheme of Post-Matric Scholarships for the Economically Backward Class (EBC) Students",
+        "original_score": 0.629559,
+        "ranking_score": 0.629559,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [
+          "OBC",
+          "EBC",
+          "GENERAL"
+        ],
+        "brief_description": "The objective of the scheme is to provide financial assistance to the Economically Backward Class (EBC) students studying at the post-matriculation or post-secondary stage to enable them to complete their education. These scholarships shall be available for studies in India only.",
+        "benefits": "**Maintenance Allowance**\n> **Group A**\n\n1. Degree and Post Graduate level courses including M.Phil., PhD and Post Doctoral research in Medicine (Allopathic, Indian and other recognized systems of medicines), Engineering, Technology, Planning, Architecture, Design, Fashion Technology, Agriculture, Veterinary and Allied Sciences, Management, Business Finance/Administration, Computer Science/Applications.\n1. Post Graduate Diploma courses in various branches of management & medicine.\n1. C.A./ I.C.W.A./ C.S./ I.C.F.A. etc.\n1. M. Phil., Ph.D. and Post-Doctoral Programmes (D.Litt., D.Sc. etc.).\n1. L.L.M\n\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 750; Day Scholars: 350.\n> **Group B**\n\n1. Graduate/Post/Graduate courses leading to Degree, Diploma, Certificate in areas like Pharmacy (B. Pharma), Nursing (B Nursing), LLB, BFS, other para-medial branches like rehabilitation diagnostics etc., Mass Communication, Hotel Management & Catering, Travel/Tourism/Hospitality Management, Interior Decoration, Nutrition & Dietetics, Commercial Art, Financial Services (e.g. Banking, Insurance, Taxation etc.) for which entrance qualification is minimum Sr. Secondary (10+2), except aviation related courses.\n1. Post Graduate courses not covered under Group A e.g. MA/M.Sc./M.Com/ M.Ed./M.Pharma etc.\n\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 510; Day Scholars: 335.\n> **Group C**\n\nAll other courses leading to a graduate degree not covered under Group A & B e.g. BA/B.Sc./B.Com etc.\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 400; Day Scholars: 210.\n> **Group D**\n\nAll post-matriculation level non-degree courses for which entrance qualification is High School (Class X), e.g. senior secondary certificate (class XI and XII); both general and vocational stream, ITI courses, 3-year diploma courses in Polytechnics, etc.\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 260; Day Scholars: 160.\n**NOTE:** Scholars who are entitled to free boarding and/or lodging will be paid maintenance chargers at 1/3rd of the hostellers' rate.\n**Reader Charges for Blind Students (Blind Scholars)**\nThe blind scholars will be given an additional amount as 'Readers Charges' as mentioned below:\n**Group: A & B;** Reader Allowance (₹ per month): 175\n**Group: C;** Reader Allowance (₹ per month): 130\n**Group: D;** Reader Allowance (₹ per month): 90\n**Fees**\nScholars will be paid enrolment/registration, tuition, games, union, library, magazine, medical examination and such other fees compulsorily payable by the scholar to the institution or University/Board. Refundable deposit-like caution money and security deposit will, however, be excluded.\n**Study Tours**\nStudy tour charges upto a maximum of ₹ 900/- per annum limited to the actual expenditure incurred by the student on transportation charges etc., will be paid to the scholars studying professional and technical courses, provided that the head of the institution certifies that the study tour is essential for the scholar for completion of his/her course of study.\n**Thesis Typing/ Printing Charges**\nThesis typing/printing charges upto a maximum of ₹ 1000/- will be paid to research scholars on the recommendation of the Head of the Institution.\n**Mode of Disbursal**\nIn order to ensure timely payment of scholarship amount to the beneficiaries, the State Government/UT administrations are requested to avoid cash payment of scholarship amount and are required to issue instructions to all concerned that payment of scholarship should be made directly to beneficiaries through their accounts in post offices/banks with phased transition to Smart Cards.\n**Duration of Awards**\nThe award once made will be tenable from the stage at which it is given to the completion of the course subject to good conduct and regularity in attendance. \n**Renewal of Awards**\nIt will be renewed from year to year provided that within a course, which is continuous for a number of years, the scholar secures promotion to the next higher class irrespective of the fact whether such examinations are conducted by a University or the Institution.",
+        "eligibility": "1. The scholarships will be open to Indian nationals belonging to the General Category (Other than Schedule Caste, Schedule Tribe and Other Backward Classes).\n 1. These scholarships will be given for the study of all recognized post-matriculation or post-secondary courses pursued in Government institutions.\n 1. Students pursuing Post-graduate courses in medicine will be eligible if they are not allowed to practice during the period of their course.\n 1. Students who after failing or passing the undergraduate/Post-Graduate examinations in Arts/Science/Commerce join any recognized professional or Technical certificate/diploma/degree courses will be awarded scholarships if otherwise eligible. No subsequent failure will be condoned except for courses in Group 'A' and no further change in the course will be allowed.\n 1. Students who pursue their studies through correspondence courses will be eligible towards reimbursement of a non-refundable fee. The term correspondence includes distant and continuing education. Besides reimbursement of non-refundable fees, such students will also be eligible for an annual allowance of Rs. 900/- for essential/prescribed books, as applicable.\n 1. Only two boys of the same parents/guardians will be entitled to receive scholarships. This restriction will, however, not apply to girls. Accordingly, scholarships availed by girls of the same parents/guardian will not adversely affect the admissibility of availing scholarships upto two boys of the same parents/guardian.\n 1. A scholarship holder under this Scheme will not hold any other scholarship/stipend. If awarded any other scholarship/stipend, the student can exercise his/her option for either of the two scholarships/stipends, whichever is more beneficial to him/her and should inform the awarding authority through the Head of the Institution about the option made. No scholarship will be paid to the students under this Scheme from the date he/she accepts any other scholarships/stipend. The student can, however, accept free lodging or a grant or ad-hoc monetary help from the State Government or any other source for the purchase of books, and equipment or for meeting the expenses on board and lodging, in addition to the scholarship amount paid under this Scheme.\n 1. Scholarship holders who are receiving coaching in any of the pre-examination training centres with financial assistance from the Central Government/State Government will not be eligible for a stipend under the coaching schemes for the duration of the coaching programme.\n 1. Employed students whose income combined with the income of their parents/guardians does not exceed ₹ 1,00,000 per annum shall be eligible for post-matric scholarships to the extent of reimbursement of all compulsorily payable non-refundable fees.\n 1. In the case of unemployed students whose parents/guardians income from all sources does not exceed ₹ 1,00,000 per annum will be entitled to the scholarship under the Scheme."
+      },
+      {
+        "rank": 13,
+        "scheme_id": "k8boF5gB0AGc0F0i8jfG",
+        "name": "Educational Assistance to the 10th to 12th Students",
+        "original_score": 0.596446,
+        "ranking_score": 0.626446,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State/ UT",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Educational Assistance to the 10th to 12th Students scheme was launched by the Maharashtra Building And Other Construction Workers Welfare Board (MBOCWW), Labour Department Maharashtra.",
+        "benefits": "- Financial assistance of ₹10,000/- for children scoring 50% or more in 10th or 12th standard exams.",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The child must have passed the 10th or 12th standard with at least 50% marks.\n1. Only children and spouse of registered construction workers are eligible to get educational assistance."
+      },
+      {
+        "rank": 14,
+        "scheme_id": "mMbCF5gB0AGc0F0iejaN",
+        "name": "Pradhan Mantri Uchchatar Shiksha Protsahan Yojana - Special Scholarship Scheme for Jammu & Kashmir and Ladakh",
+        "original_score": 0.625774,
+        "ranking_score": 0.625774,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [
+          "Ladakh"
+        ],
+        "social_categories": [],
+        "brief_description": "This initiative provides academic fees and maintenance allowances to support students from Jammu & Kashmir and Ladakh pursuing higher education outside the Union Territories",
+        "benefits": "**Rate of Scholarships, Academic Fee & Maintenance Allowance:**\n> **Stream: General Degree**\n\n- Number of Scholarships: 2070 (fixed)\n- Academic Fee (Upper limit): ₹30,000/-\n- Maintenance Charges (Fixed): ₹1,00,000/-*\n\n> **Stream: Professional/Engineering/B.Sc.Nursing / B. Pharmacy/ B. Architecture (subject to NATA)/HMCT Degree**\n\n- Number of Scholarships: 2830 (flexible)\n- Academic Fee (Upper limit): ₹1,25,000/-\n- Maintenance Charges (Fixed): ₹1,00,000/-*\n\n> **Stream: Medical/BDS or equivalent Medical Stream (subject to NEET, wherever applicable)**\n\n- Number of Scholarships: 100 (flexible)\n- Academic Fee (Upper limit): ₹3,00,000/-\n- Maintenance Charges (Fixed): ₹1,00,000/-*\n\n> *Not exceeding ₹1,00,000 per annum (in ten equal installments to meet hostel, mess, books, stationery & other incidentals). Fresh students admitted in the academic session 2024-25 onwards maintenance allowance will be paid through NSP portal.\n\n> The number of scholarships for engineering and medical studies would be kept flexible, subject to the ceiling of 5000 fresh scholarships per annum and subject to the savings accruing from any shortfall in the number of students opting for general degree courses\n\n> **Disbursement of Scholarship:**\n\n- The scholarship towards academic fees will be paid directly to the Institution as per claim or as per rate fixed by the respective State Fee Regulatory Authority or as fixed by any Regulatory Authority appointed by the Government, whichever is less and within the overall ceiling fixed for the course. \n- All the Institutions may note that the upper ceiling of the Academic Fee inclusive of all admissible components taken together is ₹1,25,000/- for the Professional / Engineering Stream; ₹30,000/- for General Stream and ₹3,00,000 for Medical Stream. \n- Even if the total fee of the institute is more than the ceiling, neither AICTE shall reimburse the extra amount nor the institute can charge the same from the students.\n- The fixed maintenance allowance of ₹1,00,000 per annum for all streams will be paid to the bank account of the student through NSP portal using the PFMS gateway in 10 monthly installments of ₹10,000/- each. \n\n> **Duration of Scholarships:**\n\n- The scholarships granted under the scheme are renewed in subsequent classes subject to good conduct and maintenance of attendance as prescribed by the respective institution. \n- Students failing to get promoted to the next class/level would get the scholarship in the following year subject to the condition that if the student fails again for the second time, then he/she would forfeit the scholarship, and the scholarship would not be renewed for the subsequent years. \n- If a scholar is unable to appear in the annual examination owing to illness and/or on account of any unforeseen incident, the scholarship may be renewed for the next academic year on submission of a medical certificate and other proof to satisfy the Head of the Institution who will also certify the same. The scholarship will not be paid twice for the same year of study.",
+        "eligibility": "1. Candidates should be domicile of Union Territories of J&K and Ladakh.\n1. Candidates must have passed 12th examination from JKBOSE or CBSE affiliated schools located in UTs of J&K and Ladakh.\n1. The family income of the Candidate should be less than or equal to ₹8,00,000 per annum.\n1. The candidate who wants to take admitted under the Lateral Entry Scheme have to pass a Diploma in Engineering from the Polytechnic Institutes recognized by the Directorate of Technical Education(DTE), UTs of J&K and Ladakh.\n1. Candidates are compulsorily required to apply online on the AICTE web-portal and verify their documents through nearest Facilitation Centers of UTs of J&K and Ladakh within time frame. \n1. Admission under the Lateral Entry Scheme will be subject to allocation of seats / vacant seats of the preceding year in the Engineering Stream and in the relevant stream only. \n1. Merit list will be prepared for HSC and Lateral Entry students and the same shall be displayed on the student’s portal only for conduction of online counselling for final allotment of seats in colleges to eligible candidate’s subject to choice filling/availability of scholarships."
+      },
+      {
+        "rank": 15,
+        "scheme_id": "qaJsH50BXu-iUKXqmU28",
+        "name": "Top Class Education For Students With Disabilities",
+        "original_score": 0.624705,
+        "ranking_score": 0.624705,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [],
+        "brief_description": "A scholarship scheme by DoEPwDs for Students with Disabilities (SwDs) pursuing studies beyond class 12th admitted in a full-time course in one of the 'notified institutions'.",
+        "benefits": "1. Payment of **Full tuition fee** and non-refundable charges (Ceiling of ₹ 2.00 LPA per student for private sector institutions)1. **Living expenses**: ₹ 3000/- per month per student.1. **Books and stationery**: ₹ 5000/- per annum per student.1. A **computer/laptop** with accessories (UPS and printer) is limited to ₹ 30,000/- per student (one-time assistance).1. Reimbursement of expenses for the purchase of **Aids and Assistive Devices** including necessary software related to the particular disability of the selected candidate: ₹ 30,000/- per student (one-time assistance).1. **Special Allowance** (related to types of disabilities like Reader Allowance, Escort Allowance, Helper Allowance etc.): ₹ 2000/- per month.\n> **The aids and assistive devices may include:**\n\n> **For the blind I low vision:**\n\n- Braille / Brailer Typewriter\n- Laptop with screen-reading software\n- Laptop with Screen Magnification software\n- Talk software for mobile phone accessibility\n- DAISY Recorder and player\n\n> **For the hearing impaired:**\n\n- Binaural digital programmable hearing aid with provision for button cells.\n- Cell phone with SMS SIM Card\n- Laptop with WiFi (Bluetooth) facility.",
+        "eligibility": "1. The applicant should be a Student admitted in a full-time course in one of the \"notified institutions\".\n1. The Percentage of Disability should be 40% or above.\n1. The applicant should be Pursuing a Graduate or Post Graduate Degree or Diploma.\n1. The Total Annual Income of the Parent / Guardian should be less than or equal to ₹ 6.00 Lakh per Annum.\n1. The applicant MUST NOT be the third sibling in his/her family who is availing of this scholarship."
+      }
+    ]
+  },
+  {
+    "query_id": "W8fkR50B0AGc0F0i5Qoo_Q1",
+    "source_scheme_id": "W8fkR50B0AGc0F0i5Qoo",
+    "source_scheme_name": null,
+    "user_profile": {
+      "state": "Maharashtra",
+      "occupation": "Student",
+      "category": null
+    },
+    "original_question": "Can I get financial help to continue my studies?",
+    "rewritten_query": "I am a student living in Maharashtra. Can I get financial help to continue my studies?",
+    "eligible_scheme_count": 863,
+    "retrieved_schemes": [
+      {
+        "rank": 1,
+        "scheme_id": "jKHoF5gBXu-iUKXq7Hh8",
+        "name": "Educational Assistance to the Children of the Registered Worker Studying in 11th and 12th Standard",
+        "original_score": 0.637306,
+        "ranking_score": 0.667306,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The \"Educational Assistance\" scheme provides financial support of ₹10,000 per year to children of registered construction workers who are studying in the 11th or 12th standard. The benefit applies to a maximum of two children per worker and extends to the wife of a registered male worker.",
+        "benefits": "- Financial assistance of ₹10,000 per year for children studying in 11th and 12th grades.\n\n> **Note:** Benefit applies to up to two children and the wife of a registered worker.",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The child/wife must be studying in 11th or 12th standard.\n1. Only children and spouse of registered construction workers are eligible to get educational assistance."
+      },
+      {
+        "rank": 2,
+        "scheme_id": "4ca-F5gB0AGc0F0iYjUa",
+        "name": "Swarnima",
+        "original_score": 0.61899,
+        "ranking_score": 0.64899,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "OBC"
+        ],
+        "brief_description": "The Swarnima Scheme provides loan assistance to female beneficiaries from Other Backward Classes (OBC) residing in Maharashtra to support self-employment activities, empowering them to establish a stable livelihood.",
+        "benefits": "- Financial assistance of up to ₹5,00,000/- per Self-Help Group (SHG) project, with ₹25,000 allocated per beneficiary (up to 20 members per SHG).\n- Funding shares include 95% from the Central Corporation and 5% from the State Corporation.\n- No beneficiary contribution is required.\n- Low interest rate of 5% per annum.\n- Repayment period of up to 3 years to ease financial planning.",
+        "eligibility": "1. The applicant should be from the Other Backward Class (OBC) category.\n1. The applicant should be a domicile of Maharashtra.\n1. The age of the applicant should be between 18 to 50 years.\n1. The annual income of the family of the applicant should be - \n\n- Rural areas: Less than or equal to ₹98,000.\n- Urban areas: Less than or equal to ₹1,20,000."
+      },
+      {
+        "rank": 3,
+        "scheme_id": "j8boF5gB0AGc0F0i6Dfk",
+        "name": "Educational Assistance for Degree Course",
+        "original_score": 0.615836,
+        "ranking_score": 0.645836,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State/ UT",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Educational Assistance for Degree Course scheme provides financial assistance to children of registered construction workers pursuing their undergraduate degree (1st, 2nd, 3rd, and 4th year, if applicable). This benefit is also extended to the wife of a registered male worker.",
+        "benefits": "- Financial assistance of ₹20,000/- per year for undergraduate students.",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The student must be enrolled in a degree course (1st, 2nd, 3rd, or 4th year).\n1. The benefit applies to a maximum of two children and the wife of a registered male worker."
+      },
+      {
+        "rank": 4,
+        "scheme_id": "Thh0l54B5uF80_MGnG7I",
+        "name": "NDRI Institute Scholarship For M.Sc. And Ph.d",
+        "original_score": 0.627342,
+        "ranking_score": 0.627342,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [],
+        "brief_description": "The scheme aims to provide financial assistance to eligible Indian students admitted to M.Sc. (Dairying) and Ph.D. (Dairying) programmes at NDRI through monthly scholarships during the prescribed period of study.",
+        "benefits": "**Programme****Institute Scholarships Details**Master&#39;s degree₹7,560/- P.M. for two years + ₹,6000/- per annum as contingencyPh.D.₹25,000/- P.M. for first two years, ₹28,000/- during third year, and ₹10,000/- per annum as contingency.Ph.D. (In-service)₹3,000/- P.M. for three years and ₹10,000/- per annum as contingency",
+        "eligibility": "- “Institute Scholarship” is offered to all students of Indian Nationality admitted to Master’s and Doctoral programmes at NDRI to provide them with financial assistance as per the rules and conditions in this document.\n- Scholarships are offered to only those who do not hold any other financial Assistance/ Scholarship. As and when a student receives or accepts financial assistance from any other source, the “Institute Scholarship” will be terminated.\n- The award of a scholarship will be made on receipt of the following certificates:\n\n1. Acceptance of the award in the prescribed proforma.\n1. An undertaking to follow the rules and regulations as per the conditions governing the Scholarship in the prescribed proforma."
+      },
+      {
+        "rank": 5,
+        "scheme_id": "fxezF5gB5uF80_MGj488",
+        "name": "Financial Assistance To Self-Employment For Trained Disabled Persons",
+        "original_score": 0.588911,
+        "ranking_score": 0.618911,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The \"Financial Assistance to Self-Employment for Trained Disabled Persons\" is a scheme by the Govt. of Maharashtra. The objective of this scheme is to provide financial assistance to facilitate the purchase of equipment for those disabled persons who are completing their vocational training.",
+        "benefits": "{'type': 'ol_list', 'children': [{'type': 'list_item', 'children': [{'text': 'A Financial Assistance of ₹1,000/- for the Purchase of Tool Kits/Equipment to Start Their Own Business.'}]}]}",
+        "eligibility": "1. The applicant should have completed their Vocational Training in a Government or Government Recognized Institution.\n1. The applicant should be a citizen of India.\n1. The applicant should be a permanent resident of Maharashtra State.\n1. The applicant should be a Person with Disability (Visually Handicapped, Low Vision, Hearing Impaired, Orthopedically Handicapped, etc).\n1. The percentage of the disability should be 40% or above."
+      },
+      {
+        "rank": 6,
+        "scheme_id": "iKHoF5gBXu-iUKXq5ngy",
+        "name": "Educational Assistance for Medical and Engineering Courses",
+        "original_score": 0.584563,
+        "ranking_score": 0.614563,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State/ UT",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Maharashtra Building and Other Construction Workers Welfare Board provides educational assistance to the children and spouses of registered construction workers pursuing medical and engineering degrees.",
+        "benefits": "> **Financial Assistance For:**\n\n- Medical Degree: ₹1,00,000/-\n- Engineering Degree: ₹60,000/-",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The student must be enrolled in a government-recognized medical or engineering institution.\n1. A maximum of two children or the wife of the registered worker can apply."
+      },
+      {
+        "rank": 7,
+        "scheme_id": "3aG0F5gBXu-iUKXqKXR9",
+        "name": "Savitribai Phule Scholarship For V.J.N.T. And S.B.C. Girl Students Studying In 5th To 7th Standard",
+        "original_score": 0.579643,
+        "ranking_score": 0.609643,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "OBC",
+          "VJNT",
+          "SBC"
+        ],
+        "brief_description": "Savitribai Phule Scholarship is a Scholarship Scheme by the Social Justice and Special Assistance Dept., Govt. of Maharashtra, to encourage the enrollment and to decrease the dropout ratio of Girl Students of Maharashtra from Vimukta Jati and Nomadic Tribes and Special Backward Classes.",
+        "benefits": "{'type': 'paragraph', 'children': [{'text': 'The beneficiary is provided ₹ 60/- per month, i.e. ₹ 600/- for ten months.'}]}",
+        "eligibility": "1. The applicant must be a girl.\n1. The applicant must be a resident of the state of Maharashtra.\n1. The applicant must belong to Vimukta Jati and Nomadic Tribes (VJNT) or Special Backward Classes (SBC) Category. \n1. The applicant must be studying in Class 5th to Class 7th.\n1. The applicant must be studying in a Government Recognized School."
+      },
+      {
+        "rank": 8,
+        "scheme_id": "7RicFp4B5uF80_MGMGn1",
+        "name": "Financial Support Scheme",
+        "original_score": 0.606882,
+        "ranking_score": 0.606882,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [],
+        "brief_description": "The scheme aims to provide financial assistance to financially weak students of the University of Delhi to help them overcome financial challenges and continue their education without hardship.",
+        "benefits": "**S. No.****Family income (in ₹) per annum****Fee waiver (percentage)****Remarks**Category 1Less than or equal to ₹ 4,00,000/Up to 100%Actual fee or up to a maximum of ₹ 15000/-Category 2Between ₹ 4,00,000/- and ₹ 8,00,000/-Up to 50%Actual fee or up to a maximum of ₹ 10,000/-",
+        "eligibility": "- A full-time bonafide student studying in any UG/PG Program in a department/institute/center of the University of Delhi (UoD). \n - The family income of the student should be less than ₹ 8,00,000/-.\n - Students enrolled in constituent colleges of UoD. \n - B.Tech Programs (excluding CIC) Five-year integrated LAW programs, SoL and NCWEB are NOT eligible."
+      },
+      {
+        "rank": 9,
+        "scheme_id": "1sazF5gB0AGc0F0ijzO3",
+        "name": "Financial Assistance To Disabled For Self Employment",
+        "original_score": 0.575792,
+        "ranking_score": 0.605792,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The objective of this scheme is to facilitate the self-employment of unemployed disabled persons. Under this scheme, financial assistance is provided to persons with disabilities for self-employment, small-scale business, and agro-based project. This scheme is 100% funded by Govt. of Maharashtra.",
+        "benefits": "{'type': 'ol_list', 'children': [{'type': 'list_item', 'children': [{'text': 'Financial Assistance of up to ₹1,50,000/- is provided. 80% loan amount is provided by the Nationalized Bank.'}]}, {'type': 'list_item', 'children': [{'text': '20% subsidy of up to ₹30,000/- is provided by the Department of Social Justice & Special Assistance.'}]}]}",
+        "eligibility": "1. The applicant should be a citizen of India.\n1. The applicant should be a permanent resident of Maharashtra State.\n1. The applicant should be a Person with Disability (Visually Handicapped, Low Vision, Hearing Impaired, Orthopedically Handicapped, etc).\n1. The percentage of the disability should be 40% or above.\n1. The applicant should be in the 18 to 50 years age group.\n1. The annual income of the applicant should be less than ₹1,00,000/-."
+      },
+      {
+        "rank": 10,
+        "scheme_id": "oBjnpp4B5uF80_MGcG7Q",
+        "name": "Financial Assistance for Education to the Wards of Beedi/Cine/IOMC/LSDM Workers – Pre & Post-Matric",
+        "original_score": 0.604685,
+        "ranking_score": 0.604685,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [],
+        "brief_description": "The scheme aims to fund the pre-matric and post-matric education of wards belonging to specific mine, beedi, and cine workers. It provides annual scholarships between ₹1,000/- and ₹25,000/- based on the student's academic level and course type.",
+        "benefits": "***Financial Assistance Rates***\n\n- Class I to IV (for the purchase of dress/books, etc.): ₹1,000/- per annum.\n- Class V to VIII: ₹1,500/- per annum.\n- Class IX: ₹2,000/- per annum.\n- Class X: ₹2,000/- per annum.\n- Class XI to XII: ₹3,000/- per annum.\n- ITI: ₹6,000/- per annum.\n- Polytechnic: ₹6,000/- per annum.\n- Degree Courses (including B.Sc. Agriculture): ₹6,000/- per annum.\n- Professional Courses: ₹25,000/- per annum.\n\n***Mode of Disbursement:*** The benefits under the scheme are transferred through the Direct Benefit Transfer (DBT) system.",
+        "eligibility": "- Either of the parents of the students should be **Beedi, Iron Ore Manganese & Chrome Ore Mines, Limestone & Dolomite Mines, Cine worker** with at least six months service. This also includes **Contract/Gharkhata (Home Based) workers** also.- Total monthly Income of the Worker's family from all sources should not exceed as under:\n\n1. **Beedi Workers:** Rs.10,000/-1. **Mine Workers:** \n a) The Mine workers doing manual, unskilled, highly skilled and clerical work are eligible for availing all facilities under different welfare schemes of Labour Welfare Organization irrespective of the wages paid to them.\n b) The persons employed in supervisory and managerial capacity are eligible for availing the facilities under different welfare schemes subject to the wage limit of Rs.10,000/- per month.\nfacilities under different welfare schemes of Labour Welfare Organization irrespective of the wages paid to them.\n c) Cine workers - \"An amount not exceeding Rs.8,000/- per month where such amount is paid monthly or an amount not exceeding Rs.1,00,000/- where it is paid by way of lump sum or instalments; as remuneration of a cine worker for the purpose of this Act.\n\n- The Applicant must have passed the last qualifying examination in first attempt. However, Students promoted to the next class are also eligible to apply for the above scholarships.\n- Candidates for the award of scholarships should have taken regular admission for studies at recognized institutions in India in any course of general or technical education, including medical, engineering and agricultural studies. \n- The Educational Institute must be Government/Government Recognized Institute.\n- The Scholar should have separate bank account. In case of Joint Account, the first name should be of the Scholar.\n- More than one child of the same worker also should furnish separate bank account number.\n- Each Scholar is required to furnish separate Mobile Number."
+      },
+      {
+        "rank": 11,
+        "scheme_id": "06G-F5gBXu-iUKXqYnbA",
+        "name": "Micro Credit Finance",
+        "original_score": 0.571523,
+        "ranking_score": 0.601523,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "SC"
+        ],
+        "brief_description": "Under the Micro Credit Finance Scheme, beneficiaries from the Charmkar Community receive financial assistance of up to ₹50,000 at an interest rate of 5% per annum. This assistance includes a subsidy of ₹10,000, with the remaining amount provided as a loan.",
+        "benefits": "- Financial support ranging from ₹25,000 to ₹50,000 to invest in income-generating activities.\n- A low interest rate of 5% per annum, making it easier to repay the loan.\n- ₹10,000 provided as a subsidy to reduce the financial burden.",
+        "eligibility": "1. The applicant should belong to the Charmakar Community.\n1. The applicant should be between 18 to 50 years of age.\n1. The applicant should be a permanent resident of Maharashtra.\n1. The applicant should belong to a Below Poverty Line (BPL) category.\n1. The applicant should be able to provide an Income and Caste Certificate from an authorized government officer.\n1. The applicant must have knowledge of the business for which they are applying for the loan.\n1. For the 50% Subsidy Scheme and Margin Money, the annual income must be below the poverty line.\n1. For the NSFDC Scheme, the annual income should be ₹98,000 for rural areas and ₹1,20,000 for urban areas."
+      },
+      {
+        "rank": 12,
+        "scheme_id": "qsbTF5gB0AGc0F0iKTZe",
+        "name": "Maintenance Allowance To VJNT And SBC Students Studying In Professional Courses And Living In Hostel Attached To Professional Colleges",
+        "original_score": 0.571412,
+        "ranking_score": 0.601412,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "VJNT",
+          "SBC"
+        ],
+        "brief_description": "Government of Maharashtra introduced the scheme to complete the education of V.J.N.T and S.B.C students who are the student of professional courses.",
+        "benefits": "1. Professional courses are divided into A, B, and C categories and accordingly, maintenance allowance is given to the students through the concerned Principal of the college.\n1. For 4 to 5 years course (Medical, Engineering, Agriculture, etc.) Rs. 700/- per month, for 2 to 3 years course (Engineering Dip., M.B.A, M.S.W, etc.) Rs. 500/- and for 2 years and lesser duration courses (B.Ed., D.Ed.) Rs. 500/- per month for 10 months as maintenance allowance in addition to other Government Scholarships.",
+        "eligibility": "1. Students should belong to VJNT or SBC category.\n1. Students should be studying in professional courses such as Medical, Engineering, Animal Husbandry, etc.\n1. Students should submit an Application form for admission in Govt. Hostel.\n1. Students should have been admitted to the hostels attached to professional colleges or approved private hostels."
+      },
+      {
+        "rank": 13,
+        "scheme_id": "xsazF5gB0AGc0F0ijDMV",
+        "name": "Scholarships For Higher Education Abroad To Meritorious Boys And Girls From Open Category",
+        "original_score": 0.568034,
+        "ranking_score": 0.598034,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "GENERAL"
+        ],
+        "brief_description": "The scheme “Scholarships for Higher Education Abroad to Meritorious Boys and Girls from open category” was launched by the Department of Higher and Technical Education, Government of Maharashtra on 4th October 2018.",
+        "benefits": "- The full tuition fee mentioned by the university will be paid by the government.\n- The full amount of personal health insurance will be paid by the government.\n- Subsistence allowance for the entire academic period (GBP 9900 for UK and USD 15400 for all countries except the UK) for the entire academic period as per the rate prescribed by the government.\n- The beneficiary will enjoy trip airfare (one time only).",
+        "eligibility": "1. The candidate and the candidate's mother/father or guardian should be citizens of India and residents of the state of Maharashtra.\n 1. This scheme is applicable to the students from the open/unreserved category.\n 1. Students from the reserved category who wish to apply from the open category are eligible to apply for the scholarships.\n 1. For PG, Diploma after Graduation and Ph.D courses from a foreign educational institution, THE (Times Higher Education) / or QS (Quacquarelli Symonds) Ranking must be within 200.\n 1. Unconditional Offer Letter from the educational institution of abroad.\n 1. Annual family income should be less than ₹ 8,00,000/-.\n 1. The following seats are available for the said scholarship branch / course-wise:\n\n**Sl. No.****Branch/Course****Post Graduate Degree and Post Graduate Diploma****Doctorate****Total**1Art0101022Commerce0101023Science0101024Management0101025Law Course0101 02\n6Engineering/ Architecture Science0404087Pharmacology010102Total101020"
+      },
+      {
+        "rank": 14,
+        "scheme_id": "zxe-F5gB5uF80_MGY5GK",
+        "name": "Educational Assistance to the Children Studying in 1st to 7th and 8th to 10th Class",
+        "original_score": 0.559057,
+        "ranking_score": 0.589057,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "Under this scheme, educational assistance is provided of ₹2,500/- to the children studying in 1st to 7th standard and ₹5,000/- for the children studying in 8th to 10th standard of the registered construction worker. The scheme covers up to two children and the wife of a registered male worker.",
+        "benefits": "**Financial Assistance:**\n\n- 1st to 7th Class: ₹2,500/-- 8th to 10th Class: ₹5,000/-",
+        "eligibility": "1. The worker should be engaged in a building or other construction work.\n1. The worker should be registered under the Maharashtra Building & Other Construction Workers Welfare Board.\n1. The children or a registered male worker's wife should be enrolled in any grade from Class 1st to 10th.\n1. Only two children or a registered male worker's wife will be entitled to scholarships."
+      },
+      {
+        "rank": 15,
+        "scheme_id": "48a-F5gB0AGc0F0iYjUt",
+        "name": "Educational Assistance for Government Recognised Diploma Courses",
+        "original_score": 0.555903,
+        "ranking_score": 0.585903,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Educational Assistance for Government Recognised Diploma Courses scheme is designed to financially support children of registered construction workers, providing ₹20,000 per year for diploma courses and ₹25,000/- per year for postgraduate diploma courses.",
+        "benefits": "**Financial Assistance For:**\n\n- Government Recognized Diploma Courses- ₹20,000/-\n- Postgraduate Diploma Courses- ₹25,000/-\n\n> **NOTE:** Benefit applies to a maximum of two children and to the wife of registered male workers.",
+        "eligibility": "1. The applicant should be a resident of Maharashtra.\n1. The applicant should be a child or spouse of a registered construction worker.\n1. The construction worker should be registered under the MBOCWW. \n1. The applicant must be enrolled in a government-recognized diploma or postgraduate diploma course."
+      }
+    ]
+  },
+  {
+    "query_id": "W8fkR50B0AGc0F0i5Qoo_Q2",
+    "source_scheme_id": "W8fkR50B0AGc0F0i5Qoo",
+    "source_scheme_name": null,
+    "user_profile": {
+      "state": "Maharashtra",
+      "occupation": "Student",
+      "category": null
+    },
+    "original_question": "Are there scholarships or benefits available for students?",
+    "rewritten_query": "I live in Maharashtra. Are there scholarships or benefits available for students?",
+    "eligible_scheme_count": 863,
+    "retrieved_schemes": [
+      {
+        "rank": 1,
+        "scheme_id": "xsazF5gB0AGc0F0ijDMV",
+        "name": "Scholarships For Higher Education Abroad To Meritorious Boys And Girls From Open Category",
+        "original_score": 0.711761,
+        "ranking_score": 0.741761,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "GENERAL"
+        ],
+        "brief_description": "The scheme “Scholarships for Higher Education Abroad to Meritorious Boys and Girls from open category” was launched by the Department of Higher and Technical Education, Government of Maharashtra on 4th October 2018.",
+        "benefits": "- The full tuition fee mentioned by the university will be paid by the government.\n- The full amount of personal health insurance will be paid by the government.\n- Subsistence allowance for the entire academic period (GBP 9900 for UK and USD 15400 for all countries except the UK) for the entire academic period as per the rate prescribed by the government.\n- The beneficiary will enjoy trip airfare (one time only).",
+        "eligibility": "1. The candidate and the candidate's mother/father or guardian should be citizens of India and residents of the state of Maharashtra.\n 1. This scheme is applicable to the students from the open/unreserved category.\n 1. Students from the reserved category who wish to apply from the open category are eligible to apply for the scholarships.\n 1. For PG, Diploma after Graduation and Ph.D courses from a foreign educational institution, THE (Times Higher Education) / or QS (Quacquarelli Symonds) Ranking must be within 200.\n 1. Unconditional Offer Letter from the educational institution of abroad.\n 1. Annual family income should be less than ₹ 8,00,000/-.\n 1. The following seats are available for the said scholarship branch / course-wise:\n\n**Sl. No.****Branch/Course****Post Graduate Degree and Post Graduate Diploma****Doctorate****Total**1Art0101022Commerce0101023Science0101024Management0101025Law Course0101 02\n6Engineering/ Architecture Science0404087Pharmacology010102Total101020"
+      },
+      {
+        "rank": 2,
+        "scheme_id": "j8boF5gB0AGc0F0i6Dfk",
+        "name": "Educational Assistance for Degree Course",
+        "original_score": 0.656727,
+        "ranking_score": 0.686727,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State/ UT",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Educational Assistance for Degree Course scheme provides financial assistance to children of registered construction workers pursuing their undergraduate degree (1st, 2nd, 3rd, and 4th year, if applicable). This benefit is also extended to the wife of a registered male worker.",
+        "benefits": "- Financial assistance of ₹20,000/- per year for undergraduate students.",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The student must be enrolled in a degree course (1st, 2nd, 3rd, or 4th year).\n1. The benefit applies to a maximum of two children and the wife of a registered male worker."
+      },
+      {
+        "rank": 3,
+        "scheme_id": "jKHoF5gBXu-iUKXq7Hh8",
+        "name": "Educational Assistance to the Children of the Registered Worker Studying in 11th and 12th Standard",
+        "original_score": 0.643941,
+        "ranking_score": 0.673941,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The \"Educational Assistance\" scheme provides financial support of ₹10,000 per year to children of registered construction workers who are studying in the 11th or 12th standard. The benefit applies to a maximum of two children per worker and extends to the wife of a registered male worker.",
+        "benefits": "- Financial assistance of ₹10,000 per year for children studying in 11th and 12th grades.\n\n> **Note:** Benefit applies to up to two children and the wife of a registered worker.",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The child/wife must be studying in 11th or 12th standard.\n1. Only children and spouse of registered construction workers are eligible to get educational assistance."
+      },
+      {
+        "rank": 4,
+        "scheme_id": "iKHoF5gBXu-iUKXq5ngy",
+        "name": "Educational Assistance for Medical and Engineering Courses",
+        "original_score": 0.636529,
+        "ranking_score": 0.666529,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State/ UT",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Maharashtra Building and Other Construction Workers Welfare Board provides educational assistance to the children and spouses of registered construction workers pursuing medical and engineering degrees.",
+        "benefits": "> **Financial Assistance For:**\n\n- Medical Degree: ₹1,00,000/-\n- Engineering Degree: ₹60,000/-",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The student must be enrolled in a government-recognized medical or engineering institution.\n1. A maximum of two children or the wife of the registered worker can apply."
+      },
+      {
+        "rank": 5,
+        "scheme_id": "txfTF5gB5uF80_MGQpLo",
+        "name": "Meritorious Scholarships To Vjnt And Sbc Students Studying In Secondary Schools",
+        "original_score": 0.632208,
+        "ranking_score": 0.662208,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "VJNT",
+          "SBC"
+        ],
+        "brief_description": "The government of Maharashtra introduced the scheme of meritorious Scholarships to VJNT and SBC students studying in Secondary Schools. To motivate Backward Class students for education.",
+        "benefits": "1. The students will get ₹ 200/- for 5th to 7th standard per annum. \n1. The students will get ₹ 400/- for 8th to 10th standard per annum.",
+        "eligibility": "1. Students who secured more than 50 percent marks in the previous year’s annual examination and stood first or second in the class.\n1. He should belong to VJNT / SBC category.\n1. He should be studying in 5th to 10th standard.\n1. There is no income limit for this scholarship."
+      },
+      {
+        "rank": 6,
+        "scheme_id": "3aG0F5gBXu-iUKXqKXR9",
+        "name": "Savitribai Phule Scholarship For V.J.N.T. And S.B.C. Girl Students Studying In 5th To 7th Standard",
+        "original_score": 0.62467,
+        "ranking_score": 0.65467,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "OBC",
+          "VJNT",
+          "SBC"
+        ],
+        "brief_description": "Savitribai Phule Scholarship is a Scholarship Scheme by the Social Justice and Special Assistance Dept., Govt. of Maharashtra, to encourage the enrollment and to decrease the dropout ratio of Girl Students of Maharashtra from Vimukta Jati and Nomadic Tribes and Special Backward Classes.",
+        "benefits": "{'type': 'paragraph', 'children': [{'text': 'The beneficiary is provided ₹ 60/- per month, i.e. ₹ 600/- for ten months.'}]}",
+        "eligibility": "1. The applicant must be a girl.\n1. The applicant must be a resident of the state of Maharashtra.\n1. The applicant must belong to Vimukta Jati and Nomadic Tribes (VJNT) or Special Backward Classes (SBC) Category. \n1. The applicant must be studying in Class 5th to Class 7th.\n1. The applicant must be studying in a Government Recognized School."
+      },
+      {
+        "rank": 7,
+        "scheme_id": "BcfYFp4B0AGc0F0iiRCU",
+        "name": "Financial Support To The Students Of N.E.R For Higher Professional Courses (NEC Merit Scholarship)",
+        "original_score": 0.644237,
+        "ranking_score": 0.644237,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [],
+        "brief_description": "The scholarship scheme aims to support students of the North Eastern States undergoing studies in different disciplines at different levels in Institutions inside as well as outside the North-East but within the country.",
+        "benefits": "> **Rates of Scholarships** (₹ per annum) for fresh and renewal cases (existing students):\n\n> The present rate of scholarship for related Subjects/Courses at different levels is as under:\n\n- Diploma: ₹ 20,000/-\n- Degree: ₹ 22,000/-\n- Postgraduate: ₹ 25,000/-\n- M.Phil./Ph.D.: ₹ 30,000/-\n\n> The number of Fresh Scholarships to be awarded every year to candidates of different NER states at different levels may be as given below - \n\n- State: Arunachal Pradesh; Diploma: 20; Degree: 130; PG Degree: 52; M.Phil / PhD: 7; Total: 209\n- State: Assam; Diploma: 30; Degree: 200; PG Degree: 80; M.Phil / PhD: 10; Total: 320\n- State: Manipur; Diploma: 18; Degree: 120; PG Degree: 48; M.Phil / PhD: 6; Total: 192\n- State: Meghalaya; Diploma: 18; Degree: 120; PG Degree: 48; M.Phil / PhD: 6; Total: 192\n- State: Mizoram; Diploma: 18; Degree: 120; PG Degree: 48; M.Phil / PhD: 6; Total: 192\n- State: Nagaland; Diploma: 18; Degree: 120; PG Degree: 48; M.Phil / PhD: 6; Total: 192\n- State: Tripura; Diploma: 18; Degree: 120; PG Degree: 48; M.Phil / PhD: 6; Total: 192\n- State: Sikkim; Diploma: 10; Degree: 70; PG Degree: 28; M.Phil / PhD: 3; Total: 111\n- TOTAL: Diploma: 150; Degree: 1000; PG Degree: 400; M.Phil / PhD: 50; Total: 1600\n\nThe above numbers are fixed as per the normative allocation accepted for the respective NE States. The number of scholarships for the renewal cases shall be as per actual for different NE states, and the scholarship amount as per the accepted rates as mentioned above shall be utilised both for the fresh candidates and renewal cases (existing students selected for the NEC Scholarship).\n> **Notes** \n\n1. The various courses of studies at different levels for which NEC's financial assistance is admissible would be those as decided by the NEC from time to time, keeping in view the requirements of specialised manpower of the North Eastern Region.\n1. NEC may increase or decrease the total number of scholarships, subject to the availability of funds/allocation of budget from time to time. However, the numbers would be fixed as per the normative allocation accepted for different NE states.\n1. Students selected for the grant ofthe NEC Scholarship will be entitled to receive the same from the date of admission/date of commencement (Date of registration in case of M.Phil / Ph.D.) whichever is later till completion of the course, subject to maximum period as prescribed in Para 3.3 above.\n1. In case of doubt/clarification regarding the above rules, the matter shall be referred to: Director (HRD&E), North Eastern Council Secretariat, Shillong - 793003, Contact No. 03642522674.",
+        "eligibility": "1. The applicant must be a permanent resident of any of the North-Eastern States.\n1. The applicant must be admitted in Diploma, Degree, Post-graduate or registered in M.Phil. / PhD courses of any institute recognized by the Government.\n1. The total annual income of the applicant's parents/guardian (from all sources) shall not exceed ₹8,00,000/-.\n1. The applicant must fulfill the following eligibility criteria in the previous qualifying examination:\n\n- Level: Diploma; Qualifying Examination: HSLC / HSSLC / Secondary School Leaving / Senior Secondary Leaving certificate examination from a recognized State/Central board with a minimum of 60% marks in aggregate.\n- Level: Degree; Qualifying Examination: HSSLC/Senior Secondary Leaving certificate examination from a recognized State/Central board with a minimum of 60% marks in aggregate.\n- Level: Post Graduate; Qualifying Examination: Degree level examination in any discipline (BA / BSc / BE / BTech / MBBS / LLB / BCA / BBA etc.) of any recognized Institute/ University with a minimum of 60% marks in aggregate.\n- Level: M.Phil. / Ph.D.; Qualifying Examination: PG degree from any recognized University with a minimum of 60% marks in aggregate.\n\n> **Notes:**\n\n1. In case of a tie, preference shall be given to the candidate having a lesser family income.\n1. There will not be any reservation/quota on the basis of category/religion/gender.\n1. At the time of availing of the scholarship, the applicant must not be in receipt of any other scholarship/financial assistance from any other source.\n1. Once selected, the scholarship shall be available to a selected student for the prescribed duration of a course subject to fulfillment of renewal conditions.\n1. Extension of scholarship beyond the prescribed period of study will not be entertained.\n1. Students enrolled in the integrated courses will be entitled to receive the scholarship for the full duration of the course as per the admissible rates.\n1. The scholarship for M.Phil. will be available for 2 years and for the Ph.D. scholarship shall be for 3 years.\n\n> **SELECTION FOR SCHOLARSHIPS AND DISBURSAL:**\n\n1. The merit lists will be drawn from among finally verified applications as per the scheme guidelines and after following the laid down procedure on the NSP.\n1. Selection of students for M. Phil and Ph. D. will be made on the basis of the topic of research/Synopsis which has relevance to the problems/issues related to the NE Region. The Subjects/topics for M.Phil and Ph.D. should invariably be directly, specifically, and currently relevant to NE Region. Basic and theoretical research shall not be favored in general.\n1. The scholarship is purely on a merit basis. The merit list will be prepared exclusively on the basis of marks obtained by the candidate in the qualifying exams and complying with the level-of-course-wise slots allotted to the states.\n1. In case the allotted quota remains unfilled for want of eligible candidates, the same may be distributed to remaining eligible students from the other NE States, as per their inte-rse merit list.\n1. The scholarships will be disbursed to selected students by NEC directly in their provided and verified bank accounts using DBT mode as per the extant guidelines.\n\n> **RENEWAL OF SCHOLARSHIP:**\n\n1. Every renewal of the scholarship is for a period of one academic year only, if not otherwise specified. \n1. All existing and eligible beneficiaries of the scholarship are required to fill up the renewal form on NSP every year during their entire course period. \n1. The student must upload a previous exam marks sheet/pass certificate during the renewal application. In the case of students studying for M.Phil / PhD., the renewal application shall be accompanied by the latest progress report from the guide countersigned by the Registrar of the Institute.\n1. To draw a scholarship under the renewal category, the beneficiary must pass in the particular year or be promoted to the next semester/year. In case the student could not pass all papers but was promoted to next year, as per extant rules, he/she may be considered for renewal of scholarships subject to the condition that no additional backlog, from previous years, is pending against his/her name. \n1. In case the student is not promoted to next year or has backlog papers pending against his/her name for more than one year, he/she shall not receive a further scholarship for the remaining course period. It will be the responsibility of the Institute level verifying officer to ensure that the student has been promoted for a year or does not have pending backlog papers for more than a year, before accepting the application on NSP for further processing. Otherwise, such applications shall be rejected on NSP after recording reasons.\n1. Any break in scholarship, during the entire course period, shall make the beneficiary non-eligible for further receipt of the scholarship for that specific course. The students shall not be provided with an option to make renewal applications in subsequent years. The student may, however, apply as a fresh applicant, upon securing admission in any advanced course, at a later stage.\n1. A request for renewal of students who have changed their subject of study will not be entertained for renewal if the students have availed of the scholarship for the previous course or part of it.\n1. A request for renewal of scholarship of such student beneficiaries who have changed their Institution of study will not be entertained for renewal.\n1. There will be no merit list generation for renewal applications.\n1. Renewal scholarship will be disbursed to all eligible and duly verified applications by NEC, directly in their verified bank accounts using DBT mode as per the extant guidelines.\n1. The request for renewal of scholarships of all existing applications belonging to Academic Year 2019-20 and before will be processed as per the prevailing procedure during Academic Year 2019-20, where the respective State Government will be responsible for directly disbursing scholarships in the student’s bank accounts."
+      },
+      {
+        "rank": 8,
+        "scheme_id": "bccx4ZwB0AGc0F0ivgf_",
+        "name": "Pre- Matric Scholarships Scheme for Scheduled Castes & Others",
+        "original_score": 0.641082,
+        "ranking_score": 0.641082,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [
+          "SC"
+        ],
+        "brief_description": "The Pre-Matric Scholarship Scheme for Scheduled Castes & others is a Centrally Sponsored Scheme implemented by the Ministry of Social Justice and Empowerment, Government of India.",
+        "benefits": "The students shall be given a consolidated academic allowance, as follows:\n\n1. **Day Scholar:**- ₹3,500/- per annum1. **Hosteller:** - \n\n- Component 1- ₹7,000/- per annum\n- Component 2- ₹8,000/- per annum (For Class III-X)\n- In addition, a 10% extra allowance shall be given to Divyang (Disabled) students.",
+        "eligibility": "- The scholarships are open to Nationals of India only.\n- **Component 1: Pre Matric Scholarship for SC students**\n\n 1. Applicant students should be studying in class IX and X on a full time basis.\n 1. Applicant students should belong to a Scheduled Caste.\n 1. Parent/Guardian of applicant students income should not exceed Rs. 2.50 lakh per annum\n\n- **Component 2: Pre-Matric scholarship for children of parents/guardians engaged in Unclean and hazardous Occupation**\n\n 1. The students should be studying in classes I to X on a full time basis.\n 1. Scholarship will be admissible to the children/wards of parents/guardians who, irrespective of their caste/religion belong to one of the following categories\n\n - Persons who are Manual Scavengers.\n - Tanners & Flayers.\n - Waste pickers.\n - Persons engaged in hazardous cleaning.\n\n 1. There is no family income ceiling under this component of the Scheme.\n\n- Eligible for one scholarship at a time for classes I to X. Notify awarding body if another scholarship is received."
+      },
+      {
+        "rank": 9,
+        "scheme_id": "WMa7F5gB0AGc0F0izzWw",
+        "name": "Rajarshri Chhatrapati Shahu Maharaj Merit Scholarship",
+        "original_score": 0.604351,
+        "ranking_score": 0.634351,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "SC"
+        ],
+        "brief_description": "The \"Rajarshri Chhatrapati Shahu Maharaj Merit Scholarship\" is an initiative by the Maharashtra Government, specifically designed to encourage scheduled caste students to pursue higher secondary education. The scholarship aims to enhance the educational standards & competitiveness of students.",
+        "benefits": "> ***Scholarship Rate:***\n\n- Class 11th: ₹300/- per month.\n- Class 12th: ₹300/- per month.\n\n> ***Duration:***\n\n- Ten months\n\n**Note:** Totaling ₹3,000 per academic year.",
+        "eligibility": "1. The boy/girl should belong Scheduled Caste.\n1. The applicant should be studying in classes 11th and 12th in Junior Colleges and Colleges.\n1. The applicant should have passed the Class 10th examination with 75% or more marks.\n1. Backward-class students who have been admitted to class 11th in the junior college/college are eligible for this scholarship."
+      },
+      {
+        "rank": 10,
+        "scheme_id": "Y6G3F5gBXu-iUKXqNnU-",
+        "name": "Centrally Sponsored Scheme of Pre-matric Scholarship to Other Backward Classes (OBC) for Studies in India",
+        "original_score": 0.629396,
+        "ranking_score": 0.629396,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [
+          "OBC"
+        ],
+        "brief_description": "\"Centrally Sponsored Scheme of Pre-matric Scholarship to Other Backward Classes for Studies in India\" is a Scholarship Scheme by the Ministry of Social Justice and Empowerment. The objective is to award scholarships to school-going children of poorer OBC parents.",
+        "benefits": "> **Scholarship**\n\n1. Hostellers: Class 3rd to 10th: ₹ 500/- per month for 10 months.\n1. Day Scholars: Class 1st to 10th: ₹ 100/- per month for 10 months.\n\n> **Ad-Hoc Grant**\n\n1. An ad-hoc grant of ₹ 500/- per student per annum to all students i.e. hostlers as well as day scholars will also be given.\n\nThe scholarship amount will be payable from the date of joining to the date of leaving the school, excluding the period of vacation, which will be about 10 months in a year except in the cases where the students enter late or leave early in the midst of academic year.",
+        "eligibility": "1. The scholarship award will be sanctioned in the case of students whose parents/guardians' income from all sources does not exceed ₹ 2,50,000/- per annum.\n1. The scholarship will be tenable only in such institutions and for such pre-matriculation courses, which have been duly recognized by the concerned State Government and Union Territory Administrations.\n1. Regular attendance records of not less than 60% in the previous year should be a pre-requisite for availing scholarship.\n1. The scholar obtaining benefits under this scheme shall not be allowed to avail of benefits under any other pre-matric scholarship scheme.\n\n**Reservation/ Relaxation/ Preference/ Priority**\n\n1. 30% of the beneficiaries should be reserved for girl students.\n1. At least 5% of students with disabilities should be covered by grants or scholarships."
+      },
+      {
+        "rank": 11,
+        "scheme_id": "Thh0l54B5uF80_MGnG7I",
+        "name": "NDRI Institute Scholarship For M.Sc. And Ph.d",
+        "original_score": 0.629268,
+        "ranking_score": 0.629268,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [],
+        "brief_description": "The scheme aims to provide financial assistance to eligible Indian students admitted to M.Sc. (Dairying) and Ph.D. (Dairying) programmes at NDRI through monthly scholarships during the prescribed period of study.",
+        "benefits": "**Programme****Institute Scholarships Details**Master&#39;s degree₹7,560/- P.M. for two years + ₹,6000/- per annum as contingencyPh.D.₹25,000/- P.M. for first two years, ₹28,000/- during third year, and ₹10,000/- per annum as contingency.Ph.D. (In-service)₹3,000/- P.M. for three years and ₹10,000/- per annum as contingency",
+        "eligibility": "- “Institute Scholarship” is offered to all students of Indian Nationality admitted to Master’s and Doctoral programmes at NDRI to provide them with financial assistance as per the rules and conditions in this document.\n- Scholarships are offered to only those who do not hold any other financial Assistance/ Scholarship. As and when a student receives or accepts financial assistance from any other source, the “Institute Scholarship” will be terminated.\n- The award of a scholarship will be made on receipt of the following certificates:\n\n1. Acceptance of the award in the prescribed proforma.\n1. An undertaking to follow the rules and regulations as per the conditions governing the Scholarship in the prescribed proforma."
+      },
+      {
+        "rank": 12,
+        "scheme_id": "tccO3Z0B0AGc0F0iSQ66",
+        "name": "Dr. Ambedakar Centrally Sponsored Scheme of Post-Matric Scholarships for the Economically Backward Class (EBC) Students",
+        "original_score": 0.628999,
+        "ranking_score": 0.628999,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [
+          "OBC",
+          "EBC",
+          "GENERAL"
+        ],
+        "brief_description": "The objective of the scheme is to provide financial assistance to the Economically Backward Class (EBC) students studying at the post-matriculation or post-secondary stage to enable them to complete their education. These scholarships shall be available for studies in India only.",
+        "benefits": "**Maintenance Allowance**\n> **Group A**\n\n1. Degree and Post Graduate level courses including M.Phil., PhD and Post Doctoral research in Medicine (Allopathic, Indian and other recognized systems of medicines), Engineering, Technology, Planning, Architecture, Design, Fashion Technology, Agriculture, Veterinary and Allied Sciences, Management, Business Finance/Administration, Computer Science/Applications.\n1. Post Graduate Diploma courses in various branches of management & medicine.\n1. C.A./ I.C.W.A./ C.S./ I.C.F.A. etc.\n1. M. Phil., Ph.D. and Post-Doctoral Programmes (D.Litt., D.Sc. etc.).\n1. L.L.M\n\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 750; Day Scholars: 350.\n> **Group B**\n\n1. Graduate/Post/Graduate courses leading to Degree, Diploma, Certificate in areas like Pharmacy (B. Pharma), Nursing (B Nursing), LLB, BFS, other para-medial branches like rehabilitation diagnostics etc., Mass Communication, Hotel Management & Catering, Travel/Tourism/Hospitality Management, Interior Decoration, Nutrition & Dietetics, Commercial Art, Financial Services (e.g. Banking, Insurance, Taxation etc.) for which entrance qualification is minimum Sr. Secondary (10+2), except aviation related courses.\n1. Post Graduate courses not covered under Group A e.g. MA/M.Sc./M.Com/ M.Ed./M.Pharma etc.\n\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 510; Day Scholars: 335.\n> **Group C**\n\nAll other courses leading to a graduate degree not covered under Group A & B e.g. BA/B.Sc./B.Com etc.\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 400; Day Scholars: 210.\n> **Group D**\n\nAll post-matriculation level non-degree courses for which entrance qualification is High School (Class X), e.g. senior secondary certificate (class XI and XII); both general and vocational stream, ITI courses, 3-year diploma courses in Polytechnics, etc.\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 260; Day Scholars: 160.\n**NOTE:** Scholars who are entitled to free boarding and/or lodging will be paid maintenance chargers at 1/3rd of the hostellers' rate.\n**Reader Charges for Blind Students (Blind Scholars)**\nThe blind scholars will be given an additional amount as 'Readers Charges' as mentioned below:\n**Group: A & B;** Reader Allowance (₹ per month): 175\n**Group: C;** Reader Allowance (₹ per month): 130\n**Group: D;** Reader Allowance (₹ per month): 90\n**Fees**\nScholars will be paid enrolment/registration, tuition, games, union, library, magazine, medical examination and such other fees compulsorily payable by the scholar to the institution or University/Board. Refundable deposit-like caution money and security deposit will, however, be excluded.\n**Study Tours**\nStudy tour charges upto a maximum of ₹ 900/- per annum limited to the actual expenditure incurred by the student on transportation charges etc., will be paid to the scholars studying professional and technical courses, provided that the head of the institution certifies that the study tour is essential for the scholar for completion of his/her course of study.\n**Thesis Typing/ Printing Charges**\nThesis typing/printing charges upto a maximum of ₹ 1000/- will be paid to research scholars on the recommendation of the Head of the Institution.\n**Mode of Disbursal**\nIn order to ensure timely payment of scholarship amount to the beneficiaries, the State Government/UT administrations are requested to avoid cash payment of scholarship amount and are required to issue instructions to all concerned that payment of scholarship should be made directly to beneficiaries through their accounts in post offices/banks with phased transition to Smart Cards.\n**Duration of Awards**\nThe award once made will be tenable from the stage at which it is given to the completion of the course subject to good conduct and regularity in attendance. \n**Renewal of Awards**\nIt will be renewed from year to year provided that within a course, which is continuous for a number of years, the scholar secures promotion to the next higher class irrespective of the fact whether such examinations are conducted by a University or the Institution.",
+        "eligibility": "1. The scholarships will be open to Indian nationals belonging to the General Category (Other than Schedule Caste, Schedule Tribe and Other Backward Classes).\n 1. These scholarships will be given for the study of all recognized post-matriculation or post-secondary courses pursued in Government institutions.\n 1. Students pursuing Post-graduate courses in medicine will be eligible if they are not allowed to practice during the period of their course.\n 1. Students who after failing or passing the undergraduate/Post-Graduate examinations in Arts/Science/Commerce join any recognized professional or Technical certificate/diploma/degree courses will be awarded scholarships if otherwise eligible. No subsequent failure will be condoned except for courses in Group 'A' and no further change in the course will be allowed.\n 1. Students who pursue their studies through correspondence courses will be eligible towards reimbursement of a non-refundable fee. The term correspondence includes distant and continuing education. Besides reimbursement of non-refundable fees, such students will also be eligible for an annual allowance of Rs. 900/- for essential/prescribed books, as applicable.\n 1. Only two boys of the same parents/guardians will be entitled to receive scholarships. This restriction will, however, not apply to girls. Accordingly, scholarships availed by girls of the same parents/guardian will not adversely affect the admissibility of availing scholarships upto two boys of the same parents/guardian.\n 1. A scholarship holder under this Scheme will not hold any other scholarship/stipend. If awarded any other scholarship/stipend, the student can exercise his/her option for either of the two scholarships/stipends, whichever is more beneficial to him/her and should inform the awarding authority through the Head of the Institution about the option made. No scholarship will be paid to the students under this Scheme from the date he/she accepts any other scholarships/stipend. The student can, however, accept free lodging or a grant or ad-hoc monetary help from the State Government or any other source for the purchase of books, and equipment or for meeting the expenses on board and lodging, in addition to the scholarship amount paid under this Scheme.\n 1. Scholarship holders who are receiving coaching in any of the pre-examination training centres with financial assistance from the Central Government/State Government will not be eligible for a stipend under the coaching schemes for the duration of the coaching programme.\n 1. Employed students whose income combined with the income of their parents/guardians does not exceed ₹ 1,00,000 per annum shall be eligible for post-matric scholarships to the extent of reimbursement of all compulsorily payable non-refundable fees.\n 1. In the case of unemployed students whose parents/guardians income from all sources does not exceed ₹ 1,00,000 per annum will be entitled to the scholarship under the Scheme."
+      },
+      {
+        "rank": 13,
+        "scheme_id": "rRe1F5gB5uF80_MGIo-a",
+        "name": "Savitribai Phule Scholarship For V.J.N.T And S.B.C Girls Students Studying In 8th To 10 Std",
+        "original_score": 0.59347,
+        "ranking_score": 0.62347,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "OBC",
+          "VJNT",
+          "SBC"
+        ],
+        "brief_description": "Savitribai Phule Scholarship is a Scholarship Scheme by the Social Justice and Special Assistance Department, Govt. of Maharashtra, to encourage enrollment and to decrease the dropout ratio of Girls in education.",
+        "benefits": "The beneficiary is to provide ₹100/- per month for 10 months i.e. ₹1,000/- for 10 months.",
+        "eligibility": "1. Girl Student should belong to V.J.N.T. or S.B.C category.\n1. Girl Student should be studying in 8th to 10th Standard.\n1. No income limit and there will be no limit of marks."
+      },
+      {
+        "rank": 14,
+        "scheme_id": "oRfTF5gB5uF80_MGGZI3",
+        "name": "Tuition Fees And Examination Fees To Vjnt/sbc Students Studying In High Schools",
+        "original_score": 0.591558,
+        "ranking_score": 0.621558,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "OBC",
+          "VJNT",
+          "SBC",
+          "EBC"
+        ],
+        "brief_description": "The Government of Maharashtra introduced Tuition fees and Examination fees to Vimukta Jati Nomadic Tribes (VJNT)/ Special Backward Classes (SBC) students studying in High Schools scheme to improve interest of VJNT/SBC students.",
+        "benefits": "1. BPL students studying in Govt. approved aided, non-aided, permanent non-aided schools in 1st to 10th standard are being paid Rs.100/- to 200/- Education Fee as per Urban and Rural area. \n1. Tuition fees, Examination fees, Laboratory fees, Library fees, etc. fees are sanctioned and paid to concerned Govt. approved aided, non-aided, permanent non-aided schools. \n1. No other concessional benefit is admissible to such students.",
+        "eligibility": "1. He should be a student of a recognized High School. \n1. No limit on age or income. \n1. Students should belong to V.J.N.T. & S.B.C. category.\n1. Once failure is eligible. \n1. Twice failure is not eligible."
+      },
+      {
+        "rank": 15,
+        "scheme_id": "mMbCF5gB0AGc0F0iejaN",
+        "name": "Pradhan Mantri Uchchatar Shiksha Protsahan Yojana - Special Scholarship Scheme for Jammu & Kashmir and Ladakh",
+        "original_score": 0.619368,
+        "ranking_score": 0.619368,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [
+          "Ladakh"
+        ],
+        "social_categories": [],
+        "brief_description": "This initiative provides academic fees and maintenance allowances to support students from Jammu & Kashmir and Ladakh pursuing higher education outside the Union Territories",
+        "benefits": "**Rate of Scholarships, Academic Fee & Maintenance Allowance:**\n> **Stream: General Degree**\n\n- Number of Scholarships: 2070 (fixed)\n- Academic Fee (Upper limit): ₹30,000/-\n- Maintenance Charges (Fixed): ₹1,00,000/-*\n\n> **Stream: Professional/Engineering/B.Sc.Nursing / B. Pharmacy/ B. Architecture (subject to NATA)/HMCT Degree**\n\n- Number of Scholarships: 2830 (flexible)\n- Academic Fee (Upper limit): ₹1,25,000/-\n- Maintenance Charges (Fixed): ₹1,00,000/-*\n\n> **Stream: Medical/BDS or equivalent Medical Stream (subject to NEET, wherever applicable)**\n\n- Number of Scholarships: 100 (flexible)\n- Academic Fee (Upper limit): ₹3,00,000/-\n- Maintenance Charges (Fixed): ₹1,00,000/-*\n\n> *Not exceeding ₹1,00,000 per annum (in ten equal installments to meet hostel, mess, books, stationery & other incidentals). Fresh students admitted in the academic session 2024-25 onwards maintenance allowance will be paid through NSP portal.\n\n> The number of scholarships for engineering and medical studies would be kept flexible, subject to the ceiling of 5000 fresh scholarships per annum and subject to the savings accruing from any shortfall in the number of students opting for general degree courses\n\n> **Disbursement of Scholarship:**\n\n- The scholarship towards academic fees will be paid directly to the Institution as per claim or as per rate fixed by the respective State Fee Regulatory Authority or as fixed by any Regulatory Authority appointed by the Government, whichever is less and within the overall ceiling fixed for the course. \n- All the Institutions may note that the upper ceiling of the Academic Fee inclusive of all admissible components taken together is ₹1,25,000/- for the Professional / Engineering Stream; ₹30,000/- for General Stream and ₹3,00,000 for Medical Stream. \n- Even if the total fee of the institute is more than the ceiling, neither AICTE shall reimburse the extra amount nor the institute can charge the same from the students.\n- The fixed maintenance allowance of ₹1,00,000 per annum for all streams will be paid to the bank account of the student through NSP portal using the PFMS gateway in 10 monthly installments of ₹10,000/- each. \n\n> **Duration of Scholarships:**\n\n- The scholarships granted under the scheme are renewed in subsequent classes subject to good conduct and maintenance of attendance as prescribed by the respective institution. \n- Students failing to get promoted to the next class/level would get the scholarship in the following year subject to the condition that if the student fails again for the second time, then he/she would forfeit the scholarship, and the scholarship would not be renewed for the subsequent years. \n- If a scholar is unable to appear in the annual examination owing to illness and/or on account of any unforeseen incident, the scholarship may be renewed for the next academic year on submission of a medical certificate and other proof to satisfy the Head of the Institution who will also certify the same. The scholarship will not be paid twice for the same year of study.",
+        "eligibility": "1. Candidates should be domicile of Union Territories of J&K and Ladakh.\n1. Candidates must have passed 12th examination from JKBOSE or CBSE affiliated schools located in UTs of J&K and Ladakh.\n1. The family income of the Candidate should be less than or equal to ₹8,00,000 per annum.\n1. The candidate who wants to take admitted under the Lateral Entry Scheme have to pass a Diploma in Engineering from the Polytechnic Institutes recognized by the Directorate of Technical Education(DTE), UTs of J&K and Ladakh.\n1. Candidates are compulsorily required to apply online on the AICTE web-portal and verify their documents through nearest Facilitation Centers of UTs of J&K and Ladakh within time frame. \n1. Admission under the Lateral Entry Scheme will be subject to allocation of seats / vacant seats of the preceding year in the Engineering Stream and in the relevant stream only. \n1. Merit list will be prepared for HSC and Lateral Entry students and the same shall be displayed on the student’s portal only for conduction of online counselling for final allotment of seats in colleges to eligible candidate’s subject to choice filling/availability of scholarships."
+      }
+    ]
+  },
+  {
+    "query_id": "W8fkR50B0AGc0F0i5Qoo_Q3",
+    "source_scheme_id": "W8fkR50B0AGc0F0i5Qoo",
+    "source_scheme_name": null,
+    "user_profile": {
+      "state": "Maharashtra",
+      "occupation": "Student",
+      "category": null
+    },
+    "original_question": "What support can I get for my education expenses?",
+    "rewritten_query": "I am a student living in Maharashtra. What support can I get for my education expenses?",
+    "eligible_scheme_count": 863,
+    "retrieved_schemes": [
+      {
+        "rank": 1,
+        "scheme_id": "jKHoF5gBXu-iUKXq7Hh8",
+        "name": "Educational Assistance to the Children of the Registered Worker Studying in 11th and 12th Standard",
+        "original_score": 0.691127,
+        "ranking_score": 0.721127,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The \"Educational Assistance\" scheme provides financial support of ₹10,000 per year to children of registered construction workers who are studying in the 11th or 12th standard. The benefit applies to a maximum of two children per worker and extends to the wife of a registered male worker.",
+        "benefits": "- Financial assistance of ₹10,000 per year for children studying in 11th and 12th grades.\n\n> **Note:** Benefit applies to up to two children and the wife of a registered worker.",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The child/wife must be studying in 11th or 12th standard.\n1. Only children and spouse of registered construction workers are eligible to get educational assistance."
+      },
+      {
+        "rank": 2,
+        "scheme_id": "j8boF5gB0AGc0F0i6Dfk",
+        "name": "Educational Assistance for Degree Course",
+        "original_score": 0.6694,
+        "ranking_score": 0.6994,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State/ UT",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Educational Assistance for Degree Course scheme provides financial assistance to children of registered construction workers pursuing their undergraduate degree (1st, 2nd, 3rd, and 4th year, if applicable). This benefit is also extended to the wife of a registered male worker.",
+        "benefits": "- Financial assistance of ₹20,000/- per year for undergraduate students.",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The student must be enrolled in a degree course (1st, 2nd, 3rd, or 4th year).\n1. The benefit applies to a maximum of two children and the wife of a registered male worker."
+      },
+      {
+        "rank": 3,
+        "scheme_id": "48a-F5gB0AGc0F0iYjUt",
+        "name": "Educational Assistance for Government Recognised Diploma Courses",
+        "original_score": 0.668521,
+        "ranking_score": 0.698521,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Educational Assistance for Government Recognised Diploma Courses scheme is designed to financially support children of registered construction workers, providing ₹20,000 per year for diploma courses and ₹25,000/- per year for postgraduate diploma courses.",
+        "benefits": "**Financial Assistance For:**\n\n- Government Recognized Diploma Courses- ₹20,000/-\n- Postgraduate Diploma Courses- ₹25,000/-\n\n> **NOTE:** Benefit applies to a maximum of two children and to the wife of registered male workers.",
+        "eligibility": "1. The applicant should be a resident of Maharashtra.\n1. The applicant should be a child or spouse of a registered construction worker.\n1. The construction worker should be registered under the MBOCWW. \n1. The applicant must be enrolled in a government-recognized diploma or postgraduate diploma course."
+      },
+      {
+        "rank": 4,
+        "scheme_id": "qsbTF5gB0AGc0F0iKTZe",
+        "name": "Maintenance Allowance To VJNT And SBC Students Studying In Professional Courses And Living In Hostel Attached To Professional Colleges",
+        "original_score": 0.653766,
+        "ranking_score": 0.683766,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "VJNT",
+          "SBC"
+        ],
+        "brief_description": "Government of Maharashtra introduced the scheme to complete the education of V.J.N.T and S.B.C students who are the student of professional courses.",
+        "benefits": "1. Professional courses are divided into A, B, and C categories and accordingly, maintenance allowance is given to the students through the concerned Principal of the college.\n1. For 4 to 5 years course (Medical, Engineering, Agriculture, etc.) Rs. 700/- per month, for 2 to 3 years course (Engineering Dip., M.B.A, M.S.W, etc.) Rs. 500/- and for 2 years and lesser duration courses (B.Ed., D.Ed.) Rs. 500/- per month for 10 months as maintenance allowance in addition to other Government Scholarships.",
+        "eligibility": "1. Students should belong to VJNT or SBC category.\n1. Students should be studying in professional courses such as Medical, Engineering, Animal Husbandry, etc.\n1. Students should submit an Application form for admission in Govt. Hostel.\n1. Students should have been admitted to the hostels attached to professional colleges or approved private hostels."
+      },
+      {
+        "rank": 5,
+        "scheme_id": "xsazF5gB0AGc0F0ijDMV",
+        "name": "Scholarships For Higher Education Abroad To Meritorious Boys And Girls From Open Category",
+        "original_score": 0.646744,
+        "ranking_score": 0.676744,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "GENERAL"
+        ],
+        "brief_description": "The scheme “Scholarships for Higher Education Abroad to Meritorious Boys and Girls from open category” was launched by the Department of Higher and Technical Education, Government of Maharashtra on 4th October 2018.",
+        "benefits": "- The full tuition fee mentioned by the university will be paid by the government.\n- The full amount of personal health insurance will be paid by the government.\n- Subsistence allowance for the entire academic period (GBP 9900 for UK and USD 15400 for all countries except the UK) for the entire academic period as per the rate prescribed by the government.\n- The beneficiary will enjoy trip airfare (one time only).",
+        "eligibility": "1. The candidate and the candidate's mother/father or guardian should be citizens of India and residents of the state of Maharashtra.\n 1. This scheme is applicable to the students from the open/unreserved category.\n 1. Students from the reserved category who wish to apply from the open category are eligible to apply for the scholarships.\n 1. For PG, Diploma after Graduation and Ph.D courses from a foreign educational institution, THE (Times Higher Education) / or QS (Quacquarelli Symonds) Ranking must be within 200.\n 1. Unconditional Offer Letter from the educational institution of abroad.\n 1. Annual family income should be less than ₹ 8,00,000/-.\n 1. The following seats are available for the said scholarship branch / course-wise:\n\n**Sl. No.****Branch/Course****Post Graduate Degree and Post Graduate Diploma****Doctorate****Total**1Art0101022Commerce0101023Science0101024Management0101025Law Course0101 02\n6Engineering/ Architecture Science0404087Pharmacology010102Total101020"
+      },
+      {
+        "rank": 6,
+        "scheme_id": "iKHoF5gBXu-iUKXq5ngy",
+        "name": "Educational Assistance for Medical and Engineering Courses",
+        "original_score": 0.629125,
+        "ranking_score": 0.659125,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State/ UT",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Maharashtra Building and Other Construction Workers Welfare Board provides educational assistance to the children and spouses of registered construction workers pursuing medical and engineering degrees.",
+        "benefits": "> **Financial Assistance For:**\n\n- Medical Degree: ₹1,00,000/-\n- Engineering Degree: ₹60,000/-",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The student must be enrolled in a government-recognized medical or engineering institution.\n1. A maximum of two children or the wife of the registered worker can apply."
+      },
+      {
+        "rank": 7,
+        "scheme_id": "Fsa1F5gB0AGc0F0iJTT_",
+        "name": "Opening And Maintenance Of Public School (Vidya Niketan) For Vimukta Jatis And Nomadic Tribes",
+        "original_score": 0.623275,
+        "ranking_score": 0.653275,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "VJNT"
+        ],
+        "brief_description": "The Government of Maharashtra has introduced a scheme \"Opening And Maintenance Of Public School (Vidya Niketan) For Vimukta Jatis And Nomadic Tribes\" to voluntary organizations to run the Public School (Vidya Niketan) on a grant-in-aid basis.",
+        "benefits": "1. Financial Assistance is given to the institution for maintenance assistance is given on building rent.\n1. 100 percent salary grants for approved teaching and non-teaching staff.\n1. Students are provided with facilities like books, notebooks, uniforms, education stationary free lodging, and boarding facilities. \n1. ₹1450/- p.m. per residential student is admissible.",
+        "eligibility": "1. The beneficiary should be a student.\n1. The beneficiary should be a resident of Maharashtra.\n1. The beneficiary should belong to the VJNT community.\n1. The income of the parents should not be more than Rs. 24000/- per annum.\n1. The beneficiary should clear the competitive examination Students belonging to the VJNT category & those who studying in 4th Standard are eligible to take admitted to VJNT Ashram School on a merit basis"
+      },
+      {
+        "rank": 8,
+        "scheme_id": "GMa1F5gB0AGc0F0iJjQD",
+        "name": "Maintenance Allowance To Backward Class Students Under Training In Sainik Schools",
+        "original_score": 0.614832,
+        "ranking_score": 0.644832,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "VJNT",
+          "SBC"
+        ],
+        "brief_description": "The scheme “Maintenance Allowance to Backward Class Students Under Training in Sainik School” is a Scholarship Scheme by the Social Justice and Special Assistance Department, Government of Maharashtra.",
+        "benefits": "1. The training fees ₹400/- to ₹2400/- (as per course) are paid to the concerned I.T.I. \n1. After completion of training, one Tool Kit of ₹1000/- is provided to the trainee through the concerned Govt. I.T.I.",
+        "eligibility": "1) The applicant should be a citizen of India.\n2) The applicant should be a domicile / permanent resident of the state of Maharashtra.\n3) The applicant should belong to Vimukta Jatis, Nomadic Tribes, or Special Backward Class.\n4) The applicant should be studying in Classes 5th to 12th.\n5) The applicant should be studying in a Sainik School recognized/approved by the Govt. of Maharashtra.\n6) The applicant should not already be availing the benefits of the scheme."
+      },
+      {
+        "rank": 9,
+        "scheme_id": "zxe-F5gB5uF80_MGY5GK",
+        "name": "Educational Assistance to the Children Studying in 1st to 7th and 8th to 10th Class",
+        "original_score": 0.614328,
+        "ranking_score": 0.644328,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "Under this scheme, educational assistance is provided of ₹2,500/- to the children studying in 1st to 7th standard and ₹5,000/- for the children studying in 8th to 10th standard of the registered construction worker. The scheme covers up to two children and the wife of a registered male worker.",
+        "benefits": "**Financial Assistance:**\n\n- 1st to 7th Class: ₹2,500/-- 8th to 10th Class: ₹5,000/-",
+        "eligibility": "1. The worker should be engaged in a building or other construction work.\n1. The worker should be registered under the Maharashtra Building & Other Construction Workers Welfare Board.\n1. The children or a registered male worker's wife should be enrolled in any grade from Class 1st to 10th.\n1. Only two children or a registered male worker's wife will be entitled to scholarships."
+      },
+      {
+        "rank": 10,
+        "scheme_id": "26LsjJ4BXu-iUKXqg1ea",
+        "name": "Top Class Education For Scheduled Caste Students",
+        "original_score": 0.641252,
+        "ranking_score": 0.641252,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [
+          "SC"
+        ],
+        "brief_description": "The Scheme aims at recognising and promoting quality education amongst students belonging to SCs by providing financial support. The Scheme will cover SC students for pursuing studies beyond the 12th class.",
+        "benefits": "1. Full tuition fee and non-refundable charges shall be paid.\n1. For private sector institutions, the fee support is subject to a ceiling of ₹2,00,000 per annum per student.\n1. Academic Allowance:\n\n - ₹86,000 in the first year.\n - ₹41,000 in each subsequent year.\n\n1. Allowance covers living expenses, books and stationery, computer/laptop, UPS, printer, and any other academic requirements necessary for successful completion of the course.",
+        "eligibility": "1. The applicant should belong to the Scheduled Caste (SC) category.\n1. The applicant should have secured admission to a notified institution identified under the scheme.\n1. The applicant should be pursuing a course beyond Class 12 in a notified institution.\n1. The applicant's total annual family income from all sources should not exceed ₹8,00,000.\n1. The applicant should be admitted through the prescribed admission process and satisfy the merit requirements applicable to the institution/course.\n1. The applicant should be a first-year student of the approved course for consideration under the fresh scholarship category.\n\n> **Reservation:**\n\n- 30% of the scholarship slots are reserved for eligible Scheduled Caste girl students.\n- Unutilized slots reserved for girls may be transferred to eligible male students."
+      },
+      {
+        "rank": 11,
+        "scheme_id": "ucbTF5gB0AGc0F0iLDYA",
+        "name": "Award Of Stipend To VJNT And SBC Students Studying In ITI",
+        "original_score": 0.603144,
+        "ranking_score": 0.633144,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [
+          "VJNT",
+          "SBC",
+          "EBC"
+        ],
+        "brief_description": "The Government of Maharashtra launched a scheme that provides to encourage Vimukta Jati and Nomadic Tribes (V.J.N.T.) & Special Backward Class (S.B.C.) students and promote the interest in Technical education.",
+        "benefits": "Maintenance Allowance from Rs.40/- to Rs.100/- per month for 10 months is provided through the concerned I.T.I.",
+        "eligibility": "1. Students should belong to V.J.N.T. or S.B.C category.\n1. Students should be trainees of approved I.T.I.\n1. The parent/Guardian's income should be up to ₹ 65290/- per year.\n1. The selection process is completed by the Principal of the concerned ITI."
+      },
+      {
+        "rank": 12,
+        "scheme_id": "tccO3Z0B0AGc0F0iSQ66",
+        "name": "Dr. Ambedakar Centrally Sponsored Scheme of Post-Matric Scholarships for the Economically Backward Class (EBC) Students",
+        "original_score": 0.629559,
+        "ranking_score": 0.629559,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [
+          "OBC",
+          "EBC",
+          "GENERAL"
+        ],
+        "brief_description": "The objective of the scheme is to provide financial assistance to the Economically Backward Class (EBC) students studying at the post-matriculation or post-secondary stage to enable them to complete their education. These scholarships shall be available for studies in India only.",
+        "benefits": "**Maintenance Allowance**\n> **Group A**\n\n1. Degree and Post Graduate level courses including M.Phil., PhD and Post Doctoral research in Medicine (Allopathic, Indian and other recognized systems of medicines), Engineering, Technology, Planning, Architecture, Design, Fashion Technology, Agriculture, Veterinary and Allied Sciences, Management, Business Finance/Administration, Computer Science/Applications.\n1. Post Graduate Diploma courses in various branches of management & medicine.\n1. C.A./ I.C.W.A./ C.S./ I.C.F.A. etc.\n1. M. Phil., Ph.D. and Post-Doctoral Programmes (D.Litt., D.Sc. etc.).\n1. L.L.M\n\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 750; Day Scholars: 350.\n> **Group B**\n\n1. Graduate/Post/Graduate courses leading to Degree, Diploma, Certificate in areas like Pharmacy (B. Pharma), Nursing (B Nursing), LLB, BFS, other para-medial branches like rehabilitation diagnostics etc., Mass Communication, Hotel Management & Catering, Travel/Tourism/Hospitality Management, Interior Decoration, Nutrition & Dietetics, Commercial Art, Financial Services (e.g. Banking, Insurance, Taxation etc.) for which entrance qualification is minimum Sr. Secondary (10+2), except aviation related courses.\n1. Post Graduate courses not covered under Group A e.g. MA/M.Sc./M.Com/ M.Ed./M.Pharma etc.\n\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 510; Day Scholars: 335.\n> **Group C**\n\nAll other courses leading to a graduate degree not covered under Group A & B e.g. BA/B.Sc./B.Com etc.\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 400; Day Scholars: 210.\n> **Group D**\n\nAll post-matriculation level non-degree courses for which entrance qualification is High School (Class X), e.g. senior secondary certificate (class XI and XII); both general and vocational stream, ITI courses, 3-year diploma courses in Polytechnics, etc.\n**Rate of Maintenance Allowance (₹ per month):** Hostellers: 260; Day Scholars: 160.\n**NOTE:** Scholars who are entitled to free boarding and/or lodging will be paid maintenance chargers at 1/3rd of the hostellers' rate.\n**Reader Charges for Blind Students (Blind Scholars)**\nThe blind scholars will be given an additional amount as 'Readers Charges' as mentioned below:\n**Group: A & B;** Reader Allowance (₹ per month): 175\n**Group: C;** Reader Allowance (₹ per month): 130\n**Group: D;** Reader Allowance (₹ per month): 90\n**Fees**\nScholars will be paid enrolment/registration, tuition, games, union, library, magazine, medical examination and such other fees compulsorily payable by the scholar to the institution or University/Board. Refundable deposit-like caution money and security deposit will, however, be excluded.\n**Study Tours**\nStudy tour charges upto a maximum of ₹ 900/- per annum limited to the actual expenditure incurred by the student on transportation charges etc., will be paid to the scholars studying professional and technical courses, provided that the head of the institution certifies that the study tour is essential for the scholar for completion of his/her course of study.\n**Thesis Typing/ Printing Charges**\nThesis typing/printing charges upto a maximum of ₹ 1000/- will be paid to research scholars on the recommendation of the Head of the Institution.\n**Mode of Disbursal**\nIn order to ensure timely payment of scholarship amount to the beneficiaries, the State Government/UT administrations are requested to avoid cash payment of scholarship amount and are required to issue instructions to all concerned that payment of scholarship should be made directly to beneficiaries through their accounts in post offices/banks with phased transition to Smart Cards.\n**Duration of Awards**\nThe award once made will be tenable from the stage at which it is given to the completion of the course subject to good conduct and regularity in attendance. \n**Renewal of Awards**\nIt will be renewed from year to year provided that within a course, which is continuous for a number of years, the scholar secures promotion to the next higher class irrespective of the fact whether such examinations are conducted by a University or the Institution.",
+        "eligibility": "1. The scholarships will be open to Indian nationals belonging to the General Category (Other than Schedule Caste, Schedule Tribe and Other Backward Classes).\n 1. These scholarships will be given for the study of all recognized post-matriculation or post-secondary courses pursued in Government institutions.\n 1. Students pursuing Post-graduate courses in medicine will be eligible if they are not allowed to practice during the period of their course.\n 1. Students who after failing or passing the undergraduate/Post-Graduate examinations in Arts/Science/Commerce join any recognized professional or Technical certificate/diploma/degree courses will be awarded scholarships if otherwise eligible. No subsequent failure will be condoned except for courses in Group 'A' and no further change in the course will be allowed.\n 1. Students who pursue their studies through correspondence courses will be eligible towards reimbursement of a non-refundable fee. The term correspondence includes distant and continuing education. Besides reimbursement of non-refundable fees, such students will also be eligible for an annual allowance of Rs. 900/- for essential/prescribed books, as applicable.\n 1. Only two boys of the same parents/guardians will be entitled to receive scholarships. This restriction will, however, not apply to girls. Accordingly, scholarships availed by girls of the same parents/guardian will not adversely affect the admissibility of availing scholarships upto two boys of the same parents/guardian.\n 1. A scholarship holder under this Scheme will not hold any other scholarship/stipend. If awarded any other scholarship/stipend, the student can exercise his/her option for either of the two scholarships/stipends, whichever is more beneficial to him/her and should inform the awarding authority through the Head of the Institution about the option made. No scholarship will be paid to the students under this Scheme from the date he/she accepts any other scholarships/stipend. The student can, however, accept free lodging or a grant or ad-hoc monetary help from the State Government or any other source for the purchase of books, and equipment or for meeting the expenses on board and lodging, in addition to the scholarship amount paid under this Scheme.\n 1. Scholarship holders who are receiving coaching in any of the pre-examination training centres with financial assistance from the Central Government/State Government will not be eligible for a stipend under the coaching schemes for the duration of the coaching programme.\n 1. Employed students whose income combined with the income of their parents/guardians does not exceed ₹ 1,00,000 per annum shall be eligible for post-matric scholarships to the extent of reimbursement of all compulsorily payable non-refundable fees.\n 1. In the case of unemployed students whose parents/guardians income from all sources does not exceed ₹ 1,00,000 per annum will be entitled to the scholarship under the Scheme."
+      },
+      {
+        "rank": 13,
+        "scheme_id": "k8boF5gB0AGc0F0i8jfG",
+        "name": "Educational Assistance to the 10th to 12th Students",
+        "original_score": 0.596446,
+        "ranking_score": 0.626446,
+        "state_boost": 0.03,
+        "category_boost": 0.0,
+        "level": "State/ UT",
+        "states": [
+          "Maharashtra"
+        ],
+        "social_categories": [],
+        "brief_description": "The Educational Assistance to the 10th to 12th Students scheme was launched by the Maharashtra Building And Other Construction Workers Welfare Board (MBOCWW), Labour Department Maharashtra.",
+        "benefits": "- Financial assistance of ₹10,000/- for children scoring 50% or more in 10th or 12th standard exams.",
+        "eligibility": "1. The children's parents or guardians should be registered under the Maharashtra Building and Other Construction Workers Welfare Board.\n1. The child must have passed the 10th or 12th standard with at least 50% marks.\n1. Only children and spouse of registered construction workers are eligible to get educational assistance."
+      },
+      {
+        "rank": 14,
+        "scheme_id": "mMbCF5gB0AGc0F0iejaN",
+        "name": "Pradhan Mantri Uchchatar Shiksha Protsahan Yojana - Special Scholarship Scheme for Jammu & Kashmir and Ladakh",
+        "original_score": 0.625774,
+        "ranking_score": 0.625774,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [
+          "Ladakh"
+        ],
+        "social_categories": [],
+        "brief_description": "This initiative provides academic fees and maintenance allowances to support students from Jammu & Kashmir and Ladakh pursuing higher education outside the Union Territories",
+        "benefits": "**Rate of Scholarships, Academic Fee & Maintenance Allowance:**\n> **Stream: General Degree**\n\n- Number of Scholarships: 2070 (fixed)\n- Academic Fee (Upper limit): ₹30,000/-\n- Maintenance Charges (Fixed): ₹1,00,000/-*\n\n> **Stream: Professional/Engineering/B.Sc.Nursing / B. Pharmacy/ B. Architecture (subject to NATA)/HMCT Degree**\n\n- Number of Scholarships: 2830 (flexible)\n- Academic Fee (Upper limit): ₹1,25,000/-\n- Maintenance Charges (Fixed): ₹1,00,000/-*\n\n> **Stream: Medical/BDS or equivalent Medical Stream (subject to NEET, wherever applicable)**\n\n- Number of Scholarships: 100 (flexible)\n- Academic Fee (Upper limit): ₹3,00,000/-\n- Maintenance Charges (Fixed): ₹1,00,000/-*\n\n> *Not exceeding ₹1,00,000 per annum (in ten equal installments to meet hostel, mess, books, stationery & other incidentals). Fresh students admitted in the academic session 2024-25 onwards maintenance allowance will be paid through NSP portal.\n\n> The number of scholarships for engineering and medical studies would be kept flexible, subject to the ceiling of 5000 fresh scholarships per annum and subject to the savings accruing from any shortfall in the number of students opting for general degree courses\n\n> **Disbursement of Scholarship:**\n\n- The scholarship towards academic fees will be paid directly to the Institution as per claim or as per rate fixed by the respective State Fee Regulatory Authority or as fixed by any Regulatory Authority appointed by the Government, whichever is less and within the overall ceiling fixed for the course. \n- All the Institutions may note that the upper ceiling of the Academic Fee inclusive of all admissible components taken together is ₹1,25,000/- for the Professional / Engineering Stream; ₹30,000/- for General Stream and ₹3,00,000 for Medical Stream. \n- Even if the total fee of the institute is more than the ceiling, neither AICTE shall reimburse the extra amount nor the institute can charge the same from the students.\n- The fixed maintenance allowance of ₹1,00,000 per annum for all streams will be paid to the bank account of the student through NSP portal using the PFMS gateway in 10 monthly installments of ₹10,000/- each. \n\n> **Duration of Scholarships:**\n\n- The scholarships granted under the scheme are renewed in subsequent classes subject to good conduct and maintenance of attendance as prescribed by the respective institution. \n- Students failing to get promoted to the next class/level would get the scholarship in the following year subject to the condition that if the student fails again for the second time, then he/she would forfeit the scholarship, and the scholarship would not be renewed for the subsequent years. \n- If a scholar is unable to appear in the annual examination owing to illness and/or on account of any unforeseen incident, the scholarship may be renewed for the next academic year on submission of a medical certificate and other proof to satisfy the Head of the Institution who will also certify the same. The scholarship will not be paid twice for the same year of study.",
+        "eligibility": "1. Candidates should be domicile of Union Territories of J&K and Ladakh.\n1. Candidates must have passed 12th examination from JKBOSE or CBSE affiliated schools located in UTs of J&K and Ladakh.\n1. The family income of the Candidate should be less than or equal to ₹8,00,000 per annum.\n1. The candidate who wants to take admitted under the Lateral Entry Scheme have to pass a Diploma in Engineering from the Polytechnic Institutes recognized by the Directorate of Technical Education(DTE), UTs of J&K and Ladakh.\n1. Candidates are compulsorily required to apply online on the AICTE web-portal and verify their documents through nearest Facilitation Centers of UTs of J&K and Ladakh within time frame. \n1. Admission under the Lateral Entry Scheme will be subject to allocation of seats / vacant seats of the preceding year in the Engineering Stream and in the relevant stream only. \n1. Merit list will be prepared for HSC and Lateral Entry students and the same shall be displayed on the student’s portal only for conduction of online counselling for final allotment of seats in colleges to eligible candidate’s subject to choice filling/availability of scholarships."
+      },
+      {
+        "rank": 15,
+        "scheme_id": "qaJsH50BXu-iUKXqmU28",
+        "name": "Top Class Education For Students With Disabilities",
+        "original_score": 0.624705,
+        "ranking_score": 0.624705,
+        "state_boost": 0.0,
+        "category_boost": 0.0,
+        "level": "Central",
+        "states": [],
+        "social_categories": [],
+        "brief_description": "A scholarship scheme by DoEPwDs for Students with Disabilities (SwDs) pursuing studies beyond class 12th admitted in a full-time course in one of the 'notified institutions'.",
+        "benefits": "1. Payment of **Full tuition fee** and non-refundable charges (Ceiling of ₹ 2.00 LPA per student for private sector institutions)1. **Living expenses**: ₹ 3000/- per month per student.1. **Books and stationery**: ₹ 5000/- per annum per student.1. A **computer/laptop** with accessories (UPS and printer) is limited to ₹ 30,000/- per student (one-time assistance).1. Reimbursement of expenses for the purchase of **Aids and Assistive Devices** including necessary software related to the particular disability of the selected candidate: ₹ 30,000/- per student (one-time assistance).1. **Special Allowance** (related to types of disabilities like Reader Allowance, Escort Allowance, Helper Allowance etc.): ₹ 2000/- per month.\n> **The aids and assistive devices may include:**\n\n> **For the blind I low vision:**\n\n- Braille / Brailer Typewriter\n- Laptop with screen-reading software\n- Laptop with Screen Magnification software\n- Talk software for mobile phone accessibility\n- DAISY Recorder and player\n\n> **For the hearing impaired:**\n\n- Binaural digital programmable hearing aid with provision for button cells.\n- Cell phone with SMS SIM Card\n- Laptop with WiFi (Bluetooth) facility.",
+        "eligibility": "1. The applicant should be a Student admitted in a full-time course in one of the \"notified institutions\".\n1. The Percentage of Disability should be 40% or above.\n1. The applicant should be Pursuing a Graduate or Post Graduate Degree or Diploma.\n1. The Total Annual Income of the Parent / Guardian should be less than or equal to ₹ 6.00 Lakh per Annum.\n1. The applicant MUST NOT be the third sibling in his/her family who is availing of this scholarship."
+      }
+    ]
+  }
+]
