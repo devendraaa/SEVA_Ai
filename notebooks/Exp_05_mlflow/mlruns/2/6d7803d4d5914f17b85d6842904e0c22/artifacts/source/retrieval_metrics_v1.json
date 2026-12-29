@@ -1,0 +1,98 @@
+[
+  {
+    "method": "DENSE",
+    "k": 15,
+    "queries": 820,
+    "direct_precision": 0.39540696823305516,
+    "direct_recall": 0.48693552720991745,
+    "direct_hit_rate": 0.7073170731707317,
+    "direct_related_precision": 0.778107681368551,
+    "direct_related_recall": 0.3121402344268198,
+    "direct_related_hit_rate": 0.8768292682926829,
+    "judged_coverage": 0.34139285849651707
+  },
+  {
+    "method": "DENSE",
+    "k": 30,
+    "queries": 820,
+    "direct_precision": 0.34110797887460376,
+    "direct_recall": 0.5824728929606978,
+    "direct_hit_rate": 0.801219512195122,
+    "direct_related_precision": 0.7507945108007844,
+    "direct_related_recall": 0.4359169556730532,
+    "direct_related_hit_rate": 0.9451219512195121,
+    "judged_coverage": 0.27682398420993515
+  },
+  {
+    "method": "DENSE",
+    "k": 50,
+    "queries": 820,
+    "direct_precision": 0.3090787428225852,
+    "direct_recall": 0.6623982758433977,
+    "direct_hit_rate": 0.8573170731707317,
+    "direct_related_precision": 0.7236828134919268,
+    "direct_related_recall": 0.5326528789638546,
+    "direct_related_hit_rate": 0.9682926829268292,
+    "judged_coverage": 0.22712004803034658
+  },
+  {
+    "method": "DENSE",
+    "k": 100,
+    "queries": 820,
+    "direct_precision": 0.276464601739327,
+    "direct_recall": 0.7652485353399987,
+    "direct_hit_rate": 0.9121951219512195,
+    "direct_related_precision": 0.6873937350127827,
+    "direct_related_recall": 0.6694062001683954,
+    "direct_related_hit_rate": 0.9804878048780488,
+    "judged_coverage": 0.16812714883279298
+  },
+  {
+    "method": "BM25",
+    "k": 15,
+    "queries": 820,
+    "direct_precision": 0.48926083866382375,
+    "direct_recall": 0.40948385625214895,
+    "direct_hit_rate": 0.6353658536585366,
+    "direct_related_precision": 0.8241044776119403,
+    "direct_related_recall": 0.22149451497012473,
+    "direct_related_hit_rate": 0.7585365853658537,
+    "judged_coverage": 0.18359647804769755
+  },
+  {
+    "method": "BM25",
+    "k": 30,
+    "queries": 820,
+    "direct_precision": 0.45704555338116987,
+    "direct_recall": 0.48778346991761623,
+    "direct_hit_rate": 0.7378048780487805,
+    "direct_related_precision": 0.8037247227658186,
+    "direct_related_recall": 0.2941253157411694,
+    "direct_related_hit_rate": 0.8512195121951219,
+    "judged_coverage": 0.1314690949459521
+  },
+  {
+    "method": "BM25",
+    "k": 50,
+    "queries": 820,
+    "direct_precision": 0.4163599813928761,
+    "direct_recall": 0.5319277707387463,
+    "direct_hit_rate": 0.7841463414634147,
+    "direct_related_precision": 0.7774001291106554,
+    "direct_related_recall": 0.34840391992831016,
+    "direct_related_hit_rate": 0.8951219512195122,
+    "judged_coverage": 0.10204352417493769
+  },
+  {
+    "method": "BM25",
+    "k": 100,
+    "queries": 820,
+    "direct_precision": 0.36878045085592254,
+    "direct_recall": 0.615713825469923,
+    "direct_hit_rate": 0.8439024390243902,
+    "direct_related_precision": 0.741727255972539,
+    "direct_related_recall": 0.4361570272545882,
+    "direct_related_hit_rate": 0.9402439024390243,
+    "judged_coverage": 0.07000189754545433
+  }
+]
