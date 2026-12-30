@@ -1,0 +1,15 @@
+{
+  "experiment": "H4_high_recall",
+  "dense_file": "dense_k50_v1.json",
+  "bm25_file": "bm25_k50_v1.json",
+  "rrf_k": 60,
+  "top_n": 15,
+  "queries": 820,
+  "total_candidates": 12300,
+  "mean_latency_ms": 0.089658,
+  "median_latency_ms": 0.09145,
+  "p95_latency_ms": 0.1243,
+  "p99_latency_ms": 0.1403,
+  "min_latency_ms": 0.0383,
+  "max_latency_ms": 0.1683
+}

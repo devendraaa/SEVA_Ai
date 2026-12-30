@@ -1,0 +1,23 @@
+{
+  "experiment": "H4_high_recall",
+  "dense_k": 50,
+  "bm25_k": 50,
+  "rrf_k": 60,
+  "top_n": 15,
+  "total_queries": 820,
+  "success": 820,
+  "failed": 0,
+  "latency_ms": {
+    "mean": 1992.9955,
+    "median": 1884.6494,
+    "p95": 2812.1881,
+    "p99": 3177.28,
+    "min": 1344.3071,
+    "max": 3378.5761
+  },
+  "stage_mean_ms": {
+    "dense": 483.7869,
+    "bm25": 1508.9961,
+    "rrf": 0.1997
+  }
+}

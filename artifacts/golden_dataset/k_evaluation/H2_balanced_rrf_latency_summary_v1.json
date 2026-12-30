@@ -1,0 +1,15 @@
+{
+  "experiment": "H2_balanced",
+  "dense_file": "dense_k50_v1.json",
+  "bm25_file": "bm25_k100_v1.json",
+  "rrf_k": 60,
+  "top_n": 15,
+  "queries": 820,
+  "total_candidates": 12300,
+  "mean_latency_ms": 0.148035,
+  "median_latency_ms": 0.1505,
+  "p95_latency_ms": 0.1802,
+  "p99_latency_ms": 0.195,
+  "min_latency_ms": 0.0617,
+  "max_latency_ms": 0.2443
+}

@@ -1,0 +1,31 @@
+{
+  "experiment": "H2_balanced",
+  "dense_k": 50,
+  "bm25_k": 100,
+  "rrf_k": 60,
+  "top_n": 15,
+  "cache_capacity": 8,
+  "total_queries": 820,
+  "success": 820,
+  "failed": 0,
+  "cache": {
+    "hits": 679,
+    "misses": 141,
+    "hit_rate_percent": 82.8,
+    "index_builds": 141,
+    "mean_index_build_ms": 944.0607
+  },
+  "latency_ms": {
+    "mean": 610.7921,
+    "median": 442.1135,
+    "p95": 1528.0186,
+    "p99": 2133.0684,
+    "min": 295.379,
+    "max": 3415.1917
+  },
+  "stage_mean_ms": {
+    "dense": 355.2386,
+    "bm25": 255.389,
+    "rrf": 0.1549
+  }
+}

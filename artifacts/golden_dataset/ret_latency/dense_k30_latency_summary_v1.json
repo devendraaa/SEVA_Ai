@@ -1,0 +1,13 @@
+{
+  "method": "DENSE",
+  "k": 30,
+  "total_queries": 820,
+  "successful_queries": 820,
+  "failed_queries": 0,
+  "mean_latency_ms": 360.16,
+  "median_latency_ms": 350.804,
+  "p95_latency_ms": 436.166,
+  "p99_latency_ms": 527.267,
+  "min_latency_ms": 276.914,
+  "max_latency_ms": 784.086
+}

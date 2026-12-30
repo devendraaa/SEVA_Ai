@@ -1,0 +1,23 @@
+{
+  "experiment": "H1_baseline",
+  "dense_k": 30,
+  "bm25_k": 30,
+  "rrf_k": 60,
+  "top_n": 15,
+  "total_queries": 820,
+  "success": 820,
+  "failed": 0,
+  "latency_ms": {
+    "mean": 1683.4485,
+    "median": 1725.5868,
+    "p95": 2620.7316,
+    "p99": 3013.1063,
+    "min": 885.0984,
+    "max": 3210.1046
+  },
+  "stage_mean_ms": {
+    "dense": 410.6791,
+    "bm25": 1272.6228,
+    "rrf": 0.1361
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "experiment": "H1_baseline",
+  "dense_file": "dense_k30_v1.json",
+  "bm25_file": "bm25_k30_v1.json",
+  "rrf_k": 60,
+  "top_n": 15,
+  "queries": 820,
+  "total_candidates": 12300,
+  "mean_latency_ms": 0.058872,
+  "median_latency_ms": 0.05485,
+  "p95_latency_ms": 0.0868,
+  "p99_latency_ms": 0.0948,
+  "min_latency_ms": 0.0274,
+  "max_latency_ms": 0.1369
+}

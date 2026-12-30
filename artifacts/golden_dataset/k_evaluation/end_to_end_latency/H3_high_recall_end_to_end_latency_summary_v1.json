@@ -1,0 +1,23 @@
+{
+  "experiment": "H3_high_recall",
+  "dense_k": 100,
+  "bm25_k": 100,
+  "rrf_k": 60,
+  "top_n": 15,
+  "total_queries": 820,
+  "success": 820,
+  "failed": 0,
+  "latency_ms": {
+    "mean": 2022.2562,
+    "median": 1915.0469,
+    "p95": 2815.699,
+    "p99": 3185.484,
+    "min": 1409.1068,
+    "max": 3395.885
+  },
+  "stage_mean_ms": {
+    "dense": 509.6637,
+    "bm25": 1512.2509,
+    "rrf": 0.3295
+  }
+}

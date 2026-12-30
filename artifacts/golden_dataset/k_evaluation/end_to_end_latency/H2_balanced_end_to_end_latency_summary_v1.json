@@ -1,0 +1,23 @@
+{
+  "experiment": "H2_balanced",
+  "dense_k": 50,
+  "bm25_k": 100,
+  "rrf_k": 60,
+  "top_n": 15,
+  "total_queries": 820,
+  "success": 820,
+  "failed": 0,
+  "latency_ms": {
+    "mean": 2010.9706,
+    "median": 1904.2614,
+    "p95": 2794.1406,
+    "p99": 3077.4465,
+    "min": 1349.8943,
+    "max": 3353.0175
+  },
+  "stage_mean_ms": {
+    "dense": 488.5956,
+    "bm25": 1522.0997,
+    "rrf": 0.2629
+  }
+}

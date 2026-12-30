@@ -1,0 +1,31 @@
+{
+  "experiment": "H4_high_recall",
+  "dense_k": 50,
+  "bm25_k": 50,
+  "rrf_k": 60,
+  "top_n": 15,
+  "cache_capacity": 8,
+  "total_queries": 820,
+  "success": 820,
+  "failed": 0,
+  "cache": {
+    "hits": 679,
+    "misses": 141,
+    "hit_rate_percent": 82.8,
+    "index_builds": 141,
+    "mean_index_build_ms": 1038.5786
+  },
+  "latency_ms": {
+    "mean": 670.2623,
+    "median": 496.0113,
+    "p95": 1559.9916,
+    "p99": 2627.6505,
+    "min": 360.3496,
+    "max": 2952.4576
+  },
+  "stage_mean_ms": {
+    "dense": 386.78,
+    "bm25": 283.3421,
+    "rrf": 0.1298
+  }
+}

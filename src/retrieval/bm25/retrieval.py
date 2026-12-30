@@ -7,15 +7,17 @@ import time
 from langchain_community.retrievers import BM25Retriever
 from langchain_core.documents import Document
 
+from collections import OrderedDict
+from copy import copy
+from threading import RLock
+
 logger = logging.getLogger(__name__)
 
 BM25_K = 100
 
-
 def bm25_tokenize(text: str) -> list[str]:
     """Tokenize text for BM25."""
     return re.findall(r"\w+", text.lower())
-
 
 def build_bm25_retriever(discovery_db) -> BM25Retriever:
     """Build BM25 once from the complete Discovery collection."""
@@ -62,7 +64,6 @@ def build_bm25_retriever(discovery_db) -> BM25Retriever:
         logger.exception("BM25 index initialization failed.")
         raise
 
-
 def _normalize_states(value) -> list[str]:
     """Normalize Chroma state metadata into a list."""
 
@@ -88,7 +89,6 @@ def _normalize_states(value) -> list[str]:
 
     return []
 
-
 def _matches_geography(
     metadata: dict,
     user_state: str,
@@ -110,6 +110,56 @@ def _matches_geography(
         for state in states
     )
 
+STATE_BM25_CACHE_SIZE = 8
+
+_state_bm25_cache = OrderedDict()
+_state_bm25_lock = RLock()
+
+def get_state_bm25_retriever(
+    bm25_retriever: BM25Retriever,
+    user_state: str,
+) -> tuple[BM25Retriever, float]:
+
+    state = user_state.strip().casefold()
+    cache_key = (id(bm25_retriever), state)
+
+    with _state_bm25_lock:
+        if cache_key in _state_bm25_cache:
+            _state_bm25_cache.move_to_end(cache_key)
+            return _state_bm25_cache[cache_key], 0.0
+
+        start_time = time.perf_counter()
+
+        filtered_docs = [
+            doc
+            for doc in bm25_retriever.docs
+            if _matches_geography(doc.metadata, user_state)
+        ]
+
+        if not filtered_docs:
+            raise ValueError(f"No BM25 documents found for state: {user_state}")
+
+        index = BM25Retriever.from_documents(
+            filtered_docs,
+            k=len(filtered_docs),
+            preprocess_func=bm25_tokenize,
+        )
+
+        build_ms = (time.perf_counter() - start_time) * 1000
+
+        _state_bm25_cache[cache_key] = index
+
+        if len(_state_bm25_cache) > STATE_BM25_CACHE_SIZE:
+            _state_bm25_cache.popitem(last=False)
+
+        logger.info(
+            "Built BM25 index for state=%s | documents=%d | build_ms=%.2f",
+            user_state,
+            len(filtered_docs),
+            build_ms,
+        )
+
+        return index, build_ms
 
 def retrieve_bm25_schemes(
     query: str,
@@ -119,7 +169,7 @@ def retrieve_bm25_schemes(
     user_occupation: str | None = None,
     k: int = BM25_K,
 ) -> dict:
-    """Retrieve geographically eligible schemes using BM25."""
+    """Retrieve geographically eligible schemes using cached state BM25 index."""
 
     start_time = time.perf_counter()
 
@@ -130,41 +180,23 @@ def retrieve_bm25_schemes(
         if not user_state or not user_state.strip():
             raise ValueError("User state is required for BM25 retrieval.")
 
-        # Only geographic filtering is applied here.
-        # Category and occupation remain relevance context,
-        # not strict metadata eligibility filters.
-        filtered_documents = [
-            doc
-            for doc in bm25_retriever.docs
-            if _matches_geography(
-                metadata=doc.metadata,
-                user_state=user_state,
-            )
-        ]
+        if k <= 0:
+            raise ValueError("BM25 k must be greater than zero.")
 
-        if not filtered_documents:
-            logger.warning(
-                "BM25 found no geographically eligible documents | "
-                "state=%s | indexed_documents=%d",
-                user_state,
-                len(bm25_retriever.docs),
-            )
-
-            return {
-                "query": query,
-                "retrieved_chunks": 0,
-                "retrieved_schemes": [],
-                "latency": time.perf_counter() - start_time,
-            }
-
-        profile_retriever = BM25Retriever.from_documents(
-            filtered_documents,
-            k=min(k, len(filtered_documents)),
-            preprocess_func=bm25_tokenize,
+        # Get cached state-specific index.
+        profile_retriever, build_ms = get_state_bm25_retriever(
+            bm25_retriever=bm25_retriever,
+            user_state=user_state,
         )
 
-        results = profile_retriever.invoke(query)
+        # Copy prevents concurrent requests from modifying shared k.
+        request_retriever = copy(profile_retriever)
+        request_retriever.k = min(k, len(request_retriever.docs))
 
+        # Execute BM25 query.
+        results = request_retriever.invoke(query)
+
+        # Deduplicate chunks by scheme_id.
         retrieved_schemes = []
         seen_scheme_ids = set()
 
@@ -185,15 +217,15 @@ def retrieve_bm25_schemes(
 
         logger.info(
             "BM25 retrieval completed | state=%s | category_context=%s | "
-            "occupation_context=%s | indexed=%d | geographically_filtered=%d | "
-            "retrieved_chunks=%d | schemes=%d | latency=%.4fs",
+            "occupation_context=%s | indexed=%d | retrieved_chunks=%d | "
+            "schemes=%d | build_ms=%.2f | latency=%.4fs",
             user_state,
             user_category,
             user_occupation,
-            len(bm25_retriever.docs),
-            len(filtered_documents),
+            len(profile_retriever.docs),
             len(results),
             len(retrieved_schemes),
+            build_ms,
             latency,
         )
 
@@ -202,6 +234,7 @@ def retrieve_bm25_schemes(
             "retrieved_chunks": len(results),
             "retrieved_schemes": retrieved_schemes,
             "latency": latency,
+            "index_build_ms": build_ms,
         }
 
     except Exception:

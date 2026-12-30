@@ -1,0 +1,13 @@
+{
+  "method": "BM25",
+  "k": 50,
+  "total_queries": 820,
+  "successful_queries": 820,
+  "failed_queries": 0,
+  "mean_latency_ms": 833.486,
+  "median_latency_ms": 764.236,
+  "p95_latency_ms": 1336.02,
+  "p99_latency_ms": 1584.211,
+  "min_latency_ms": 564.258,
+  "max_latency_ms": 1789.616
+}
