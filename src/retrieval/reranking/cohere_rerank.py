@@ -9,7 +9,7 @@ COHERE_RERANK_MODEL = "rerank-v5.0-fast"
 
 # Rate-limit configuration
 REQUEST_INTERVAL = 10
-MAX_RETRIES = 8
+MAX_RETRIES = 2
 
 # Shared request timing across calls in this Python process
 _last_request_time = 0.0

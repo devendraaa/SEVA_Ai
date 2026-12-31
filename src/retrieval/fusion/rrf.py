@@ -1,4 +1,3 @@
-
 import logging
 
 logger = logging.getLogger(__name__)
@@ -35,6 +34,12 @@ def reciprocal_rank_fusion(
             ),
         )
 
+        # # Apply optional top_k
+        # if top_k is not None:
+        #     fused_results = fused_results[:top_k]
+        # else :
+        #     fused_results = fused_results
+
         results = [
             {
                 "scheme_id": scheme_id,
@@ -48,10 +53,11 @@ def reciprocal_rank_fusion(
         ]
 
         logger.info(
-            "RRF fusion completed | dense=%d | bm25=%d | fused=%d",
+            "RRF fusion completed | dense=%d | bm25=%d | fused=%d | top_k=%s",
             len(dense_results),
             len(bm25_results),
             len(results),
+            # top_k,
         )
 
         return results

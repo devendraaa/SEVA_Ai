@@ -11,6 +11,8 @@ from collections import OrderedDict
 from copy import copy
 from threading import RLock
 
+
+
 logger = logging.getLogger(__name__)
 
 BM25_K = 100

@@ -7,7 +7,7 @@ from retrieval.metadata_filter import build_scheme_metadata_filter
 
 logger = logging.getLogger(__name__)
 
-RETRIEVAL_K = 30
+RETRIEVAL_K = 50
 
 
 def retrieve_dense_schemes(
